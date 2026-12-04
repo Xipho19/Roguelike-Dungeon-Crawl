@@ -4,7 +4,7 @@
 
 项目目前为**可玩原型**，包含完整的 6 层流程、程序化地牢、六套楼层主题、多种敌人与 Boss、37 件自动触发的被动道具、八件可切换武器，以及商店、宝箱、秘密房和挑战房。
 
-项目展示页：<https://xipho19.github.io/Roguelike-Dungeon-Crawl/>
+项目仓库：<https://github.com/Xipho19/Roguelike-Dungeon-Crawl>
 
 ## 游戏特色
 
