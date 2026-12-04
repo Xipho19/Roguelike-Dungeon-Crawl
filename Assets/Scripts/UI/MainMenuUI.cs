@@ -155,28 +155,20 @@ namespace Roguelike.UI
 
             if (showFrame && _menuPanelTexture != null)
             {
-                float margin = Mathf.Clamp(Mathf.Min(width, height) * 0.02f, 6f, 18f);
-                float bottomBar = Mathf.Clamp(height * 0.10f, 42f, 58f);
-                float maxHeight = Mathf.Max(10f, height - bottomBar - margin * 2f);
-                float maxWidth = Mathf.Max(10f, width - margin * 2f);
-                float frameWidth = Mathf.Min(maxWidth, maxHeight * 1.889f);
-                float frameHeight = frameWidth / 1.889f;
-                var frameRect = new Rect(
-                    (width - frameWidth) * 0.5f,
-                    margin + Mathf.Max(0f, (maxHeight - frameHeight) * 0.5f),
-                    frameWidth,
-                    frameHeight);
-                // 背景铺满整个屏幕，再叠加中心透明的边框，避免宽屏左右出现黑边
+                // 背景铺满整个屏幕
                 UiTheme.Fill(full, new Color(0.012f, 0.011f, 0.016f, 1f));
                 if (_backgroundTexture != null)
                     GUI.DrawTexture(full, _backgroundTexture, ScaleMode.ScaleAndCrop, false);
 
                 UiTheme.Fill(full, new Color(0.008f, 0.007f, 0.012f, 0.16f));
 
-                Color previous = GUI.color;
-                GUI.color = new Color(1f, 1f, 1f, 0.96f);
-                GUI.DrawTexture(frameRect, _menuPanelTexture, ScaleMode.StretchToFill, true);
-                GUI.color = previous;
+                // 石框按屏幕外围一圈包裹背景；按源图比例切角，保持边框粗细与角饰
+                UiTheme.DrawNineSliceRatio(
+                    full,
+                    _menuPanelTexture,
+                    new Color(1f, 1f, 1f, 0.96f),
+                    0.0723f,
+                    0.0996f);
             }
             else
             {
@@ -211,8 +203,9 @@ namespace Roguelike.UI
 
             DrawStartBackdrop(width, height);
             DrawStartTitle(width, height, centerX);
+            DrawStartCurrency(width, height, centerX);
             DrawStartMenu(width, height, centerX);
-            DrawStartBottomBar(width, height);
+            DrawVersionInfo(width, height);
         }
 
         private static void DrawStartBackdrop(float width, float height)
@@ -248,12 +241,7 @@ namespace Roguelike.UI
 
         private void DrawStartTitle(float width, float height, float centerX)
         {
-            float margin = Mathf.Clamp(Mathf.Min(width, height) * 0.02f, 6f, 18f);
-            float bottomBar = Mathf.Clamp(height * 0.10f, 42f, 58f);
-            float maxHeight = Mathf.Max(10f, height - bottomBar - margin * 2f);
-            float frameHeight = Mathf.Min(maxHeight, (width - margin * 2f) / 1.889f);
-            float frameTop = margin + Mathf.Max(0f, (maxHeight - frameHeight) * 0.5f);
-            float innerTop = frameTop + frameHeight * 0.0996f;
+            float innerTop = height * 0.0996f;
             float titleY = innerTop + Mathf.Clamp(height * 0.010f, 2f, 8f);
             float titleWidth = Mathf.Clamp(width * 0.44f, 360f, 470f);
             _titleStyle.fontSize = Mathf.Clamp(Mathf.RoundToInt(height * 0.075f), 30, 50);
@@ -343,12 +331,7 @@ namespace Roguelike.UI
         {
             bool canResume = runManager != null && runManager.HasResumableRun;
 
-            float margin = Mathf.Clamp(Mathf.Min(width, height) * 0.02f, 6f, 18f);
-            float bottomBar = Mathf.Clamp(height * 0.10f, 42f, 58f);
-            float maxHeight = Mathf.Max(10f, height - bottomBar - margin * 2f);
-            float maxWidth = Mathf.Max(10f, width - margin * 2f);
-            float frameWidth = Mathf.Min(maxWidth, maxHeight * 1.889f);
-            float innerWidth = frameWidth * (0.9277f - 0.0723f);
+            float innerWidth = width * (0.9277f - 0.0723f);
 
             float primaryWidth = Mathf.Clamp(
                 width * 0.46f,
@@ -499,31 +482,51 @@ namespace Roguelike.UI
             return GUI.Button(rect, GUIContent.none, GUIStyle.none);
         }
 
-        private static void DrawStartBottomBar(float width, float height)
+        private static Texture2D _coinIconTexture;
+        private static bool _coinIconSearched;
+
+        /// <summary>屏幕中央的局外金币，位于标题与主按钮之间。</summary>
+        private static void DrawStartCurrency(float width, float height, float centerX)
         {
-            float barHeight = Mathf.Clamp(height * 0.10f, 42f, 58f);
-            var bar = new Rect(0f, height - barHeight, width, barHeight);
-            UiTheme.Fill(bar, new Color(0.012f, 0.011f, 0.018f, 0.94f));
-            UiTheme.DrawLine(
-                new Vector2(0f, height - barHeight),
-                new Vector2(width, height - barHeight),
-                new Color(UiTheme.Gold.r, UiTheme.Gold.g, UiTheme.Gold.b, 0.38f),
-                1f);
+            const string text = "局外金币";
+            float y = height * 0.39f;
+            GUIStyle small = UiTheme.Small;
+            Vector2 textSize = small.CalcSize(new GUIContent($"{text} {MetaProgression.Coins}"));
+            float iconSize = 20f;
+            float totalWidth = iconSize + 8f + textSize.x;
+            float startX = centerX - totalWidth * 0.5f;
+            var iconRect = new Rect(startX, y + 1f, iconSize, iconSize);
 
-            float inset = Mathf.Clamp(width * 0.04f, 18f, 54f);
-            float centerY = height - barHeight * 0.5f;
-            UiTheme.DrawCoinIcon(new Rect(inset, centerY - 8f, 16f, 16f));
+            if (!_coinIconSearched)
+            {
+                _coinIconSearched = true;
+                _coinIconTexture = Resources.Load<Texture2D>("UI/HUD/icons/icon_coin");
+            }
+
+            if (_coinIconTexture != null)
+                GUI.DrawTexture(iconRect, _coinIconTexture, ScaleMode.ScaleToFit, true);
+            else
+                UiTheme.DrawCoinIcon(iconRect);
+
             UiTheme.DrawLabelShadow(
-                new Rect(inset + 24f, centerY - 10f, 300f, 20f),
-                $"局外金币 {MetaProgression.Coins}",
-                UiTheme.Small,
+                new Rect(startX + iconSize + 8f, y, textSize.x + 8f, 22f),
+                $"{text} {MetaProgression.Coins}",
+                small,
                 UiTheme.GoldBright);
+        }
 
+        /// <summary>右下角版本信息，不再占用独立的底部状态栏。</summary>
+        private static void DrawVersionInfo(float width, float height)
+        {
+            var style = new GUIStyle(UiTheme.Tiny)
+            {
+                alignment = TextAnchor.MiddleRight,
+            };
             UiTheme.DrawLabelShadow(
-                new Rect(width - 360f, centerY - 9f, 336f, 18f),
+                new Rect(width - 330f, height - 26f, 300f, 18f),
                 "原型版本 · 6 层地牢 · 8 件武器",
-                UiTheme.Tiny,
-                UiTheme.GoldDim);
+                style,
+                new Color(UiTheme.GoldDim.r, UiTheme.GoldDim.g, UiTheme.GoldDim.b, 0.9f));
         }
 
         private void DrawHelpScreen()
