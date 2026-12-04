@@ -166,17 +166,12 @@ namespace Roguelike.UI
                     margin + Mathf.Max(0f, (maxHeight - frameHeight) * 0.5f),
                     frameWidth,
                     frameHeight);
-                var innerRect = new Rect(
-                    frameRect.x + frameWidth * 0.0723f,
-                    frameRect.y + frameHeight * 0.0996f,
-                    frameWidth * (0.9277f - 0.0723f),
-                    frameHeight * (0.9004f - 0.0996f));
-
+                // 背景铺满整个屏幕，再叠加中心透明的边框，避免宽屏左右出现黑边
                 UiTheme.Fill(full, new Color(0.012f, 0.011f, 0.016f, 1f));
                 if (_backgroundTexture != null)
-                    GUI.DrawTexture(innerRect, _backgroundTexture, ScaleMode.ScaleAndCrop, false);
+                    GUI.DrawTexture(full, _backgroundTexture, ScaleMode.ScaleAndCrop, false);
 
-                UiTheme.Fill(innerRect, new Color(0.008f, 0.007f, 0.012f, 0.16f));
+                UiTheme.Fill(full, new Color(0.008f, 0.007f, 0.012f, 0.16f));
 
                 Color previous = GUI.color;
                 GUI.color = new Color(1f, 1f, 1f, 0.96f);
