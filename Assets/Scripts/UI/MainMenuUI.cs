@@ -549,10 +549,10 @@ namespace Roguelike.UI
                 _treeTitleStyle,
                 UiTheme.GoldBright);
             UiTheme.DrawLabelShadow(
-                new Rect(panel.x + 30f, panel.y + 50f, panel.width - 60f, 16f),
+                new Rect(panel.x + 30f, panel.y + 48f, panel.width - 60f, 18f),
                 "移动、战斗与交互",
-                UiTheme.Tiny,
-                UiTheme.Muted);
+                UiTheme.Small,
+                new Color(0.78f, 0.75f, 0.68f, 1f));
             UiTheme.DrawDivider(new Rect(panel.x + 34f, panel.y + 76f, panel.width - 68f, 1f));
 
             DrawHelpContent(panel);
@@ -1075,24 +1075,24 @@ namespace Roguelike.UI
             DrawControl(rightX, rowY + rowGap * 3f, colWidth, "暂停", "Esc");
 
             UiTheme.DrawLabelShadow(
-                new Rect(panel.x + 24f, panel.y + 226f, panel.width - 48f, 18f),
+                new Rect(panel.x + 24f, panel.y + 226f, panel.width - 48f, 20f),
                 "战斗房会锁门；清空敌人后房门重新开启。",
-                UiTheme.Tiny,
-                UiTheme.Muted);
+                UiTheme.Small,
+                new Color(0.80f, 0.77f, 0.70f, 1f));
         }
 
         private static void DrawControl(float x, float y, float width, string label, string value)
         {
             UiTheme.DrawLabelShadow(
-                new Rect(x, y, 104f, 22f),
+                new Rect(x, y, 104f, 24f),
                 label,
-                UiTheme.Small,
-                UiTheme.GoldDim);
+                UiTheme.Body,
+                new Color(0.93f, 0.76f, 0.42f, 1f));
             UiTheme.DrawLabelShadow(
-                new Rect(x + 108f, y, width - 108f, 22f),
+                new Rect(x + 108f, y, width - 108f, 24f),
                 value,
-                UiTheme.Small,
-                UiTheme.Text);
+                UiTheme.Body,
+                new Color(0.94f, 0.92f, 0.87f, 1f));
         }
 
         private void HandleKeyboard()
