@@ -33,6 +33,7 @@ namespace Roguelike.Combat
 
         private const float BarHeight = 58f;
         private const float BackpackButtonSize = 40f;
+        private const float CoinBlockWidth = 134f;
         private const float TopBarCapUv = 500f / 5066f;
         private const float TopBarCapAspect = 500f / 415f;
 
@@ -280,11 +281,13 @@ namespace Roguelike.Combat
             x = DrawVital(x, y, slot, heartIcon, "生命", $"{health.Health}/{health.MaxHealth}", healthRatio, UiTheme.Health, 100f);
             x = DrawVital(x, y, slot, shieldIcon, "护盾", $"{health.Shield}/{health.MaxShield}", shieldRatio, UiTheme.Shield, 92f);
 
-            UiTheme.DrawIconSlot(new Rect(x, y, slot, slot), coinIcon, UiTheme.Coin);
-            x += slot + 8f;
+            // 金币放在最右上角，背包与地图整体左移让位
+            float coinX = Screen.width - BarHeight * TopBarCapAspect - 14f - CoinBlockWidth;
+
+            UiTheme.DrawIconSlot(new Rect(coinX, y, slot, slot), coinIcon, UiTheme.Coin);
             int coins = wallet != null ? wallet.Coins : 0;
-            UiTheme.DrawLabelShadow(new Rect(x, 7f, 92f, 24f), coins.ToString(), UiTheme.Value, UiTheme.Coin);
-            UiTheme.DrawLabelShadow(new Rect(x, 32f, 92f, 16f), "金币", UiTheme.Small, UiTheme.Muted);
+            UiTheme.DrawLabelShadow(new Rect(coinX + slot + 8f, 7f, 92f, 24f), coins.ToString(), UiTheme.Value, UiTheme.Coin);
+            UiTheme.DrawLabelShadow(new Rect(coinX + slot + 8f, 32f, 92f, 16f), "金币", UiTheme.Small, UiTheme.Muted);
         }
 
         /// <summary>用 3 段九宫格绘制顶栏贴图：左右骷髅端头保持比例，中间石墙横向拉伸。</summary>
@@ -417,7 +420,7 @@ namespace Roguelike.Combat
         private Rect GetBackpackButtonRect()
         {
             return new Rect(
-                Screen.width - BackpackButtonSize - 14f - BarHeight * TopBarCapAspect,
+                Screen.width - BackpackButtonSize - 14f - BarHeight * TopBarCapAspect - CoinBlockWidth - 10f,
                 (BarHeight - BackpackButtonSize) * 0.5f,
                 BackpackButtonSize,
                 BackpackButtonSize);
