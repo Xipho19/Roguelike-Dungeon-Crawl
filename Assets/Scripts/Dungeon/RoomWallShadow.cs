@@ -13,10 +13,10 @@ namespace Roguelike.Dungeon
         private const string SpritePath = "FBU/wall_shadow";
 
         [Tooltip("阴影延伸进房间的深度（世界单位）")]
-        [SerializeField] private float depth = 0.75f;
+        [SerializeField] private float depth = 1.1f;
 
         [Tooltip("阴影最深处的整体强度")]
-        [SerializeField, Range(0f, 1f)] private float strength = 0.85f;
+        [SerializeField, Range(0f, 1f)] private float strength = 0.9f;
 
         /// <summary>阴影条带的 sortingOrder：在地砖（-10）之上、门标记（-8）之下。</summary>
         public const int SortingOrder = -9;

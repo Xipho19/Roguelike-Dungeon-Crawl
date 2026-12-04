@@ -1,0 +1,1341 @@
+fileFormatVersion: 2
+guid: 053a48f19cb89ed4db0d819b7048dab3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 740997668624576010
+    second: Earth5_0
+  - first:
+      213: 6251082952407684157
+    second: Earth5_1
+  - first:
+      213: 5425265840830130010
+    second: Earth5_2
+  - first:
+      213: -6151572477867174480
+    second: Earth5_3
+  - first:
+      213: -5286337293506533001
+    second: Earth5_4
+  - first:
+      213: 3879372391766093126
+    second: Earth5_5
+  - first:
+      213: -8048152905990213301
+    second: Earth5_6
+  - first:
+      213: 1168645801552974748
+    second: Earth5_7
+  - first:
+      213: -3674504815235377218
+    second: Earth5_8
+  - first:
+      213: 1772952217349905218
+    second: Earth5_9
+  - first:
+      213: -1130235527481759706
+    second: Earth5_10
+  - first:
+      213: 1483109632760816135
+    second: Earth5_11
+  - first:
+      213: -6969206545744924396
+    second: Earth5_12
+  - first:
+      213: -5302724119665854977
+    second: Earth5_13
+  - first:
+      213: -3930430170419063840
+    second: Earth5_14
+  - first:
+      213: 4936026168831324050
+    second: Earth5_15
+  - first:
+      213: -4656660287197254354
+    second: Earth5_16
+  - first:
+      213: 6213448988512256546
+    second: Earth5_17
+  - first:
+      213: 6118893219015680900
+    second: Earth5_18
+  - first:
+      213: -9153087961852994879
+    second: Earth5_19
+  - first:
+      213: 6602756579690100677
+    second: Earth5_20
+  - first:
+      213: -4760554956712817271
+    second: Earth5_21
+  - first:
+      213: -6663925680851132307
+    second: Earth5_22
+  - first:
+      213: -752935781708393849
+    second: Earth5_23
+  - first:
+      213: -5674250867868103055
+    second: Earth5_24
+  - first:
+      213: 7132884915031426230
+    second: Earth5_25
+  - first:
+      213: -3381270596714647447
+    second: Earth5_26
+  - first:
+      213: -540642254572875462
+    second: Earth5_27
+  - first:
+      213: 4807106765863842833
+    second: Earth5_28
+  - first:
+      213: 9048430844669175126
+    second: Earth5_29
+  - first:
+      213: -6139433038147057719
+    second: Earth5_30
+  - first:
+      213: -9189277053681859501
+    second: Earth5_31
+  - first:
+      213: 215819428850074873
+    second: Earth5_32
+  - first:
+      213: -3724041603050640278
+    second: Earth5_33
+  - first:
+      213: -6810735240889597417
+    second: Earth5_34
+  - first:
+      213: -1606161722766609493
+    second: Earth5_35
+  - first:
+      213: -3330437861150186322
+    second: Earth5_36
+  - first:
+      213: 8032230492567513326
+    second: Earth5_37
+  - first:
+      213: -4279590302981602161
+    second: Earth5_38
+  - first:
+      213: 2501535286103658780
+    second: Earth5_39
+  - first:
+      213: 6212272452026490457
+    second: Earth5_40
+  - first:
+      213: 1094682148389518693
+    second: Earth5_41
+  - first:
+      213: 3010821320692448165
+    second: Earth5_42
+  - first:
+      213: -8341937126604644817
+    second: Earth5_43
+  - first:
+      213: -6726624603141819921
+    second: Earth5_44
+  - first:
+      213: 1379816901003659205
+    second: Earth5_45
+  - first:
+      213: 9045249111215784377
+    second: Earth5_46
+  - first:
+      213: -5267902763641839204
+    second: Earth5_47
+  - first:
+      213: -5192295050701654964
+    second: Earth5_48
+  - first:
+      213: -1556188082028634911
+    second: Earth5_49
+  - first:
+      213: -7928003439671955254
+    second: Earth5_50
+  - first:
+      213: 8956726580794347081
+    second: Earth5_51
+  - first:
+      213: 3599417327750179170
+    second: Earth5_52
+  - first:
+      213: -4030313378148143393
+    second: Earth5_53
+  - first:
+      213: -1372063429926824059
+    second: Earth5_54
+  - first:
+      213: -2121541090168108623
+    second: Earth5_55
+  - first:
+      213: -7841687230416985146
+    second: Earth5_56
+  - first:
+      213: -5029073006031110124
+    second: Earth5_57
+  - first:
+      213: -1032012112850926545
+    second: Earth5_58
+  - first:
+      213: -4070078634420792022
+    second: Earth5_59
+  - first:
+      213: 6723831208844445341
+    second: Earth5_60
+  - first:
+      213: 5351064155646427615
+    second: Earth5_61
+  - first:
+      213: -4732387785519303748
+    second: Earth5_62
+  - first:
+      213: -1602613189201796143
+    second: Earth5_63
+  - first:
+      213: 4030971808161423296
+    second: Earth5_64
+  - first:
+      213: 6687702102311166580
+    second: Earth5_65
+  - first:
+      213: 463531944852283764
+    second: Earth5_66
+  - first:
+      213: -8837024399954960078
+    second: Earth5_67
+  - first:
+      213: 370974411884888766
+    second: Earth5_68
+  - first:
+      213: 2103856862124607392
+    second: Earth5_69
+  - first:
+      213: -7871185414878443803
+    second: Earth5_70
+  - first:
+      213: 5722102775261512786
+    second: Earth5_71
+  - first:
+      213: -6049815780036069073
+    second: Earth5_72
+  - first:
+      213: 2004999456501336725
+    second: Earth5_73
+  - first:
+      213: 3388379952487971045
+    second: Earth5_74
+  - first:
+      213: 4262614008988616333
+    second: Earth5_75
+  - first:
+      213: 870076282393690544
+    second: Earth5_76
+  - first:
+      213: 4297523982714316478
+    second: Earth5_77
+  - first:
+      213: 5590917676237566164
+    second: Earth5_78
+  - first:
+      213: -7967235866373783697
+    second: Earth5_79
+  - first:
+      213: -9185674103435562048
+    second: Earth5_80
+  - first:
+      213: -4476557255492645733
+    second: Earth5_81
+  - first:
+      213: -995201081874108256
+    second: Earth5_82
+  - first:
+      213: 25117446196653003
+    second: Earth5_83
+  - first:
+      213: -522196743203986636
+    second: Earth5_84
+  - first:
+      213: -5137102191095656259
+    second: Earth5_85
+  - first:
+      213: 8335111116300773228
+    second: Earth5_86
+  - first:
+      213: -1586834919825258980
+    second: Earth5_87
+  - first:
+      213: -8782372497425122312
+    second: Earth5_88
+  - first:
+      213: 6714928468138630705
+    second: Earth5_89
+  - first:
+      213: -853335099848888050
+    second: Earth5_90
+  - first:
+      213: 5502947712200924009
+    second: Earth5_91
+  - first:
+      213: 5291266079508958407
+    second: Earth5_92
+  - first:
+      213: 7739388073015259470
+    second: Earth5_93
+  - first:
+      213: 7211418223197354563
+    second: Earth5_94
+  - first:
+      213: -1823612059013272862
+    second: Earth5_95
+  - first:
+      213: -7856582047576115906
+    second: Earth5_96
+  - first:
+      213: -6344688502243423120
+    second: Earth5_97
+  - first:
+      213: -4852420534264028092
+    second: Earth5_98
+  - first:
+      213: 8094906643853932808
+    second: Earth5_99
+  - first:
+      213: 521575347176444492
+    second: Earth5_100
+  - first:
+      213: 5404686153689691994
+    second: Earth5_101
+  - first:
+      213: -1889815539235056533
+    second: Earth5_102
+  - first:
+      213: 8362066748127529370
+    second: Earth5_103
+  - first:
+      213: -4520707461937326384
+    second: Earth5_104
+  - first:
+      213: -1897285320547940604
+    second: Earth5_105
+  - first:
+      213: -5394503065744098283
+    second: Earth5_106
+  - first:
+      213: -1427190791459481387
+    second: Earth5_107
+  - first:
+      213: 4345450322309091598
+    second: Earth5_108
+  - first:
+      213: 7278310632132905798
+    second: Earth5_109
+  - first:
+      213: 47222014895937952
+    second: Earth5_110
+  - first:
+      213: -5600333332304413371
+    second: Earth5_000
+  - first:
+      213: 697478966644230977
+    second: Earth5_001
+  - first:
+      213: 4489024210337121820
+    second: Earth5_002
+  - first:
+      213: 5031924676642557364
+    second: Earth5_003
+  - first:
+      213: 3489683929913647665
+    second: Earth5_004
+  - first:
+      213: 1537498253912152592
+    second: Earth5_005
+  - first:
+      213: 6483471883812448439
+    second: Earth5_006
+  - first:
+      213: 5879021323200463507
+    second: Earth5_007
+  - first:
+      213: -4901991555216652798
+    second: Earth5_008
+  - first:
+      213: 3654939956107792193
+    second: Earth5_009
+  - first:
+      213: -7470451883525408482
+    second: Earth5_010
+  - first:
+      213: -4874485009302283922
+    second: Earth5_011
+  - first:
+      213: -6206638025562937169
+    second: Earth5_012
+  - first:
+      213: -3601001130121194210
+    second: Earth5_013
+  - first:
+      213: -8348447193496715329
+    second: Earth5_014
+  - first:
+      213: -8404208580805097274
+    second: Earth5_015
+  - first:
+      213: 3301909089470560078
+    second: Earth5_016
+  - first:
+      213: 6464566771526074612
+    second: Earth5_017
+  - first:
+      213: -6339937547993051794
+    second: Earth5_018
+  - first:
+      213: -5726266659954269314
+    second: Earth5_019
+  - first:
+      213: 6147911846736522457
+    second: Earth5_020
+  - first:
+      213: -866561612780661225
+    second: Earth5_021
+  - first:
+      213: -7804996844984268589
+    second: Earth5_022
+  - first:
+      213: -11239732930676283
+    second: Earth5_023
+  - first:
+      213: -6298056694959878859
+    second: Earth5_024
+  - first:
+      213: 2911831204765878727
+    second: Earth5_025
+  - first:
+      213: -4024653746110174384
+    second: Earth5_026
+  - first:
+      213: -5649570836014665517
+    second: Earth5_027
+  - first:
+      213: 640378048625594330
+    second: Earth5_028
+  - first:
+      213: 9184306297930601715
+    second: Earth5_029
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 192
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Earth5_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 960
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54d3730918e9742b0800000000000000
+      internalID: -5600333332304413371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth5_001
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 960
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14bc22dbc61fda900800000000000000
+      internalID: 697478966644230977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth5_002
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 960
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c16c5454cb73c4e30800000000000000
+      internalID: 4489024210337121820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth5_003
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 960
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bd4dc745dcf4d540800000000000000
+      internalID: 5031924676642557364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth5_004
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 960
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13264ec8b09dd6030800000000000000
+      internalID: 3489683929913647665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth5_005
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01a9733148a465510800000000000000
+      internalID: 1537498253912152592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth5_006
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b8afd1d35be9f950800000000000000
+      internalID: 6483471883812448439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth5_007
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3928f4cbeba769150800000000000000
+      internalID: 5879021323200463507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth5_008
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 206c85307a0a8fbb0800000000000000
+      internalID: -4901991555216652798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth5_009
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14fcf2f7684f8b230800000000000000
+      internalID: 3654939956107792193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth5_010
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e19f1d2979f935890800000000000000
+      internalID: -7470451883525408482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth5_011
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e69129dc5b95a5cb0800000000000000
+      internalID: -4874485009302283922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth5_012
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa8a3e499979dd9a0800000000000000
+      internalID: -6206638025562937169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth5_013
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1598531d8ca60ec0800000000000000
+      internalID: -3601001130121194210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth5_014
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbf758d628b542c80800000000000000
+      internalID: -8348447193496715329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth5_015
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c882dab2d04e5b80800000000000000
+      internalID: -8404208580805097274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth5_016
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e47b68692dcb2dd20800000000000000
+      internalID: 3301909089470560078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth5_017
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f00b9b5a31c6b950800000000000000
+      internalID: 6464566771526074612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth5_018
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6d86b9f3640408a0800000000000000
+      internalID: -6339937547993051794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth5_019
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e736344dfc63880b0800000000000000
+      internalID: -5726266659954269314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth5_020
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dc65276045c15550800000000000000
+      internalID: 6147911846736522457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth5_021
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 716183eedca59f3f0800000000000000
+      internalID: -866561612780661225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth5_022
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d80badd8b41fa390800000000000000
+      internalID: -7804996844984268589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth5_023
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c9fb4fb58118dff0800000000000000
+      internalID: -11239732930676283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth5_024
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53d45a1fdcec898a0800000000000000
+      internalID: -6298056694959878859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth5_025
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c9c7fd9d07e86820800000000000000
+      internalID: 2911831204765878727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth5_026
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05b682fcdbe8528c0800000000000000
+      internalID: -4024653746110174384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth5_027
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d070f1e141b891b0800000000000000
+      internalID: -5649570836014665517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth5_028
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adf494e317413e800800000000000000
+      internalID: 640378048625594330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth5_029
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f4598cdae5357f70800000000000000
+      internalID: 9184306297930601715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Earth5_0: 740997668624576010
+      Earth5_000: -5600333332304413371
+      Earth5_001: 697478966644230977
+      Earth5_002: 4489024210337121820
+      Earth5_003: 5031924676642557364
+      Earth5_004: 3489683929913647665
+      Earth5_005: 1537498253912152592
+      Earth5_006: 6483471883812448439
+      Earth5_007: 5879021323200463507
+      Earth5_008: -4901991555216652798
+      Earth5_009: 3654939956107792193
+      Earth5_010: -7470451883525408482
+      Earth5_011: -4874485009302283922
+      Earth5_012: -6206638025562937169
+      Earth5_013: -3601001130121194210
+      Earth5_014: -8348447193496715329
+      Earth5_015: -8404208580805097274
+      Earth5_016: 3301909089470560078
+      Earth5_017: 6464566771526074612
+      Earth5_018: -6339937547993051794
+      Earth5_019: -5726266659954269314
+      Earth5_020: 6147911846736522457
+      Earth5_021: -866561612780661225
+      Earth5_022: -7804996844984268589
+      Earth5_023: -11239732930676283
+      Earth5_024: -6298056694959878859
+      Earth5_025: 2911831204765878727
+      Earth5_026: -4024653746110174384
+      Earth5_027: -5649570836014665517
+      Earth5_028: 640378048625594330
+      Earth5_029: 9184306297930601715
+      Earth5_1: 6251082952407684157
+      Earth5_10: -1130235527481759706
+      Earth5_100: 521575347176444492
+      Earth5_101: 5404686153689691994
+      Earth5_102: -1889815539235056533
+      Earth5_103: 8362066748127529370
+      Earth5_104: -4520707461937326384
+      Earth5_105: -1897285320547940604
+      Earth5_106: -5394503065744098283
+      Earth5_107: -1427190791459481387
+      Earth5_108: 4345450322309091598
+      Earth5_109: 7278310632132905798
+      Earth5_11: 1483109632760816135
+      Earth5_110: 47222014895937952
+      Earth5_12: -6969206545744924396
+      Earth5_13: -5302724119665854977
+      Earth5_14: -3930430170419063840
+      Earth5_15: 4936026168831324050
+      Earth5_16: -4656660287197254354
+      Earth5_17: 6213448988512256546
+      Earth5_18: 6118893219015680900
+      Earth5_19: -9153087961852994879
+      Earth5_2: 5425265840830130010
+      Earth5_20: 6602756579690100677
+      Earth5_21: -4760554956712817271
+      Earth5_22: -6663925680851132307
+      Earth5_23: -752935781708393849
+      Earth5_24: -5674250867868103055
+      Earth5_25: 7132884915031426230
+      Earth5_26: -3381270596714647447
+      Earth5_27: -540642254572875462
+      Earth5_28: 4807106765863842833
+      Earth5_29: 9048430844669175126
+      Earth5_3: -6151572477867174480
+      Earth5_30: -6139433038147057719
+      Earth5_31: -9189277053681859501
+      Earth5_32: 215819428850074873
+      Earth5_33: -3724041603050640278
+      Earth5_34: -6810735240889597417
+      Earth5_35: -1606161722766609493
+      Earth5_36: -3330437861150186322
+      Earth5_37: 8032230492567513326
+      Earth5_38: -4279590302981602161
+      Earth5_39: 2501535286103658780
+      Earth5_4: -5286337293506533001
+      Earth5_40: 6212272452026490457
+      Earth5_41: 1094682148389518693
+      Earth5_42: 3010821320692448165
+      Earth5_43: -8341937126604644817
+      Earth5_44: -6726624603141819921
+      Earth5_45: 1379816901003659205
+      Earth5_46: 9045249111215784377
+      Earth5_47: -5267902763641839204
+      Earth5_48: -5192295050701654964
+      Earth5_49: -1556188082028634911
+      Earth5_5: 3879372391766093126
+      Earth5_50: -7928003439671955254
+      Earth5_51: 8956726580794347081
+      Earth5_52: 3599417327750179170
+      Earth5_53: -4030313378148143393
+      Earth5_54: -1372063429926824059
+      Earth5_55: -2121541090168108623
+      Earth5_56: -7841687230416985146
+      Earth5_57: -5029073006031110124
+      Earth5_58: -1032012112850926545
+      Earth5_59: -4070078634420792022
+      Earth5_6: -8048152905990213301
+      Earth5_60: 6723831208844445341
+      Earth5_61: 5351064155646427615
+      Earth5_62: -4732387785519303748
+      Earth5_63: -1602613189201796143
+      Earth5_64: 4030971808161423296
+      Earth5_65: 6687702102311166580
+      Earth5_66: 463531944852283764
+      Earth5_67: -8837024399954960078
+      Earth5_68: 370974411884888766
+      Earth5_69: 2103856862124607392
+      Earth5_7: 1168645801552974748
+      Earth5_70: -7871185414878443803
+      Earth5_71: 5722102775261512786
+      Earth5_72: -6049815780036069073
+      Earth5_73: 2004999456501336725
+      Earth5_74: 3388379952487971045
+      Earth5_75: 4262614008988616333
+      Earth5_76: 870076282393690544
+      Earth5_77: 4297523982714316478
+      Earth5_78: 5590917676237566164
+      Earth5_79: -7967235866373783697
+      Earth5_8: -3674504815235377218
+      Earth5_80: -9185674103435562048
+      Earth5_81: -4476557255492645733
+      Earth5_82: -995201081874108256
+      Earth5_83: 25117446196653003
+      Earth5_84: -522196743203986636
+      Earth5_85: -5137102191095656259
+      Earth5_86: 8335111116300773228
+      Earth5_87: -1586834919825258980
+      Earth5_88: -8782372497425122312
+      Earth5_89: 6714928468138630705
+      Earth5_9: 1772952217349905218
+      Earth5_90: -853335099848888050
+      Earth5_91: 5502947712200924009
+      Earth5_92: 5291266079508958407
+      Earth5_93: 7739388073015259470
+      Earth5_94: 7211418223197354563
+      Earth5_95: -1823612059013272862
+      Earth5_96: -7856582047576115906
+      Earth5_97: -6344688502243423120
+      Earth5_98: -4852420534264028092
+      Earth5_99: 8094906643853932808
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

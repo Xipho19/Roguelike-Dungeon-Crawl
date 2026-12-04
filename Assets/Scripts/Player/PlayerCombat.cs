@@ -163,6 +163,11 @@ namespace Roguelike.Player
             _nextFireTime = Time.time + Mathf.Max(0.05f, interval);
             AudioService.Play(weapon.fireSound, weapon.fireVolume);
 
+            WeaponEffects.PlayFire(
+                weapon.kind,
+                (Vector2)transform.position + direction * Mathf.Max(0.35f, spawnOffset * 0.7f),
+                direction);
+
             float shotSpread = weapon.spreadStep > 0f ? weapon.spreadStep : spreadStep;
             float startAngle = -(shots - 1) * shotSpread * 0.5f;
 
@@ -189,6 +194,9 @@ namespace Roguelike.Player
                     weapon.projectileScale,
                     weapon.projectileColor,
                     weapon.rotateProjectile);
+
+                WeaponEffects.ImpactStyle impact = WeaponEffects.GetImpact(weapon.kind);
+                tear.SetImpactEffect(impact.sheet, impact.scale, impact.color);
             }
 
             return true;
@@ -254,6 +262,9 @@ namespace Roguelike.Player
             else
                 SpawnComboSlash(weapon, direction, side, aimAngle);
 
+            if (finisher)
+                WeaponEffects.PlayMeleeFinisher(weapon.kind, transform.position, direction);
+
             RoomView room = tracker != null ? tracker.CurrentRoom : null;
             Collider2D[] overlaps = Physics2D.OverlapCircleAll(transform.position, radius);
             var damaged = new HashSet<Enemy>();
@@ -275,7 +286,11 @@ namespace Roguelike.Player
                     RoomView propRoom = prop.GetComponentInParent<RoomView>();
                     if (room != null && propRoom != null && propRoom != room) continue;
 
-                    if (hitProps.Add(prop)) prop.TakeHit();
+                    if (hitProps.Add(prop))
+                    {
+                        prop.TakeHit();
+                        WeaponEffects.PlayImpact(weapon.kind, prop.transform.position);
+                    }
                     continue;
                 }
 
@@ -300,6 +315,8 @@ namespace Roguelike.Player
                         modifiers.poisonTicks,
                         modifiers.poisonInterval);
                 }
+
+                WeaponEffects.PlayImpact(weapon.kind, enemy.transform.position);
             }
 
             return true;

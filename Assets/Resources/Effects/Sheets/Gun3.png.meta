@@ -1,0 +1,1021 @@
+fileFormatVersion: 2
+guid: 54363ad1c66baf34380140e5a9559016
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4278688042836011639
+    second: Gun3_0
+  - first:
+      213: 2212709567524753673
+    second: Gun3_1
+  - first:
+      213: 6655213943228639429
+    second: Gun3_2
+  - first:
+      213: 2355403737262877082
+    second: Gun3_3
+  - first:
+      213: 1264507048332861370
+    second: Gun3_4
+  - first:
+      213: -7736350592154049597
+    second: Gun3_5
+  - first:
+      213: 3767501469239017306
+    second: Gun3_6
+  - first:
+      213: 2495572459560988096
+    second: Gun3_7
+  - first:
+      213: -5236101172998866110
+    second: Gun3_8
+  - first:
+      213: 7291531122402898674
+    second: Gun3_9
+  - first:
+      213: 8504210690362131974
+    second: Gun3_10
+  - first:
+      213: 1794605976949075204
+    second: Gun3_11
+  - first:
+      213: 7362595439522653714
+    second: Gun3_12
+  - first:
+      213: -8702432529859994628
+    second: Gun3_13
+  - first:
+      213: -5311470066306214928
+    second: Gun3_14
+  - first:
+      213: -7092047924786720392
+    second: Gun3_15
+  - first:
+      213: -2062815552569256852
+    second: Gun3_16
+  - first:
+      213: 1110295650584104478
+    second: Gun3_17
+  - first:
+      213: -1474729755935265951
+    second: Gun3_18
+  - first:
+      213: -1098812722990601945
+    second: Gun3_19
+  - first:
+      213: 3185813555569455935
+    second: Gun3_20
+  - first:
+      213: -7127110018839439088
+    second: Gun3_21
+  - first:
+      213: -7811458928755361102
+    second: Gun3_22
+  - first:
+      213: -5588607012179343938
+    second: Gun3_23
+  - first:
+      213: -8994972902094787362
+    second: Gun3_24
+  - first:
+      213: -3802829630896554839
+    second: Gun3_25
+  - first:
+      213: 1828328449212794253
+    second: Gun3_26
+  - first:
+      213: 1030367083713541578
+    second: Gun3_27
+  - first:
+      213: -6870213610709826731
+    second: Gun3_28
+  - first:
+      213: -7699725636373352977
+    second: Gun3_29
+  - first:
+      213: 3126677278386850992
+    second: Gun3_30
+  - first:
+      213: 5577681227299416834
+    second: Gun3_31
+  - first:
+      213: 8252260942247907450
+    second: Gun3_32
+  - first:
+      213: 6292809426388721832
+    second: Gun3_33
+  - first:
+      213: 6806865114098474657
+    second: Gun3_34
+  - first:
+      213: -2430747856490698144
+    second: Gun3_35
+  - first:
+      213: -3299295958837285445
+    second: Gun3_36
+  - first:
+      213: 5476317609265160505
+    second: Gun3_37
+  - first:
+      213: -5479086332436436102
+    second: Gun3_38
+  - first:
+      213: -7557518867285569045
+    second: Gun3_39
+  - first:
+      213: -3273465909824030364
+    second: Gun3_40
+  - first:
+      213: 4140185080900313367
+    second: Gun3_41
+  - first:
+      213: 389645069484664819
+    second: Gun3_42
+  - first:
+      213: 2734560554580164436
+    second: Gun3_43
+  - first:
+      213: 2558498071326118988
+    second: Gun3_44
+  - first:
+      213: 3560681391133157281
+    second: Gun3_45
+  - first:
+      213: 2824309127251824148
+    second: Gun3_46
+  - first:
+      213: 116355525327171812
+    second: Gun3_47
+  - first:
+      213: -328401420428953267
+    second: Gun3_48
+  - first:
+      213: -210681751858643570
+    second: Gun3_49
+  - first:
+      213: 7603854053467837903
+    second: Gun3_50
+  - first:
+      213: -804767401978309227
+    second: Gun3_51
+  - first:
+      213: 894588802782813310
+    second: Gun3_52
+  - first:
+      213: -7758799980171328296
+    second: Gun3_53
+  - first:
+      213: -535249862354188163
+    second: Gun3_54
+  - first:
+      213: -351369831861508606
+    second: Gun3_55
+  - first:
+      213: -4997490922714476226
+    second: Gun3_56
+  - first:
+      213: 5599880305555363226
+    second: Gun3_57
+  - first:
+      213: 1106710058248945599
+    second: Gun3_58
+  - first:
+      213: 6015894706279926693
+    second: Gun3_59
+  - first:
+      213: 3839001489635935210
+    second: Gun3_60
+  - first:
+      213: 8814019706479370155
+    second: Gun3_61
+  - first:
+      213: 7349451178963870237
+    second: Gun3_62
+  - first:
+      213: 2632077875921432787
+    second: Gun3_63
+  - first:
+      213: 1456845291621768479
+    second: Gun3_64
+  - first:
+      213: -8358804441932780433
+    second: Gun3_65
+  - first:
+      213: 4710703715652835306
+    second: Gun3_66
+  - first:
+      213: -6459186310143001907
+    second: Gun3_67
+  - first:
+      213: 2958653630129434188
+    second: Gun3_68
+  - first:
+      213: 7241146635177166295
+    second: Gun3_69
+  - first:
+      213: -2982752406457370090
+    second: Gun3_70
+  - first:
+      213: -7052721951218563944
+    second: Gun3_71
+  - first:
+      213: 8165866842525365814
+    second: Gun3_72
+  - first:
+      213: -2790010296207400591
+    second: Gun3_73
+  - first:
+      213: 8073181084341711636
+    second: Gun3_74
+  - first:
+      213: -8262913323251064926
+    second: Gun3_75
+  - first:
+      213: -3442552585325329419
+    second: Gun3_76
+  - first:
+      213: 5285616458733051816
+    second: Gun3_77
+  - first:
+      213: 1849961735582766139
+    second: Gun3_78
+  - first:
+      213: -2405345386187830152
+    second: Gun3_79
+  - first:
+      213: 9043034747479743341
+    second: Gun3_80
+  - first:
+      213: 4046175259312423659
+    second: Gun3_81
+  - first:
+      213: 1997850855865078178
+    second: Gun3_82
+  - first:
+      213: -3647849800576321910
+    second: Gun3_83
+  - first:
+      213: -2848595205097820220
+    second: Gun3_84
+  - first:
+      213: 119339962762360915
+    second: Gun3_85
+  - first:
+      213: -7777017923714575684
+    second: Gun3_86
+  - first:
+      213: 4979994615123610346
+    second: Gun3_87
+  - first:
+      213: 91257617469255440
+    second: Gun3_88
+  - first:
+      213: 6316556588295080465
+    second: Gun3_89
+  - first:
+      213: -3375867401896341929
+    second: Gun3_90
+  - first:
+      213: 5304177756947272976
+    second: Gun3_91
+  - first:
+      213: 1747642375420433417
+    second: Gun3_92
+  - first:
+      213: 2396734934439942858
+    second: Gun3_93
+  - first:
+      213: -7794007816435292978
+    second: Gun3_94
+  - first:
+      213: -4685798805682583808
+    second: Gun3_95
+  - first:
+      213: 6014139153477275137
+    second: Gun3_000
+  - first:
+      213: 6970907965683526998
+    second: Gun3_001
+  - first:
+      213: -4422289455945778257
+    second: Gun3_002
+  - first:
+      213: -4268649326074510743
+    second: Gun3_003
+  - first:
+      213: 4564372917096409908
+    second: Gun3_004
+  - first:
+      213: 9165259172394206109
+    second: Gun3_005
+  - first:
+      213: 9065049776801029703
+    second: Gun3_006
+  - first:
+      213: 4006869755088385815
+    second: Gun3_007
+  - first:
+      213: -4206063506475916060
+    second: Gun3_008
+  - first:
+      213: -7607370709885271194
+    second: Gun3_009
+  - first:
+      213: 1529484463004104737
+    second: Gun3_010
+  - first:
+      213: -2945994725000625826
+    second: Gun3_011
+  - first:
+      213: -7289801185030234336
+    second: Gun3_012
+  - first:
+      213: -3290293859078875105
+    second: Gun3_013
+  - first:
+      213: 3441968696019438428
+    second: Gun3_014
+  - first:
+      213: 1229030374521730567
+    second: Gun3_015
+  - first:
+      213: 6261117985622079536
+    second: Gun3_016
+  - first:
+      213: 6405163488852329999
+    second: Gun3_017
+  - first:
+      213: -7563535211938176923
+    second: Gun3_018
+  - first:
+      213: -1617851723731899765
+    second: Gun3_019
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 192
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Gun3_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10e08c022b3867350800000000000000
+      internalID: 6014139153477275137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gun3_001
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65de1808cd3adb060800000000000000
+      internalID: 6970907965683526998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gun3_002
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fab756c8b2fd0a2c0800000000000000
+      internalID: -4422289455945778257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gun3_003
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9624e90ed06b2c4c0800000000000000
+      internalID: -4268649326074510743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gun3_004
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43be1f92cf8e75f30800000000000000
+      internalID: 4564372917096409908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gun3_005
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9382fc58aa813f70800000000000000
+      internalID: 9165259172394206109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gun3_006
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74e95794eb68dcd70800000000000000
+      internalID: 9065049776801029703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gun3_007
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 717bc4d10d24b9730800000000000000
+      internalID: 4006869755088385815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gun3_008
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e4e4c9868f01a5c0800000000000000
+      internalID: -4206063506475916060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gun3_009
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 663c39a15a03d6690800000000000000
+      internalID: -7607370709885271194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gun3_010
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 128b6daf302d93510800000000000000
+      internalID: 1529484463004104737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gun3_011
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e51c92af769bd17d0800000000000000
+      internalID: -2945994725000625826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gun3_012
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02f1d0bf17c65da90800000000000000
+      internalID: -7289801185030234336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gun3_013
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1854fafa278652d0800000000000000
+      internalID: -3290293859078875105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gun3_014
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5bc04eea4454cf20800000000000000
+      internalID: 3441968696019438428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gun3_015
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 706788b2d946e0110800000000000000
+      internalID: 1229030374521730567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gun3_016
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03830d592a5f3e650800000000000000
+      internalID: 6261117985622079536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gun3_017
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f064851d146b3e850800000000000000
+      internalID: 6405163488852329999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gun3_018
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 560244e4ccce80790800000000000000
+      internalID: -7563535211938176923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gun3_019
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8ae4b3dd6c3c89e0800000000000000
+      internalID: -1617851723731899765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Gun3_0: 4278688042836011639
+      Gun3_000: 6014139153477275137
+      Gun3_001: 6970907965683526998
+      Gun3_002: -4422289455945778257
+      Gun3_003: -4268649326074510743
+      Gun3_004: 4564372917096409908
+      Gun3_005: 9165259172394206109
+      Gun3_006: 9065049776801029703
+      Gun3_007: 4006869755088385815
+      Gun3_008: -4206063506475916060
+      Gun3_009: -7607370709885271194
+      Gun3_010: 1529484463004104737
+      Gun3_011: -2945994725000625826
+      Gun3_012: -7289801185030234336
+      Gun3_013: -3290293859078875105
+      Gun3_014: 3441968696019438428
+      Gun3_015: 1229030374521730567
+      Gun3_016: 6261117985622079536
+      Gun3_017: 6405163488852329999
+      Gun3_018: -7563535211938176923
+      Gun3_019: -1617851723731899765
+      Gun3_1: 2212709567524753673
+      Gun3_10: 8504210690362131974
+      Gun3_11: 1794605976949075204
+      Gun3_12: 7362595439522653714
+      Gun3_13: -8702432529859994628
+      Gun3_14: -5311470066306214928
+      Gun3_15: -7092047924786720392
+      Gun3_16: -2062815552569256852
+      Gun3_17: 1110295650584104478
+      Gun3_18: -1474729755935265951
+      Gun3_19: -1098812722990601945
+      Gun3_2: 6655213943228639429
+      Gun3_20: 3185813555569455935
+      Gun3_21: -7127110018839439088
+      Gun3_22: -7811458928755361102
+      Gun3_23: -5588607012179343938
+      Gun3_24: -8994972902094787362
+      Gun3_25: -3802829630896554839
+      Gun3_26: 1828328449212794253
+      Gun3_27: 1030367083713541578
+      Gun3_28: -6870213610709826731
+      Gun3_29: -7699725636373352977
+      Gun3_3: 2355403737262877082
+      Gun3_30: 3126677278386850992
+      Gun3_31: 5577681227299416834
+      Gun3_32: 8252260942247907450
+      Gun3_33: 6292809426388721832
+      Gun3_34: 6806865114098474657
+      Gun3_35: -2430747856490698144
+      Gun3_36: -3299295958837285445
+      Gun3_37: 5476317609265160505
+      Gun3_38: -5479086332436436102
+      Gun3_39: -7557518867285569045
+      Gun3_4: 1264507048332861370
+      Gun3_40: -3273465909824030364
+      Gun3_41: 4140185080900313367
+      Gun3_42: 389645069484664819
+      Gun3_43: 2734560554580164436
+      Gun3_44: 2558498071326118988
+      Gun3_45: 3560681391133157281
+      Gun3_46: 2824309127251824148
+      Gun3_47: 116355525327171812
+      Gun3_48: -328401420428953267
+      Gun3_49: -210681751858643570
+      Gun3_5: -7736350592154049597
+      Gun3_50: 7603854053467837903
+      Gun3_51: -804767401978309227
+      Gun3_52: 894588802782813310
+      Gun3_53: -7758799980171328296
+      Gun3_54: -535249862354188163
+      Gun3_55: -351369831861508606
+      Gun3_56: -4997490922714476226
+      Gun3_57: 5599880305555363226
+      Gun3_58: 1106710058248945599
+      Gun3_59: 6015894706279926693
+      Gun3_6: 3767501469239017306
+      Gun3_60: 3839001489635935210
+      Gun3_61: 8814019706479370155
+      Gun3_62: 7349451178963870237
+      Gun3_63: 2632077875921432787
+      Gun3_64: 1456845291621768479
+      Gun3_65: -8358804441932780433
+      Gun3_66: 4710703715652835306
+      Gun3_67: -6459186310143001907
+      Gun3_68: 2958653630129434188
+      Gun3_69: 7241146635177166295
+      Gun3_7: 2495572459560988096
+      Gun3_70: -2982752406457370090
+      Gun3_71: -7052721951218563944
+      Gun3_72: 8165866842525365814
+      Gun3_73: -2790010296207400591
+      Gun3_74: 8073181084341711636
+      Gun3_75: -8262913323251064926
+      Gun3_76: -3442552585325329419
+      Gun3_77: 5285616458733051816
+      Gun3_78: 1849961735582766139
+      Gun3_79: -2405345386187830152
+      Gun3_8: -5236101172998866110
+      Gun3_80: 9043034747479743341
+      Gun3_81: 4046175259312423659
+      Gun3_82: 1997850855865078178
+      Gun3_83: -3647849800576321910
+      Gun3_84: -2848595205097820220
+      Gun3_85: 119339962762360915
+      Gun3_86: -7777017923714575684
+      Gun3_87: 4979994615123610346
+      Gun3_88: 91257617469255440
+      Gun3_89: 6316556588295080465
+      Gun3_9: 7291531122402898674
+      Gun3_90: -3375867401896341929
+      Gun3_91: 5304177756947272976
+      Gun3_92: 1747642375420433417
+      Gun3_93: 2396734934439942858
+      Gun3_94: -7794007816435292978
+      Gun3_95: -4685798805682583808
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

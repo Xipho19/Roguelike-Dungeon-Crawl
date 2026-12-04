@@ -14,19 +14,37 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Roguelike.Dungeon.FloorTheme
   displayName: "\u9ED1\u66DC"
   order: 5
-  floorTint: {r: 0.56, g: 0.3, b: 0.82, a: 1}
-  wallTint: {r: 0.3, g: 0.16, b: 0.44, a: 1}
-  cameraBackground: {r: 0.025, g: 0.006, b: 0.045, a: 1}
-  floorVariants:
-  - {fileID: 21300000, guid: a6462b05e5928b844bb4342fa3522f57, type: 3}
-  - {fileID: 21300000, guid: 10c8746e3fa90294d92459b9822992ec, type: 3}
-  - {fileID: 21300000, guid: ec1d53a9c4b3d90419db44e1ce51695f, type: 3}
-  - {fileID: 21300000, guid: 0c936508f2244d64ca379afde442f905, type: 3}
-  - {fileID: 21300000, guid: eb082d0deb1515548849e215d6c06470, type: 3}
-  - {fileID: 21300000, guid: 11d92c3ae56d60a418e36111697bf6a3, type: 3}
-  - {fileID: 21300000, guid: 0cfc0946e6c005e4f9217911f82e11d2, type: 3}
-  - {fileID: 21300000, guid: 95cff50219e38614f8acf44f1f1b2a00, type: 3}
-  wallSprite: {fileID: 21300000, guid: a5e94a960868102459388f5972eb8594, type: 3}
+  floorTint: {r: 0.46, g: 0.24, b: 0.6, a: 1}
+  wallTint: {r: 0.38, g: 0.2, b: 0.52, a: 1}
+  cameraBackground: {r: 0.02, g: 0.005, b: 0.04, a: 1}
+  floorTexture: {fileID: 21300000, guid: 924da7f2fc5832f4293cf5ee45e03d35, type: 3}
+  floorVariants: []
+  allowFloorFlip: 0
+  useRoomTypeTint: 0
+  hideLegacyDecorations: 1
+  hideDoorIndicators: 0
+  useDoorThresholds: 1
+  crateSprite: {fileID: 21300000, guid: 1703af31f117b8c44ae3f96d4d583377, type: 3}
+  crateAltSprite: {fileID: 21300000, guid: 7861f15da078f6f42a4a9264a9be770a, type: 3}
+  crateSprites:
+  - {fileID: 21300000, guid: 1703af31f117b8c44ae3f96d4d583377, type: 3}
+  - {fileID: 21300000, guid: 7861f15da078f6f42a4a9264a9be770a, type: 3}
+  chestSprite: {fileID: 21300000, guid: f7b4f1dab7aa9064eac7118fccfdb979, type: 3}
+  chestOpenSprite: {fileID: 21300000, guid: f7b4f1dab7aa9064eac7118fccfdb979, type: 3}
+  skullSprite: {fileID: 21300000, guid: 110ee22b6758c074788fb2732b312c82, type: 3}
+  columnSprite: {fileID: 21300000, guid: d7227b58e0b073145bd66b4af2c01c6f, type: 3}
+  columnLowerSprite: {fileID: 0}
+  columnUpperSprite: {fileID: 0}
+  brazierSprite: {fileID: 21300000, guid: 0bccce3b57b59634a81dd962a75608f7, type: 3}
+  urnSprite: {fileID: 21300000, guid: 7861f15da078f6f42a4a9264a9be770a, type: 3}
+  floorClutterSprites:
+  - {fileID: 21300000, guid: f5ba6bf06658e4745b847d25478ecca4, type: 3}
+  - {fileID: 21300000, guid: 085ef3fe823dddf4189dd1b05057c206, type: 3}
+  - {fileID: 21300000, guid: 8af790f76581aae459aeb531749ac645, type: 3}
+  - {fileID: 21300000, guid: 146e997caae8f874aa612fee6c810e88, type: 3}
+  wallSprite: {fileID: 21300000, guid: 52b369a7c5a7a5c44a5c28899ff2e837, type: 3}
+  wallHorizontalSprite: {fileID: 21300000, guid: 52b369a7c5a7a5c44a5c28899ff2e837, type: 3}
+  wallVerticalSprite: {fileID: 21300000, guid: e1e90b139cb68a6449bab7403e9ceeab, type: 3}
   bossVisual: 5
   commonEnemies:
   - {fileID: 1793504125285472137, guid: 349cceb8a31b35d46ad67a1bc947c1e5, type: 3}

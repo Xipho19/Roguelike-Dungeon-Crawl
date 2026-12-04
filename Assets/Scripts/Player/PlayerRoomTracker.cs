@@ -117,21 +117,21 @@ namespace Roguelike.Player
             return true;
         }
 
-        /// <summary>直接传送到指定房间（复活、传送、调试用）。</summary>
-        public void TeleportTo(RoomView room)
+        /// <summary>直接传送到指定房间（复活、传送、调试用）；可指定房间内的落点。</summary>
+        public void TeleportTo(RoomView room, Vector2? position = null)
         {
             if (room == null) return;
 
-            Vector2 center = room.WorldCenter;
+            Vector2 destination = position ?? room.WorldCenter;
 
             if (_rb != null)
             {
-                _rb.position = center;
+                _rb.position = destination;
                 _rb.linearVelocity = Vector2.zero;
             }
 
             // 同步 Transform，保证相机在同一帧就能读到新位置
-            transform.position = new Vector3(center.x, center.y, transform.position.z);
+            transform.position = new Vector3(destination.x, destination.y, transform.position.z);
 
             _currentRoom = room;
             _currentRoom.IsVisited = true;

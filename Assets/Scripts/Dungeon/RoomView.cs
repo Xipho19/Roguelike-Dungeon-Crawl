@@ -74,6 +74,7 @@ namespace Roguelike.Dungeon
         private Sprite _themeWallVertical;
         private FloorTheme _decorTheme;
         private RoomWallShadow _wallShadow;
+        private RoomWallDepth _wallDepth;
 
         public RoomType RoomType => roomType;
         public Vector2Int GridPosition => gridPosition;
@@ -343,7 +344,7 @@ namespace Roguelike.Dungeon
                 decorations.SetLegacyDecorVisible(!theme.hideLegacyDecorations);
             }
 
-            ApplyWallShadow();
+            ApplyWallShadow(theme.wallTint);
 
             if (walls == null) return;
 
@@ -356,8 +357,8 @@ namespace Roguelike.Dungeon
             }
         }
 
-        /// <summary>在房间内侧四面墙下铺一层渐变阴影；主题启用墙体时才有意义。</summary>
-        private void ApplyWallShadow()
+        /// <summary>在房间内侧四面墙下铺一层渐变阴影，并给顶墙补垂直墙面。</summary>
+        private void ApplyWallShadow(Color wallTint)
         {
             if (_wallShadow == null)
             {
@@ -367,6 +368,15 @@ namespace Roguelike.Dungeon
             }
 
             _wallShadow.Rebuild(footprint.x, footprint.y, doors);
+
+            if (_wallDepth == null)
+            {
+                var depthObject = new GameObject("WallDepth");
+                depthObject.transform.SetParent(transform, false);
+                _wallDepth = depthObject.AddComponent<RoomWallDepth>();
+            }
+
+            _wallDepth.Rebuild(footprint.x, footprint.y, doors, _themeWallHorizontal, wallTint);
         }
 
         /// <summary>

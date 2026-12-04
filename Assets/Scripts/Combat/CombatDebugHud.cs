@@ -29,12 +29,60 @@ namespace Roguelike.Combat
         [SerializeField] private Sprite shieldIcon;
         [SerializeField] private Sprite coinIcon;
         [SerializeField] private Sprite backpackIcon;
+        [SerializeField] private Sprite mapIcon;
 
         private const float BarHeight = 58f;
         private const float BackpackButtonSize = 40f;
-        private const int InventoryColumns = 6;
-        private const float InventoryCellHeight = 78f;
-        private const float InventoryCellGap = 10f;
+        private const float TopBarCapUv = 500f / 5066f;
+        private const float TopBarCapAspect = 500f / 415f;
+
+        private static Texture2D _topBarTexture;
+        private static bool _topBarTextureSearched;
+
+        private static Texture2D TopBarTexture
+        {
+            get
+            {
+                if (!_topBarTextureSearched)
+                {
+                    _topBarTextureSearched = true;
+                    _topBarTexture = Resources.Load<Texture2D>("UI/HUD/top_bar");
+                }
+                return _topBarTexture;
+            }
+        }
+        private const int InventoryColumns = 7;
+        private const int InventoryRows = 5;
+        private const int InventoryPageSize = InventoryColumns * InventoryRows;
+
+        private const float InventoryGridLeft = 0.0696f;
+        private const float InventoryGridRight = 0.9298f;
+        private const float InventoryGridTop = 0.1861f;
+        private const float InventoryGridBottom = 0.9058f;
+        private const float InventoryTitleLeft = 0.327f;
+        private const float InventoryTitleRight = 0.671f;
+        private const float InventoryTitleTop = 0.047f;
+        private const float InventoryTitleBottom = 0.095f;
+        private const float InventoryCloseLeft = 0.905f;
+        private const float InventoryCloseRight = 0.992f;
+        private const float InventoryCloseTop = 0f;
+        private const float InventoryCloseBottom = 0.112f;
+
+        private static Texture2D _inventoryPanelTexture;
+        private static bool _inventoryPanelTextureSearched;
+
+        private static Texture2D InventoryPanelTexture
+        {
+            get
+            {
+                if (!_inventoryPanelTextureSearched)
+                {
+                    _inventoryPanelTextureSearched = true;
+                    _inventoryPanelTexture = Resources.Load<Texture2D>("UI/HUD/inventory_panel");
+                }
+                return _inventoryPanelTexture;
+            }
+        }
 
         private string _toastText;
         private float _toastUntil;
@@ -46,7 +94,7 @@ namespace Roguelike.Combat
 
         private bool _inventoryOpen;
         private bool _pausedByInventory;
-        private Vector2 _inventoryScroll;
+        private int _inventoryPage;
         private ItemDefinition _hoveredInventoryItem;
         private static bool _anyInventoryOpen;
 
@@ -169,7 +217,7 @@ namespace Roguelike.Combat
         {
             _inventoryOpen = true;
             _anyInventoryOpen = true;
-            _inventoryScroll = Vector2.zero;
+            _inventoryPage = 0;
 
             _pausedByInventory = Time.timeScale > 0f;
             if (_pausedByInventory) Time.timeScale = 0f;
@@ -204,10 +252,11 @@ namespace Roguelike.Combat
         {
             var bar = new Rect(0f, 0f, Screen.width, BarHeight);
             UiTheme.DrawTopBar(bar);
+            DrawTopBarArt(bar);
 
             const float slot = 34f;
             float y = (BarHeight - slot) * 0.5f;
-            float x = 12f;
+            float x = BarHeight * TopBarCapAspect + 14f;
 
             int floor = runManager != null ? runManager.CurrentFloor : 1;
             string floorText = runManager != null && runManager.MaxFloor > 0
@@ -236,6 +285,36 @@ namespace Roguelike.Combat
             int coins = wallet != null ? wallet.Coins : 0;
             UiTheme.DrawLabelShadow(new Rect(x, 7f, 92f, 24f), coins.ToString(), UiTheme.Value, UiTheme.Coin);
             UiTheme.DrawLabelShadow(new Rect(x, 32f, 92f, 16f), "金币", UiTheme.Small, UiTheme.Muted);
+        }
+
+        /// <summary>用 3 段九宫格绘制顶栏贴图：左右骷髅端头保持比例，中间石墙横向拉伸。</summary>
+        private static void DrawTopBarArt(Rect bar)
+        {
+            Texture2D texture = TopBarTexture;
+            if (texture == null) return;
+
+            float capWidth = bar.height * TopBarCapAspect;
+            if (bar.width <= capWidth * 2f)
+            {
+                GUI.DrawTexture(bar, texture, ScaleMode.StretchToFill, true);
+                return;
+            }
+
+            Color previous = GUI.color;
+            GUI.color = Color.white;
+            GUI.DrawTextureWithTexCoords(
+                new Rect(bar.x, bar.y, capWidth, bar.height),
+                texture,
+                new Rect(0f, 0f, TopBarCapUv, 1f));
+            GUI.DrawTextureWithTexCoords(
+                new Rect(bar.xMax - capWidth, bar.y, capWidth, bar.height),
+                texture,
+                new Rect(1f - TopBarCapUv, 0f, TopBarCapUv, 1f));
+            GUI.DrawTextureWithTexCoords(
+                new Rect(bar.x + capWidth, bar.y, bar.width - capWidth * 2f, bar.height),
+                texture,
+                new Rect(TopBarCapUv, 0f, 1f - TopBarCapUv * 2f, 1f));
+            GUI.color = previous;
         }
 
         private static float DrawVital(
@@ -338,7 +417,7 @@ namespace Roguelike.Combat
         private Rect GetBackpackButtonRect()
         {
             return new Rect(
-                Screen.width - BackpackButtonSize - 14f,
+                Screen.width - BackpackButtonSize - 14f - BarHeight * TopBarCapAspect,
                 (BarHeight - BackpackButtonSize) * 0.5f,
                 BackpackButtonSize,
                 BackpackButtonSize);
@@ -356,6 +435,9 @@ namespace Roguelike.Combat
 
             if (Screen.width > 760)
             {
+                UiTheme.DrawIcon(
+                    new Rect(buttonRect.x - 148f, buttonRect.y + 10f, 22f, 20f),
+                    mapIcon);
                 UiTheme.DrawLabelShadow(
                     new Rect(buttonRect.x - 122f, buttonRect.y + 9f, 88f, 20f),
                     "TAB 地图",
@@ -368,44 +450,67 @@ namespace Roguelike.Combat
         {
             UiTheme.DrawDim();
 
-            float width = Mathf.Min(780f, Screen.width - 48f);
-            float height = Mathf.Min(560f, Screen.height - 28f);
+            Texture2D art = InventoryPanelTexture;
+            float aspect = art != null ? art.width / (float)art.height : 4f / 3f;
+            float maxWidth = Mathf.Min(820f, Screen.width - 40f);
+            float maxHeight = Screen.height - 24f;
+            float width = Mathf.Min(maxWidth, maxHeight * aspect);
+            float height = width / aspect;
             var panel = new Rect(
                 (Screen.width - width) * 0.5f,
                 (Screen.height - height) * 0.5f,
                 width,
                 height);
 
-            UiTheme.DrawPanel(panel, UiTheme.Gold, false);
-
-            UiTheme.DrawIconSlot(new Rect(panel.x + 18f, panel.y + 14f, 44f, 44f), backpackIcon, UiTheme.Gold);
-            UiTheme.DrawLabelShadow(
-                new Rect(panel.x + 74f, panel.y + 10f, panel.width - 100f, 30f),
-                "背包",
-                UiTheme.Title,
-                UiTheme.Text);
+            if (art != null)
+                GUI.DrawTexture(panel, art, ScaleMode.StretchToFill, true);
+            else
+                UiTheme.DrawPanel(panel, UiTheme.Gold, false);
 
             int count = inventory != null ? inventory.Items.Count : 0;
+            int pageCount = Mathf.Max(1, Mathf.CeilToInt(count / (float)InventoryPageSize));
+            _inventoryPage = Mathf.Clamp(_inventoryPage, 0, pageCount - 1);
+
             UiTheme.DrawLabelShadow(
-                new Rect(panel.x + 76f, panel.y + 39f, panel.width - 100f, 18f),
-                $"已收藏 {count} 件道具",
-                UiTheme.Small,
-                UiTheme.Muted);
+                new Rect(
+                    panel.x + panel.width * InventoryTitleLeft,
+                    panel.y + panel.height * InventoryTitleTop,
+                    panel.width * (InventoryTitleRight - InventoryTitleLeft),
+                    panel.height * (InventoryTitleBottom - InventoryTitleTop)),
+                $"背 包 · {count} 件",
+                UiTheme.Center,
+                UiTheme.GoldBright);
 
-            float legendX = panel.xMax - 214f;
-            UiTheme.DrawRarityChip(new Rect(legendX, panel.y + 22f, 60f, 18f), ItemRarity.Common);
-            UiTheme.DrawRarityChip(new Rect(legendX + 66f, panel.y + 22f, 60f, 18f), ItemRarity.Rare);
-            UiTheme.DrawRarityChip(new Rect(legendX + 132f, panel.y + 22f, 64f, 18f), ItemRarity.Legendary);
+            var gridRect = new Rect(
+                panel.x + panel.width * InventoryGridLeft,
+                panel.y + panel.height * InventoryGridTop,
+                panel.width * (InventoryGridRight - InventoryGridLeft),
+                panel.height * (InventoryGridBottom - InventoryGridTop));
 
-            UiTheme.DrawDivider(new Rect(panel.x + 18f, panel.y + 66f, panel.width - 36f, 1f));
+            if (Event.current.type == EventType.ScrollWheel &&
+                gridRect.Contains(Event.current.mousePosition) &&
+                pageCount > 1)
+            {
+                _inventoryPage = Mathf.Clamp(
+                    _inventoryPage + (Event.current.delta.y > 0f ? 1 : -1),
+                    0,
+                    pageCount - 1);
+                Event.current.Use();
+            }
 
-            var listRect = new Rect(panel.x + 18f, panel.y + 76f, panel.width - 36f, panel.height - 76f - 56f);
+            _hoveredInventoryItem = null;
 
             if (count == 0)
             {
-                UiTheme.DrawInset(listRect);
+                var emptyRect = new Rect(
+                    gridRect.x + gridRect.width * 0.2f,
+                    gridRect.y + gridRect.height * 0.36f,
+                    gridRect.width * 0.6f,
+                    gridRect.height * 0.28f);
+                UiTheme.Fill(emptyRect, new Color(0.02f, 0.018f, 0.03f, 0.88f));
+                UiTheme.DrawOutline(emptyRect, UiTheme.GoldDim, 1f);
                 UiTheme.DrawLabelShadow(
-                    listRect,
+                    emptyRect,
                     "背包是空的。\n去宝箱房开箱，或在商店购买道具吧。",
                     UiTheme.Center,
                     UiTheme.Muted);
@@ -413,66 +518,118 @@ namespace Roguelike.Combat
             else
             {
                 IReadOnlyList<ItemDefinition> items = inventory.Items;
-                int rows = Mathf.CeilToInt(items.Count / (float)InventoryColumns);
-                float contentHeight = Mathf.Max(listRect.height, rows * InventoryCellHeight + 4f);
-                var content = new Rect(0f, 0f, listRect.width - 18f, contentHeight);
+                int start = _inventoryPage * InventoryPageSize;
+                int end = Mathf.Min(count, start + InventoryPageSize);
 
-                _hoveredInventoryItem = null;
-                _inventoryScroll = GUI.BeginScrollView(listRect, _inventoryScroll, content);
+                float cellWidth = gridRect.width / InventoryColumns;
+                float cellHeight = gridRect.height / InventoryRows;
+                float slotWidth = cellWidth * 0.72f;
+                float slotHeight = cellHeight * 0.8f;
 
-                float cellWidth = (content.width - InventoryCellGap * (InventoryColumns - 1)) / InventoryColumns;
-
-                for (int i = 0; i < items.Count; i++)
+                for (int i = start; i < end; i++)
                 {
-                    int column = i % InventoryColumns;
-                    int row = i / InventoryColumns;
-                    var cell = new Rect(
-                        column * (cellWidth + InventoryCellGap),
-                        row * InventoryCellHeight,
-                        cellWidth,
-                        InventoryCellHeight - InventoryCellGap);
-
-                    DrawInventoryCell(items[i], cell);
+                    int local = i - start;
+                    int column = local % InventoryColumns;
+                    int row = local / InventoryColumns;
+                    float centerX = gridRect.x + column * cellWidth + cellWidth * 0.5f;
+                    float centerY = gridRect.y + row * cellHeight + cellHeight * 0.5f;
+                    var slot = new Rect(
+                        centerX - slotWidth * 0.5f,
+                        centerY - slotHeight * 0.5f,
+                        slotWidth,
+                        slotHeight);
+                    DrawInventoryCell(items[i], slot);
                 }
-
-                GUI.EndScrollView();
 
                 if (_hoveredInventoryItem != null)
                     DrawInventoryTooltip(_hoveredInventoryItem);
             }
 
-            if (UiTheme.DrawButton(
-                    new Rect(panel.center.x - 80f, panel.yMax - 46f, 160f, 34f),
-                    "关闭  B",
-                    false,
-                    false,
-                    14))
+            float footerTop = panel.y + panel.height * 0.91f;
+            float footerHeight = Mathf.Max(14f, panel.height * 0.038f);
+
+            if (pageCount > 1)
+            {
+                float navHeight = Mathf.Clamp(panel.height * 0.032f, 14f, 22f);
+                var pageRect = new Rect(
+                    panel.x + panel.width * 0.68f,
+                    footerTop,
+                    panel.width * 0.24f,
+                    footerHeight);
+
+                if (UiTheme.DrawButton(
+                        new Rect(pageRect.x, pageRect.y, 24f, navHeight),
+                        "<",
+                        false,
+                        false,
+                        14))
+                {
+                    _inventoryPage = Mathf.Max(0, _inventoryPage - 1);
+                }
+
+                if (UiTheme.DrawButton(
+                        new Rect(pageRect.xMax - 24f, pageRect.y, 24f, navHeight),
+                        ">",
+                        false,
+                        false,
+                        14))
+                {
+                    _inventoryPage = Mathf.Min(pageCount - 1, _inventoryPage + 1);
+                }
+
+                UiTheme.DrawLabelShadow(
+                    new Rect(pageRect.x + 28f, pageRect.y, pageRect.width - 56f, navHeight),
+                    $"{_inventoryPage + 1} / {pageCount}",
+                    UiTheme.Tiny,
+                    UiTheme.GoldBright);
+            }
+
+            var closeRect = new Rect(
+                panel.x + panel.width * InventoryCloseLeft,
+                panel.y + panel.height * InventoryCloseTop,
+                panel.width * (InventoryCloseRight - InventoryCloseLeft),
+                panel.height * (InventoryCloseBottom - InventoryCloseTop));
+
+            float closePress;
+            Rect closeDraw = UiTheme.AnimateButton(closeRect, "inventory_close", out closePress, true);
+            if (closeRect.Contains(Event.current.mousePosition) || closePress > 0.02f)
+            {
+                Color outline = Color.Lerp(
+                    UiTheme.GoldBright,
+                    new Color(0.55f, 0.45f, 0.25f, 1f),
+                    Mathf.Max(0f, closePress) * 0.4f);
+                UiTheme.DrawOutline(closeDraw, outline, 1f);
+            }
+
+            if (closePress > 0f)
+                UiTheme.Fill(closeDraw, new Color(0f, 0f, 0f, closePress * 0.18f));
+
+            if (GUI.Button(closeRect, GUIContent.none, GUIStyle.none))
             {
                 CloseInventory();
             }
-
-            UiTheme.DrawLabelShadow(
-                new Rect(panel.x + 20f, panel.yMax - 42f, 220f, 24f),
-                "滚轮浏览 · 悬停查看效果",
-                UiTheme.Small,
-                UiTheme.Muted);
         }
 
-        private void DrawInventoryCell(ItemDefinition item, Rect cell)
+        private void DrawInventoryCell(ItemDefinition item, Rect slot)
         {
-            bool hovered = Event.current.type == EventType.Repaint && cell.Contains(Event.current.mousePosition);
+            bool hovered = Event.current.type == EventType.Repaint && slot.Contains(Event.current.mousePosition);
             if (hovered) _hoveredInventoryItem = item;
+            if (hovered) UiTheme.DrawOutline(slot, UiTheme.GoldBright, 1f);
 
-            UiTheme.DrawInset(cell, hovered ? UiTheme.PanelRaised : UiTheme.Inset);
-            if (hovered) UiTheme.DrawOutline(cell, UiTheme.GoldBright, 1f);
+            UiTheme.Fill(new Rect(slot.x + 4f, slot.y + 4f, 4f, 4f), UiTheme.RarityColor(item.rarity));
 
-            UiTheme.Fill(new Rect(cell.x + 2f, cell.y + 2f, 3f, cell.height - 4f), UiTheme.RarityColor(item.rarity));
-            UiTheme.Fill(new Rect(cell.xMax - 7f, cell.y + 5f, 3f, 3f), UiTheme.RarityColor(item.rarity));
+            bool compact = slot.height < 60f;
+            float iconSize = compact
+                ? Mathf.Clamp(slot.height * 0.5f, 18f, 28f)
+                : Mathf.Clamp(Mathf.Min(slot.width, slot.height) * 0.62f, 28f, 46f);
+            float nameHeight = compact ? 13f : 16f;
+            float gap = compact ? 1f : 2f;
+            float groupHeight = iconSize + gap + nameHeight;
+            float groupTop = slot.y + Mathf.Max(0f, (slot.height - groupHeight) * 0.5f);
 
-            const float iconSize = 42f;
             var iconRect = new Rect(
-                cell.x + (cell.width - iconSize) * 0.5f,
-                cell.y + 8f,
+                slot.x + (slot.width - iconSize) * 0.5f,
+                groupTop,
                 iconSize,
                 iconSize);
 
@@ -487,9 +644,13 @@ namespace Roguelike.Combat
             }
 
             UiTheme.DrawLabelShadow(
-                new Rect(cell.x + 4f, cell.y + 53f, cell.width - 8f, 16f),
+                new Rect(
+                    slot.x + 1f,
+                    groupTop + iconSize + gap,
+                    slot.width - 2f,
+                    nameHeight),
                 item.itemName,
-                UiTheme.CellName,
+                compact ? UiTheme.Tiny : UiTheme.CellName,
                 UiTheme.Text);
         }
 

@@ -251,6 +251,16 @@ namespace Roguelike.Weapons
         /// <summary>装备一件武器：已有则切换，否则优先放入空槽，再替换当前槽。</summary>
         public bool Equip(WeaponDefinition weapon)
         {
+            return Equip(weapon, out _);
+        }
+
+        /// <summary>
+        /// 装备一件武器；需要替换当前槽时，通过 replaced 返回被替换下来的武器，
+        /// 由调用方决定把它掉落成新的拾取物。
+        /// </summary>
+        public bool Equip(WeaponDefinition weapon, out WeaponDefinition replaced)
+        {
+            replaced = null;
             if (weapon == null) return false;
 
             int existing = IndexOf(weapon);
@@ -262,6 +272,8 @@ namespace Roguelike.Weapons
 
             int empty = IndexOf(null);
             int slot = empty >= 0 ? empty : _currentSlot;
+
+            if (empty < 0) replaced = _slots[slot];
 
             _slots[slot] = weapon;
             _ammo[slot] = MagazineFor(weapon);

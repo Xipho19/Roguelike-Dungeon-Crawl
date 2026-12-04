@@ -1,0 +1,1785 @@
+fileFormatVersion: 2
+guid: d2b862ea1cbb46f4ebb547a5f553fff5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4240732186126768239
+    second: SlashSpecial3_0
+  - first:
+      213: -1602779257799335934
+    second: SlashSpecial3_1
+  - first:
+      213: 737652234774059637
+    second: SlashSpecial3_2
+  - first:
+      213: -3340960957535152617
+    second: SlashSpecial3_3
+  - first:
+      213: -6092691075442893590
+    second: SlashSpecial3_4
+  - first:
+      213: 5766821126912766505
+    second: SlashSpecial3_5
+  - first:
+      213: 8040405290342629181
+    second: SlashSpecial3_6
+  - first:
+      213: -6147033802221134471
+    second: SlashSpecial3_7
+  - first:
+      213: -4153559521106587190
+    second: SlashSpecial3_8
+  - first:
+      213: 6150522875702917343
+    second: SlashSpecial3_9
+  - first:
+      213: -3148090383404613641
+    second: SlashSpecial3_10
+  - first:
+      213: -2096137661927920757
+    second: SlashSpecial3_11
+  - first:
+      213: -858712767756379150
+    second: SlashSpecial3_12
+  - first:
+      213: -8315305029406089547
+    second: SlashSpecial3_13
+  - first:
+      213: -3469722368015610252
+    second: SlashSpecial3_14
+  - first:
+      213: 446287005116669075
+    second: SlashSpecial3_15
+  - first:
+      213: 2333785625554302067
+    second: SlashSpecial3_16
+  - first:
+      213: -5795799896050204611
+    second: SlashSpecial3_17
+  - first:
+      213: 8413881427620480787
+    second: SlashSpecial3_18
+  - first:
+      213: 3663308250649943833
+    second: SlashSpecial3_19
+  - first:
+      213: 4741929218563255671
+    second: SlashSpecial3_20
+  - first:
+      213: 7651219918684153822
+    second: SlashSpecial3_21
+  - first:
+      213: -3511043396027581500
+    second: SlashSpecial3_22
+  - first:
+      213: 1359949295772564177
+    second: SlashSpecial3_23
+  - first:
+      213: 3010261235939978078
+    second: SlashSpecial3_24
+  - first:
+      213: 8019366086496550755
+    second: SlashSpecial3_25
+  - first:
+      213: -737945213331313604
+    second: SlashSpecial3_26
+  - first:
+      213: 1307517756821939596
+    second: SlashSpecial3_27
+  - first:
+      213: 7233934129966210081
+    second: SlashSpecial3_28
+  - first:
+      213: 4832782497474396691
+    second: SlashSpecial3_29
+  - first:
+      213: -7524787895387511249
+    second: SlashSpecial3_30
+  - first:
+      213: 1602605090677198984
+    second: SlashSpecial3_31
+  - first:
+      213: 3912188499863398967
+    second: SlashSpecial3_32
+  - first:
+      213: 1500685977351898659
+    second: SlashSpecial3_33
+  - first:
+      213: -1518561128670938011
+    second: SlashSpecial3_34
+  - first:
+      213: 2978169259147830634
+    second: SlashSpecial3_35
+  - first:
+      213: -2454227857072131377
+    second: SlashSpecial3_36
+  - first:
+      213: 6568767294607920908
+    second: SlashSpecial3_37
+  - first:
+      213: 6282247911253215071
+    second: SlashSpecial3_38
+  - first:
+      213: 8631240354426253250
+    second: SlashSpecial3_39
+  - first:
+      213: 6753653723333701610
+    second: SlashSpecial3_40
+  - first:
+      213: 8069288965267532586
+    second: SlashSpecial3_41
+  - first:
+      213: 4977375733116226240
+    second: SlashSpecial3_42
+  - first:
+      213: -2394003050915349884
+    second: SlashSpecial3_43
+  - first:
+      213: 4626737361867908525
+    second: SlashSpecial3_44
+  - first:
+      213: -7394839812052136088
+    second: SlashSpecial3_45
+  - first:
+      213: -724086641644270951
+    second: SlashSpecial3_46
+  - first:
+      213: -7280381225824458872
+    second: SlashSpecial3_47
+  - first:
+      213: 3275751287274072038
+    second: SlashSpecial3_48
+  - first:
+      213: 4721787735420054573
+    second: SlashSpecial3_49
+  - first:
+      213: 3242871174649286615
+    second: SlashSpecial3_50
+  - first:
+      213: -4448442001916958340
+    second: SlashSpecial3_51
+  - first:
+      213: -2737409686489626844
+    second: SlashSpecial3_52
+  - first:
+      213: -2692461041104831215
+    second: SlashSpecial3_53
+  - first:
+      213: 684938471123440101
+    second: SlashSpecial3_54
+  - first:
+      213: -8028399044722674356
+    second: SlashSpecial3_55
+  - first:
+      213: -2542690408501007630
+    second: SlashSpecial3_56
+  - first:
+      213: -8345718364299089681
+    second: SlashSpecial3_57
+  - first:
+      213: -918117227725746034
+    second: SlashSpecial3_58
+  - first:
+      213: 6894996281543895042
+    second: SlashSpecial3_59
+  - first:
+      213: -8727759380313911577
+    second: SlashSpecial3_60
+  - first:
+      213: -6804412446625530958
+    second: SlashSpecial3_61
+  - first:
+      213: 2977377929758870876
+    second: SlashSpecial3_62
+  - first:
+      213: -3066059097554081582
+    second: SlashSpecial3_63
+  - first:
+      213: -937685740211088239
+    second: SlashSpecial3_64
+  - first:
+      213: -7245798113527579251
+    second: SlashSpecial3_65
+  - first:
+      213: 3443354421260581355
+    second: SlashSpecial3_66
+  - first:
+      213: -1819406001898662838
+    second: SlashSpecial3_67
+  - first:
+      213: -6822674571312022890
+    second: SlashSpecial3_68
+  - first:
+      213: 2037943719373623065
+    second: SlashSpecial3_69
+  - first:
+      213: -6976966658328704596
+    second: SlashSpecial3_70
+  - first:
+      213: 2014866906215635040
+    second: SlashSpecial3_71
+  - first:
+      213: 8531710778848643656
+    second: SlashSpecial3_72
+  - first:
+      213: -2502496587595310403
+    second: SlashSpecial3_73
+  - first:
+      213: -2721013988406094634
+    second: SlashSpecial3_74
+  - first:
+      213: 779594206671699326
+    second: SlashSpecial3_75
+  - first:
+      213: -6995518753975923450
+    second: SlashSpecial3_76
+  - first:
+      213: -8815516080459117531
+    second: SlashSpecial3_77
+  - first:
+      213: 8002396731982796086
+    second: SlashSpecial3_78
+  - first:
+      213: 1209662588107768788
+    second: SlashSpecial3_79
+  - first:
+      213: -4530959700408303364
+    second: SlashSpecial3_80
+  - first:
+      213: 4548574324779575306
+    second: SlashSpecial3_81
+  - first:
+      213: -2928789985395061922
+    second: SlashSpecial3_82
+  - first:
+      213: 4516552824688249122
+    second: SlashSpecial3_83
+  - first:
+      213: 4694244018108358476
+    second: SlashSpecial3_84
+  - first:
+      213: -6527844866891952096
+    second: SlashSpecial3_85
+  - first:
+      213: 1239529887178832786
+    second: SlashSpecial3_86
+  - first:
+      213: -6666316563636241326
+    second: SlashSpecial3_87
+  - first:
+      213: -4280933401957671445
+    second: SlashSpecial3_88
+  - first:
+      213: -6416108713753692840
+    second: SlashSpecial3_89
+  - first:
+      213: 2386660481415667277
+    second: SlashSpecial3_90
+  - first:
+      213: -6992701791611729961
+    second: SlashSpecial3_91
+  - first:
+      213: -1111509964019231663
+    second: SlashSpecial3_92
+  - first:
+      213: -7841260063592018230
+    second: SlashSpecial3_93
+  - first:
+      213: 4552753972881929129
+    second: SlashSpecial3_94
+  - first:
+      213: 2761776172242683238
+    second: SlashSpecial3_95
+  - first:
+      213: 438242170318106370
+    second: SlashSpecial3_96
+  - first:
+      213: 1219561406610218541
+    second: SlashSpecial3_97
+  - first:
+      213: -2003368079212667293
+    second: SlashSpecial3_98
+  - first:
+      213: -5849589656223783077
+    second: SlashSpecial3_99
+  - first:
+      213: -439235421513976781
+    second: SlashSpecial3_100
+  - first:
+      213: -775266368259801750
+    second: SlashSpecial3_101
+  - first:
+      213: -1701002847038636868
+    second: SlashSpecial3_102
+  - first:
+      213: -2752823590452597436
+    second: SlashSpecial3_103
+  - first:
+      213: 3135159991422170479
+    second: SlashSpecial3_104
+  - first:
+      213: 3578946188796810003
+    second: SlashSpecial3_105
+  - first:
+      213: 8080779943591582508
+    second: SlashSpecial3_106
+  - first:
+      213: -5804477525857407331
+    second: SlashSpecial3_107
+  - first:
+      213: 7035160154994856507
+    second: SlashSpecial3_108
+  - first:
+      213: 2885847914691980230
+    second: SlashSpecial3_109
+  - first:
+      213: 2840114634241378849
+    second: SlashSpecial3_110
+  - first:
+      213: -2155695376496962138
+    second: SlashSpecial3_111
+  - first:
+      213: 1507656858175763254
+    second: SlashSpecial3_112
+  - first:
+      213: 5490342423201257299
+    second: SlashSpecial3_113
+  - first:
+      213: 1189746937636446889
+    second: SlashSpecial3_114
+  - first:
+      213: -4003805837059791147
+    second: SlashSpecial3_115
+  - first:
+      213: 3480860826060522359
+    second: SlashSpecial3_116
+  - first:
+      213: 5067847529744809409
+    second: SlashSpecial3_117
+  - first:
+      213: -4322664999542404744
+    second: SlashSpecial3_118
+  - first:
+      213: 4846489154764751897
+    second: SlashSpecial3_119
+  - first:
+      213: 2542709115783568397
+    second: SlashSpecial3_120
+  - first:
+      213: 7425775737235083998
+    second: SlashSpecial3_121
+  - first:
+      213: -8279745131318160057
+    second: SlashSpecial3_122
+  - first:
+      213: 3816443443709867008
+    second: SlashSpecial3_123
+  - first:
+      213: -8599602467899017859
+    second: SlashSpecial3_124
+  - first:
+      213: -7352716455871905331
+    second: SlashSpecial3_125
+  - first:
+      213: -750322234894177415
+    second: SlashSpecial3_126
+  - first:
+      213: 1422450217210066560
+    second: SlashSpecial3_127
+  - first:
+      213: -7096676761237951759
+    second: SlashSpecial3_128
+  - first:
+      213: -3349290892939034212
+    second: SlashSpecial3_129
+  - first:
+      213: -1998721780537484123
+    second: SlashSpecial3_130
+  - first:
+      213: -3130769519730037654
+    second: SlashSpecial3_131
+  - first:
+      213: -5678562116145341731
+    second: SlashSpecial3_132
+  - first:
+      213: 9193914741707825886
+    second: SlashSpecial3_133
+  - first:
+      213: -6418309983937442926
+    second: SlashSpecial3_134
+  - first:
+      213: 6631280776987070347
+    second: SlashSpecial3_135
+  - first:
+      213: -6291889166364840857
+    second: SlashSpecial3_136
+  - first:
+      213: 6483931062799787946
+    second: SlashSpecial3_137
+  - first:
+      213: -2286997249064694127
+    second: SlashSpecial3_138
+  - first:
+      213: 4161226129931875823
+    second: SlashSpecial3_139
+  - first:
+      213: 8976047337783194017
+    second: SlashSpecial3_140
+  - first:
+      213: -446202162323442863
+    second: SlashSpecial3_141
+  - first:
+      213: -2785907571920488440
+    second: SlashSpecial3_142
+  - first:
+      213: 2713212524218250600
+    second: SlashSpecial3_143
+  - first:
+      213: -2214796616216384439
+    second: SlashSpecial3_144
+  - first:
+      213: 3863632768849289699
+    second: SlashSpecial3_145
+  - first:
+      213: 3646643517937032130
+    second: SlashSpecial3_146
+  - first:
+      213: 9024345511198784836
+    second: SlashSpecial3_147
+  - first:
+      213: -214908375148891426
+    second: SlashSpecial3_148
+  - first:
+      213: -5535134086255539603
+    second: SlashSpecial3_149
+  - first:
+      213: -4067557120191839279
+    second: SlashSpecial3_150
+  - first:
+      213: 3370618452388170186
+    second: SlashSpecial3_151
+  - first:
+      213: -60425695793983849
+    second: SlashSpecial3_152
+  - first:
+      213: 2962740079970658081
+    second: SlashSpecial3_153
+  - first:
+      213: 5791495407772042526
+    second: SlashSpecial3_154
+  - first:
+      213: 5601122446600579715
+    second: SlashSpecial3_155
+  - first:
+      213: 8781427635600237910
+    second: SlashSpecial3_156
+  - first:
+      213: -3445803726798207515
+    second: SlashSpecial3_157
+  - first:
+      213: -3724851456954086057
+    second: SlashSpecial3_158
+  - first:
+      213: -4237523469510897468
+    second: SlashSpecial3_159
+  - first:
+      213: -9073773085408628336
+    second: SlashSpecial3_160
+  - first:
+      213: -3968323844024146416
+    second: SlashSpecial3_161
+  - first:
+      213: 8464822101417882972
+    second: SlashSpecial3_162
+  - first:
+      213: -2350332203757611640
+    second: SlashSpecial3_163
+  - first:
+      213: 839943400718122186
+    second: SlashSpecial3_164
+  - first:
+      213: 4035779134121008990
+    second: SlashSpecial3_165
+  - first:
+      213: 4285188082331358645
+    second: SlashSpecial3_166
+  - first:
+      213: -6349694053136659130
+    second: SlashSpecial3_167
+  - first:
+      213: -8869657850801219249
+    second: SlashSpecial3_168
+  - first:
+      213: 7857549350297643456
+    second: SlashSpecial3_169
+  - first:
+      213: 8260442808074753304
+    second: SlashSpecial3_170
+  - first:
+      213: 2652830054113748642
+    second: SlashSpecial3_171
+  - first:
+      213: -8421245333399561848
+    second: SlashSpecial3_172
+  - first:
+      213: 6033939277820397702
+    second: SlashSpecial3_173
+  - first:
+      213: -7724815895784626441
+    second: SlashSpecial3_174
+  - first:
+      213: -3858366455562793018
+    second: SlashSpecial3_175
+  - first:
+      213: 353970776649429609
+    second: SlashSpecial3_176
+  - first:
+      213: 3549492326661651907
+    second: SlashSpecial3_177
+  - first:
+      213: -5472908080762909752
+    second: SlashSpecial3_178
+  - first:
+      213: 7976758445468016629
+    second: SlashSpecial3_179
+  - first:
+      213: -501750918775782692
+    second: SlashSpecial3_180
+  - first:
+      213: 4355346214165015110
+    second: SlashSpecial3_181
+  - first:
+      213: -6108273402581912508
+    second: SlashSpecial3_182
+  - first:
+      213: -7542299854642950314
+    second: SlashSpecial3_183
+  - first:
+      213: 8949034174065220283
+    second: SlashSpecial3_184
+  - first:
+      213: -5877009872460462344
+    second: SlashSpecial3_185
+  - first:
+      213: 1914210317898469629
+    second: SlashSpecial3_186
+  - first:
+      213: -4966939176285385505
+    second: SlashSpecial3_187
+  - first:
+      213: -6991037599855189843
+    second: SlashSpecial3_188
+  - first:
+      213: -8914606289618366544
+    second: SlashSpecial3_189
+  - first:
+      213: -5424053567674689247
+    second: SlashSpecial3_190
+  - first:
+      213: -2157605568203970076
+    second: SlashSpecial3_191
+  - first:
+      213: 368217553566298006
+    second: SlashSpecial3_192
+  - first:
+      213: 1610308426865776265
+    second: SlashSpecial3_193
+  - first:
+      213: 8905116491857571095
+    second: SlashSpecial3_194
+  - first:
+      213: 1196924787479356491
+    second: SlashSpecial3_195
+  - first:
+      213: -2532583608598656063
+    second: SlashSpecial3_196
+  - first:
+      213: -8703912040470040310
+    second: SlashSpecial3_197
+  - first:
+      213: 330636560336014068
+    second: SlashSpecial3_198
+  - first:
+      213: -8576284208133559205
+    second: SlashSpecial3_199
+  - first:
+      213: -7068489235276670646
+    second: SlashSpecial3_200
+  - first:
+      213: 161726730303116803
+    second: SlashSpecial3_201
+  - first:
+      213: 5171364184691011188
+    second: SlashSpecial3_202
+  - first:
+      213: -7758078359233867049
+    second: SlashSpecial3_203
+  - first:
+      213: 7623820580274041337
+    second: SlashSpecial3_204
+  - first:
+      213: 4713347813465326542
+    second: SlashSpecial3_205
+  - first:
+      213: -6167482047180229773
+    second: SlashSpecial3_206
+  - first:
+      213: -3704784949838272784
+    second: SlashSpecial3_207
+  - first:
+      213: -9204122638177310277
+    second: SlashSpecial3_208
+  - first:
+      213: 3432581305604021003
+    second: SlashSpecial3_209
+  - first:
+      213: -484454137267524487
+    second: SlashSpecial3_210
+  - first:
+      213: -712183386238248207
+    second: SlashSpecial3_211
+  - first:
+      213: 4305354617680296440
+    second: SlashSpecial3_212
+  - first:
+      213: 2221959341636929552
+    second: SlashSpecial3_213
+  - first:
+      213: -3065378524392421035
+    second: SlashSpecial3_214
+  - first:
+      213: 2824482127599065062
+    second: SlashSpecial3_215
+  - first:
+      213: 5372827580725097752
+    second: SlashSpecial3_216
+  - first:
+      213: -5386495589803771729
+    second: SlashSpecial3_217
+  - first:
+      213: 8981165466021761104
+    second: SlashSpecial3_218
+  - first:
+      213: -4808555558201725206
+    second: SlashSpecial3_219
+  - first:
+      213: 8916899135477657904
+    second: SlashSpecial3_220
+  - first:
+      213: 3746357127838756871
+    second: SlashSpecial3_221
+  - first:
+      213: 372249458342244284
+    second: SlashSpecial3_000
+  - first:
+      213: 4016993257944815036
+    second: SlashSpecial3_001
+  - first:
+      213: 6661609429712782349
+    second: SlashSpecial3_002
+  - first:
+      213: -2433149659431996019
+    second: SlashSpecial3_003
+  - first:
+      213: -5107902934571726549
+    second: SlashSpecial3_004
+  - first:
+      213: -3849750442557916259
+    second: SlashSpecial3_005
+  - first:
+      213: -1094546523363104903
+    second: SlashSpecial3_006
+  - first:
+      213: -2011388122487288887
+    second: SlashSpecial3_007
+  - first:
+      213: -3814021955416631945
+    second: SlashSpecial3_008
+  - first:
+      213: -4555329699270896924
+    second: SlashSpecial3_009
+  - first:
+      213: 5941879955757023737
+    second: SlashSpecial3_010
+  - first:
+      213: 8473028095222176794
+    second: SlashSpecial3_011
+  - first:
+      213: -7190863791219605894
+    second: SlashSpecial3_012
+  - first:
+      213: 6678726653361063202
+    second: SlashSpecial3_013
+  - first:
+      213: 4020289783782014032
+    second: SlashSpecial3_014
+  - first:
+      213: -991430747920515378
+    second: SlashSpecial3_015
+  - first:
+      213: 1992962389088134939
+    second: SlashSpecial3_016
+  - first:
+      213: 7412596493541174827
+    second: SlashSpecial3_017
+  - first:
+      213: 6177881413983523812
+    second: SlashSpecial3_018
+  - first:
+      213: 3540736698980965901
+    second: SlashSpecial3_019
+  - first:
+      213: -4203849377794521611
+    second: SlashSpecial3_020
+  - first:
+      213: -3490683016843815382
+    second: SlashSpecial3_021
+  - first:
+      213: -748671691285551139
+    second: SlashSpecial3_022
+  - first:
+      213: 8096912719431026346
+    second: SlashSpecial3_023
+  - first:
+      213: 686799808548243685
+    second: SlashSpecial3_024
+  - first:
+      213: 1934323167054694523
+    second: SlashSpecial3_025
+  - first:
+      213: 6915139410216361252
+    second: SlashSpecial3_026
+  - first:
+      213: -1193211205466650985
+    second: SlashSpecial3_027
+  - first:
+      213: -4435035465736932737
+    second: SlashSpecial3_028
+  - first:
+      213: -294575416478129137
+    second: SlashSpecial3_029
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 192
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SlashSpecial3_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 960
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbf225cf8ee7a2500800000000000000
+      internalID: 372249458342244284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashSpecial3_001
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 960
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb590fcc51a3fb730800000000000000
+      internalID: 4016993257944815036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashSpecial3_002
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 960
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d044c6a4b7ac27c50800000000000000
+      internalID: 6661609429712782349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashSpecial3_003
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 960
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d857130b647bb3ed0800000000000000
+      internalID: -2433149659431996019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashSpecial3_004
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 960
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b294da508551d19b0800000000000000
+      internalID: -5107902934571726549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashSpecial3_005
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9bbe6d8e50f29ac0800000000000000
+      internalID: -3849750442557916259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashSpecial3_006
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 977adc47cb36fc0f0800000000000000
+      internalID: -1094546523363104903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashSpecial3_007
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cb84bdc82d1614e0800000000000000
+      internalID: -2011388122487288887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashSpecial3_008
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 775d9d53d3fd11bc0800000000000000
+      internalID: -3814021955416631945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashSpecial3_009
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e2db2016c738c0c0800000000000000
+      internalID: -4555329699270896924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashSpecial3_010
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f149ec965cc57250800000000000000
+      internalID: 5941879955757023737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashSpecial3_011
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1c5f9b192e369570800000000000000
+      internalID: 8473028095222176794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashSpecial3_012
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7ef2201b7be43c90800000000000000
+      internalID: -7190863791219605894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashSpecial3_013
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 225058d718a9fac50800000000000000
+      internalID: 6678726653361063202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashSpecial3_014
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05c75780240fac730800000000000000
+      internalID: 4020289783782014032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashSpecial3_015
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ece3cc2dcfabd32f0800000000000000
+      internalID: -991430747920515378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashSpecial3_016
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b17ef44dbbc68ab10800000000000000
+      internalID: 1992962389088134939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashSpecial3_017
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2ee3dcbc35ded660800000000000000
+      internalID: 7412596493541174827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashSpecial3_018
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e3d9f80a6e3cb550800000000000000
+      internalID: 6177881413983523812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashSpecial3_019
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0e13f1a449332130800000000000000
+      internalID: 3540736698980965901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashSpecial3_020
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f58f4b834de8a5c0800000000000000
+      internalID: -4203849377794521611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashSpecial3_021
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2619856a4a9e8fc0800000000000000
+      internalID: -3490683016843815382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashSpecial3_022
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd7a88b301f2c95f0800000000000000
+      internalID: -748671691285551139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashSpecial3_023
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa6470318330e5070800000000000000
+      internalID: 8096912719431026346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashSpecial3_024
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e8035c79c0088900800000000000000
+      internalID: 686799808548243685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashSpecial3_025
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b788a150ca818da10800000000000000
+      internalID: 1934323167054694523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashSpecial3_026
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42d1046d7a287ff50800000000000000
+      internalID: 6915139410216361252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashSpecial3_027
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79605240bbcd07fe0800000000000000
+      internalID: -1193211205466650985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashSpecial3_028
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f72bd72edb69372c0800000000000000
+      internalID: -4435035465736932737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SlashSpecial3_029
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f04224d283579ebf0800000000000000
+      internalID: -294575416478129137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SlashSpecial3_0: -4240732186126768239
+      SlashSpecial3_000: 372249458342244284
+      SlashSpecial3_001: 4016993257944815036
+      SlashSpecial3_002: 6661609429712782349
+      SlashSpecial3_003: -2433149659431996019
+      SlashSpecial3_004: -5107902934571726549
+      SlashSpecial3_005: -3849750442557916259
+      SlashSpecial3_006: -1094546523363104903
+      SlashSpecial3_007: -2011388122487288887
+      SlashSpecial3_008: -3814021955416631945
+      SlashSpecial3_009: -4555329699270896924
+      SlashSpecial3_010: 5941879955757023737
+      SlashSpecial3_011: 8473028095222176794
+      SlashSpecial3_012: -7190863791219605894
+      SlashSpecial3_013: 6678726653361063202
+      SlashSpecial3_014: 4020289783782014032
+      SlashSpecial3_015: -991430747920515378
+      SlashSpecial3_016: 1992962389088134939
+      SlashSpecial3_017: 7412596493541174827
+      SlashSpecial3_018: 6177881413983523812
+      SlashSpecial3_019: 3540736698980965901
+      SlashSpecial3_020: -4203849377794521611
+      SlashSpecial3_021: -3490683016843815382
+      SlashSpecial3_022: -748671691285551139
+      SlashSpecial3_023: 8096912719431026346
+      SlashSpecial3_024: 686799808548243685
+      SlashSpecial3_025: 1934323167054694523
+      SlashSpecial3_026: 6915139410216361252
+      SlashSpecial3_027: -1193211205466650985
+      SlashSpecial3_028: -4435035465736932737
+      SlashSpecial3_029: -294575416478129137
+      SlashSpecial3_1: -1602779257799335934
+      SlashSpecial3_10: -3148090383404613641
+      SlashSpecial3_100: -439235421513976781
+      SlashSpecial3_101: -775266368259801750
+      SlashSpecial3_102: -1701002847038636868
+      SlashSpecial3_103: -2752823590452597436
+      SlashSpecial3_104: 3135159991422170479
+      SlashSpecial3_105: 3578946188796810003
+      SlashSpecial3_106: 8080779943591582508
+      SlashSpecial3_107: -5804477525857407331
+      SlashSpecial3_108: 7035160154994856507
+      SlashSpecial3_109: 2885847914691980230
+      SlashSpecial3_11: -2096137661927920757
+      SlashSpecial3_110: 2840114634241378849
+      SlashSpecial3_111: -2155695376496962138
+      SlashSpecial3_112: 1507656858175763254
+      SlashSpecial3_113: 5490342423201257299
+      SlashSpecial3_114: 1189746937636446889
+      SlashSpecial3_115: -4003805837059791147
+      SlashSpecial3_116: 3480860826060522359
+      SlashSpecial3_117: 5067847529744809409
+      SlashSpecial3_118: -4322664999542404744
+      SlashSpecial3_119: 4846489154764751897
+      SlashSpecial3_12: -858712767756379150
+      SlashSpecial3_120: 2542709115783568397
+      SlashSpecial3_121: 7425775737235083998
+      SlashSpecial3_122: -8279745131318160057
+      SlashSpecial3_123: 3816443443709867008
+      SlashSpecial3_124: -8599602467899017859
+      SlashSpecial3_125: -7352716455871905331
+      SlashSpecial3_126: -750322234894177415
+      SlashSpecial3_127: 1422450217210066560
+      SlashSpecial3_128: -7096676761237951759
+      SlashSpecial3_129: -3349290892939034212
+      SlashSpecial3_13: -8315305029406089547
+      SlashSpecial3_130: -1998721780537484123
+      SlashSpecial3_131: -3130769519730037654
+      SlashSpecial3_132: -5678562116145341731
+      SlashSpecial3_133: 9193914741707825886
+      SlashSpecial3_134: -6418309983937442926
+      SlashSpecial3_135: 6631280776987070347
+      SlashSpecial3_136: -6291889166364840857
+      SlashSpecial3_137: 6483931062799787946
+      SlashSpecial3_138: -2286997249064694127
+      SlashSpecial3_139: 4161226129931875823
+      SlashSpecial3_14: -3469722368015610252
+      SlashSpecial3_140: 8976047337783194017
+      SlashSpecial3_141: -446202162323442863
+      SlashSpecial3_142: -2785907571920488440
+      SlashSpecial3_143: 2713212524218250600
+      SlashSpecial3_144: -2214796616216384439
+      SlashSpecial3_145: 3863632768849289699
+      SlashSpecial3_146: 3646643517937032130
+      SlashSpecial3_147: 9024345511198784836
+      SlashSpecial3_148: -214908375148891426
+      SlashSpecial3_149: -5535134086255539603
+      SlashSpecial3_15: 446287005116669075
+      SlashSpecial3_150: -4067557120191839279
+      SlashSpecial3_151: 3370618452388170186
+      SlashSpecial3_152: -60425695793983849
+      SlashSpecial3_153: 2962740079970658081
+      SlashSpecial3_154: 5791495407772042526
+      SlashSpecial3_155: 5601122446600579715
+      SlashSpecial3_156: 8781427635600237910
+      SlashSpecial3_157: -3445803726798207515
+      SlashSpecial3_158: -3724851456954086057
+      SlashSpecial3_159: -4237523469510897468
+      SlashSpecial3_16: 2333785625554302067
+      SlashSpecial3_160: -9073773085408628336
+      SlashSpecial3_161: -3968323844024146416
+      SlashSpecial3_162: 8464822101417882972
+      SlashSpecial3_163: -2350332203757611640
+      SlashSpecial3_164: 839943400718122186
+      SlashSpecial3_165: 4035779134121008990
+      SlashSpecial3_166: 4285188082331358645
+      SlashSpecial3_167: -6349694053136659130
+      SlashSpecial3_168: -8869657850801219249
+      SlashSpecial3_169: 7857549350297643456
+      SlashSpecial3_17: -5795799896050204611
+      SlashSpecial3_170: 8260442808074753304
+      SlashSpecial3_171: 2652830054113748642
+      SlashSpecial3_172: -8421245333399561848
+      SlashSpecial3_173: 6033939277820397702
+      SlashSpecial3_174: -7724815895784626441
+      SlashSpecial3_175: -3858366455562793018
+      SlashSpecial3_176: 353970776649429609
+      SlashSpecial3_177: 3549492326661651907
+      SlashSpecial3_178: -5472908080762909752
+      SlashSpecial3_179: 7976758445468016629
+      SlashSpecial3_18: 8413881427620480787
+      SlashSpecial3_180: -501750918775782692
+      SlashSpecial3_181: 4355346214165015110
+      SlashSpecial3_182: -6108273402581912508
+      SlashSpecial3_183: -7542299854642950314
+      SlashSpecial3_184: 8949034174065220283
+      SlashSpecial3_185: -5877009872460462344
+      SlashSpecial3_186: 1914210317898469629
+      SlashSpecial3_187: -4966939176285385505
+      SlashSpecial3_188: -6991037599855189843
+      SlashSpecial3_189: -8914606289618366544
+      SlashSpecial3_19: 3663308250649943833
+      SlashSpecial3_190: -5424053567674689247
+      SlashSpecial3_191: -2157605568203970076
+      SlashSpecial3_192: 368217553566298006
+      SlashSpecial3_193: 1610308426865776265
+      SlashSpecial3_194: 8905116491857571095
+      SlashSpecial3_195: 1196924787479356491
+      SlashSpecial3_196: -2532583608598656063
+      SlashSpecial3_197: -8703912040470040310
+      SlashSpecial3_198: 330636560336014068
+      SlashSpecial3_199: -8576284208133559205
+      SlashSpecial3_2: 737652234774059637
+      SlashSpecial3_20: 4741929218563255671
+      SlashSpecial3_200: -7068489235276670646
+      SlashSpecial3_201: 161726730303116803
+      SlashSpecial3_202: 5171364184691011188
+      SlashSpecial3_203: -7758078359233867049
+      SlashSpecial3_204: 7623820580274041337
+      SlashSpecial3_205: 4713347813465326542
+      SlashSpecial3_206: -6167482047180229773
+      SlashSpecial3_207: -3704784949838272784
+      SlashSpecial3_208: -9204122638177310277
+      SlashSpecial3_209: 3432581305604021003
+      SlashSpecial3_21: 7651219918684153822
+      SlashSpecial3_210: -484454137267524487
+      SlashSpecial3_211: -712183386238248207
+      SlashSpecial3_212: 4305354617680296440
+      SlashSpecial3_213: 2221959341636929552
+      SlashSpecial3_214: -3065378524392421035
+      SlashSpecial3_215: 2824482127599065062
+      SlashSpecial3_216: 5372827580725097752
+      SlashSpecial3_217: -5386495589803771729
+      SlashSpecial3_218: 8981165466021761104
+      SlashSpecial3_219: -4808555558201725206
+      SlashSpecial3_22: -3511043396027581500
+      SlashSpecial3_220: 8916899135477657904
+      SlashSpecial3_221: 3746357127838756871
+      SlashSpecial3_23: 1359949295772564177
+      SlashSpecial3_24: 3010261235939978078
+      SlashSpecial3_25: 8019366086496550755
+      SlashSpecial3_26: -737945213331313604
+      SlashSpecial3_27: 1307517756821939596
+      SlashSpecial3_28: 7233934129966210081
+      SlashSpecial3_29: 4832782497474396691
+      SlashSpecial3_3: -3340960957535152617
+      SlashSpecial3_30: -7524787895387511249
+      SlashSpecial3_31: 1602605090677198984
+      SlashSpecial3_32: 3912188499863398967
+      SlashSpecial3_33: 1500685977351898659
+      SlashSpecial3_34: -1518561128670938011
+      SlashSpecial3_35: 2978169259147830634
+      SlashSpecial3_36: -2454227857072131377
+      SlashSpecial3_37: 6568767294607920908
+      SlashSpecial3_38: 6282247911253215071
+      SlashSpecial3_39: 8631240354426253250
+      SlashSpecial3_4: -6092691075442893590
+      SlashSpecial3_40: 6753653723333701610
+      SlashSpecial3_41: 8069288965267532586
+      SlashSpecial3_42: 4977375733116226240
+      SlashSpecial3_43: -2394003050915349884
+      SlashSpecial3_44: 4626737361867908525
+      SlashSpecial3_45: -7394839812052136088
+      SlashSpecial3_46: -724086641644270951
+      SlashSpecial3_47: -7280381225824458872
+      SlashSpecial3_48: 3275751287274072038
+      SlashSpecial3_49: 4721787735420054573
+      SlashSpecial3_5: 5766821126912766505
+      SlashSpecial3_50: 3242871174649286615
+      SlashSpecial3_51: -4448442001916958340
+      SlashSpecial3_52: -2737409686489626844
+      SlashSpecial3_53: -2692461041104831215
+      SlashSpecial3_54: 684938471123440101
+      SlashSpecial3_55: -8028399044722674356
+      SlashSpecial3_56: -2542690408501007630
+      SlashSpecial3_57: -8345718364299089681
+      SlashSpecial3_58: -918117227725746034
+      SlashSpecial3_59: 6894996281543895042
+      SlashSpecial3_6: 8040405290342629181
+      SlashSpecial3_60: -8727759380313911577
+      SlashSpecial3_61: -6804412446625530958
+      SlashSpecial3_62: 2977377929758870876
+      SlashSpecial3_63: -3066059097554081582
+      SlashSpecial3_64: -937685740211088239
+      SlashSpecial3_65: -7245798113527579251
+      SlashSpecial3_66: 3443354421260581355
+      SlashSpecial3_67: -1819406001898662838
+      SlashSpecial3_68: -6822674571312022890
+      SlashSpecial3_69: 2037943719373623065
+      SlashSpecial3_7: -6147033802221134471
+      SlashSpecial3_70: -6976966658328704596
+      SlashSpecial3_71: 2014866906215635040
+      SlashSpecial3_72: 8531710778848643656
+      SlashSpecial3_73: -2502496587595310403
+      SlashSpecial3_74: -2721013988406094634
+      SlashSpecial3_75: 779594206671699326
+      SlashSpecial3_76: -6995518753975923450
+      SlashSpecial3_77: -8815516080459117531
+      SlashSpecial3_78: 8002396731982796086
+      SlashSpecial3_79: 1209662588107768788
+      SlashSpecial3_8: -4153559521106587190
+      SlashSpecial3_80: -4530959700408303364
+      SlashSpecial3_81: 4548574324779575306
+      SlashSpecial3_82: -2928789985395061922
+      SlashSpecial3_83: 4516552824688249122
+      SlashSpecial3_84: 4694244018108358476
+      SlashSpecial3_85: -6527844866891952096
+      SlashSpecial3_86: 1239529887178832786
+      SlashSpecial3_87: -6666316563636241326
+      SlashSpecial3_88: -4280933401957671445
+      SlashSpecial3_89: -6416108713753692840
+      SlashSpecial3_9: 6150522875702917343
+      SlashSpecial3_90: 2386660481415667277
+      SlashSpecial3_91: -6992701791611729961
+      SlashSpecial3_92: -1111509964019231663
+      SlashSpecial3_93: -7841260063592018230
+      SlashSpecial3_94: 4552753972881929129
+      SlashSpecial3_95: 2761776172242683238
+      SlashSpecial3_96: 438242170318106370
+      SlashSpecial3_97: 1219561406610218541
+      SlashSpecial3_98: -2003368079212667293
+      SlashSpecial3_99: -5849589656223783077
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

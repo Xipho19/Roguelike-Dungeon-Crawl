@@ -143,22 +143,22 @@ namespace Roguelike.Core
                 UiTheme.Center,
                 UiTheme.Muted);
 
-            float buttonY = panel.yMax - 62f;
-            if (UiTheme.DrawButton(
-                    new Rect(cx - 156f, buttonY, 136f, 42f),
+            float buttonWidth = 128f;
+            float buttonHeight = buttonWidth / 2.67f;
+            float buttonY = panel.yMax - buttonHeight - 18f;
+            if (UiTheme.DrawArtButton(
+                    new Rect(cx - buttonWidth - 10f, buttonY, buttonWidth, buttonHeight),
                     "否",
-                    false,
                     false,
                     16))
             {
                 Decline();
             }
 
-            if (UiTheme.DrawButton(
-                    new Rect(cx + 20f, buttonY, 136f, 42f),
+            if (UiTheme.DrawArtButton(
+                    new Rect(cx + 10f, buttonY, buttonWidth, buttonHeight),
                     "是",
                     true,
-                    false,
                     16))
             {
                 Confirm();

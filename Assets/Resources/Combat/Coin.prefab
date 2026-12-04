@@ -83,7 +83,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 7
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 96293ef0c6b2eb14aaaaaedb8c8d97cb, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 495e29857ab2f834196ebf6464144006, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -146,3 +146,9 @@ MonoBehaviour:
   healAmount: 0
   bobHeight: 0.12
   bobSpeed: 3
+  spinFrames:
+  - {fileID: 21300000, guid: 495e29857ab2f834196ebf6464144006, type: 3}
+  - {fileID: 21300000, guid: 9906c5ad4d02adf4db097b6230fcd3b4, type: 3}
+  - {fileID: 21300000, guid: c11ebea37a812604b9fca39fd9ef1d0b, type: 3}
+  - {fileID: 21300000, guid: 3d66b880fe7c80741a467afaf14a6ef8, type: 3}
+  spinFramesPerSecond: 8

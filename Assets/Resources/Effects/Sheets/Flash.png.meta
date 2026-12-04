@@ -1,0 +1,1007 @@
+fileFormatVersion: 2
+guid: b450cfef20cc7c542833bd5b3c0479ad
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6578892327267529403
+    second: Flash_0
+  - first:
+      213: -4221598902092674775
+    second: Flash_1
+  - first:
+      213: 5564759131187023308
+    second: Flash_2
+  - first:
+      213: 4175653292564332668
+    second: Flash_3
+  - first:
+      213: 917622954545057210
+    second: Flash_4
+  - first:
+      213: -8994050219209162570
+    second: Flash_5
+  - first:
+      213: 6134425590651783313
+    second: Flash_6
+  - first:
+      213: -3297625524827019315
+    second: Flash_7
+  - first:
+      213: -216811517340796845
+    second: Flash_8
+  - first:
+      213: 5715448596964827120
+    second: Flash_9
+  - first:
+      213: 9158609098299303134
+    second: Flash_10
+  - first:
+      213: 318310925811718884
+    second: Flash_11
+  - first:
+      213: -5366041884839604906
+    second: Flash_12
+  - first:
+      213: -423363237269482617
+    second: Flash_13
+  - first:
+      213: -6433574656872368683
+    second: Flash_14
+  - first:
+      213: -8666935462281986432
+    second: Flash_15
+  - first:
+      213: -4339339743314233422
+    second: Flash_16
+  - first:
+      213: -8351365600036116673
+    second: Flash_17
+  - first:
+      213: -5526051869957827713
+    second: Flash_18
+  - first:
+      213: -6685852689524352534
+    second: Flash_19
+  - first:
+      213: -1152838802698441151
+    second: Flash_20
+  - first:
+      213: 7214501665212676554
+    second: Flash_21
+  - first:
+      213: 6805248322104943993
+    second: Flash_22
+  - first:
+      213: -1787721396820686580
+    second: Flash_23
+  - first:
+      213: -5991723889187371688
+    second: Flash_24
+  - first:
+      213: 1468753819048591977
+    second: Flash_25
+  - first:
+      213: 3403817241115372866
+    second: Flash_26
+  - first:
+      213: -1106361352393036530
+    second: Flash_27
+  - first:
+      213: -3072878215276774420
+    second: Flash_28
+  - first:
+      213: 729606697917760406
+    second: Flash_29
+  - first:
+      213: 6916471162238379595
+    second: Flash_30
+  - first:
+      213: 6078210438528405651
+    second: Flash_31
+  - first:
+      213: -8617411917483018328
+    second: Flash_32
+  - first:
+      213: -7155236227530499087
+    second: Flash_33
+  - first:
+      213: 7066106622862863147
+    second: Flash_34
+  - first:
+      213: -7651392748557250659
+    second: Flash_35
+  - first:
+      213: -1445457075301126383
+    second: Flash_36
+  - first:
+      213: 3980317375015332502
+    second: Flash_37
+  - first:
+      213: 6859438636762848085
+    second: Flash_38
+  - first:
+      213: 7442200303581439659
+    second: Flash_39
+  - first:
+      213: 4270452845324899963
+    second: Flash_40
+  - first:
+      213: -5575301565787480364
+    second: Flash_41
+  - first:
+      213: -7161875157625487348
+    second: Flash_42
+  - first:
+      213: -7873350499459364970
+    second: Flash_43
+  - first:
+      213: 3870749817305241080
+    second: Flash_44
+  - first:
+      213: -8724713787177723939
+    second: Flash_45
+  - first:
+      213: -6746097611700347433
+    second: Flash_46
+  - first:
+      213: -7778589380161577698
+    second: Flash_47
+  - first:
+      213: -2651966094555417150
+    second: Flash_48
+  - first:
+      213: 6189395795174729402
+    second: Flash_49
+  - first:
+      213: -2555069165047809036
+    second: Flash_50
+  - first:
+      213: -1938329671609592575
+    second: Flash_51
+  - first:
+      213: 8726905297824599843
+    second: Flash_52
+  - first:
+      213: 8870081247279898250
+    second: Flash_53
+  - first:
+      213: 5615929717848541179
+    second: Flash_54
+  - first:
+      213: 9075195502748801314
+    second: Flash_55
+  - first:
+      213: 926310580900271681
+    second: Flash_56
+  - first:
+      213: 1715934011401877611
+    second: Flash_57
+  - first:
+      213: -7871436201731868116
+    second: Flash_58
+  - first:
+      213: -7834502425258928573
+    second: Flash_59
+  - first:
+      213: -660013758712276794
+    second: Flash_60
+  - first:
+      213: -2257997977870658713
+    second: Flash_61
+  - first:
+      213: 6988528606100346355
+    second: Flash_62
+  - first:
+      213: 267412978767565778
+    second: Flash_63
+  - first:
+      213: -2524849650989085170
+    second: Flash_64
+  - first:
+      213: -1457760534681627202
+    second: Flash_65
+  - first:
+      213: -6641830403868933933
+    second: Flash_66
+  - first:
+      213: -74907370664055717
+    second: Flash_67
+  - first:
+      213: 3376248102768975151
+    second: Flash_68
+  - first:
+      213: 4177524197564339631
+    second: Flash_69
+  - first:
+      213: 5006952968377552262
+    second: Flash_70
+  - first:
+      213: 6415137083425795527
+    second: Flash_71
+  - first:
+      213: 155007824552238191
+    second: Flash_72
+  - first:
+      213: 6779939320968694530
+    second: Flash_73
+  - first:
+      213: -3839946761703174687
+    second: Flash_74
+  - first:
+      213: -1252864630577770354
+    second: Flash_75
+  - first:
+      213: 4198058811713179103
+    second: Flash_76
+  - first:
+      213: 3429210729824938126
+    second: Flash_77
+  - first:
+      213: 6048217785507338880
+    second: Flash_78
+  - first:
+      213: 7904732521774623023
+    second: Flash_79
+  - first:
+      213: 8964272242908878779
+    second: Flash_80
+  - first:
+      213: 3223630453766547638
+    second: Flash_81
+  - first:
+      213: 3633961635452749326
+    second: Flash_82
+  - first:
+      213: 6461034895793128376
+    second: Flash_83
+  - first:
+      213: -783530853093977508
+    second: Flash_84
+  - first:
+      213: 2856457620478580831
+    second: Flash_85
+  - first:
+      213: 5134947787615241858
+    second: Flash_86
+  - first:
+      213: 4642224456439524408
+    second: Flash_87
+  - first:
+      213: 3410066957887927364
+    second: Flash_88
+  - first:
+      213: 5459615402897748207
+    second: Flash_89
+  - first:
+      213: 2051578536318992921
+    second: Flash_90
+  - first:
+      213: -3002729860235245587
+    second: Flash_91
+  - first:
+      213: -3841534158066717408
+    second: Flash_92
+  - first:
+      213: -1796060849787869032
+    second: Flash_93
+  - first:
+      213: -9098010947405355736
+    second: Flash_94
+  - first:
+      213: -4395970924016152582
+    second: Flash_95
+  - first:
+      213: -1697796321703990229
+    second: Flash_96
+  - first:
+      213: -5289345698135191096
+    second: Flash_97
+  - first:
+      213: 279116713367586753
+    second: Flash_98
+  - first:
+      213: -601692914064053365
+    second: Flash_99
+  - first:
+      213: 2095559909168871675
+    second: Flash_100
+  - first:
+      213: -5116222287201452252
+    second: Flash_101
+  - first:
+      213: 2551599918956231709
+    second: Flash_102
+  - first:
+      213: 2896402281183351436
+    second: Flash_103
+  - first:
+      213: 544410994221558691
+    second: Flash_104
+  - first:
+      213: 8191134624604252521
+    second: Flash_105
+  - first:
+      213: 6560227572589443012
+    second: Flash_106
+  - first:
+      213: 1978044211725858778
+    second: Flash_107
+  - first:
+      213: 445906772895120754
+    second: Flash_108
+  - first:
+      213: -611265219172768948
+    second: Flash_109
+  - first:
+      213: -3554662354461790698
+    second: Flash_110
+  - first:
+      213: -4031207196326420927
+    second: Flash_111
+  - first:
+      213: 8208493236018454993
+    second: Flash_112
+  - first:
+      213: -5326840546396923999
+    second: Flash_113
+  - first:
+      213: 1458058498081453455
+    second: Flash_114
+  - first:
+      213: 2508114459675049804
+    second: Flash_115
+  - first:
+      213: 3268032539602829240
+    second: Flash_116
+  - first:
+      213: -7771956339585123657
+    second: Flash_117
+  - first:
+      213: 6302245234007219611
+    second: Flash_118
+  - first:
+      213: 9152131590095062305
+    second: Flash_119
+  - first:
+      213: -1900529566880852843
+    second: Flash_120
+  - first:
+      213: -7124628050145536312
+    second: Flash_121
+  - first:
+      213: -3473517906970348264
+    second: Flash_122
+  - first:
+      213: -1472543760626444362
+    second: Flash_123
+  - first:
+      213: -7826552630980396013
+    second: Flash_124
+  - first:
+      213: -256002866788888579
+    second: Flash_000
+  - first:
+      213: 4434897849825727066
+    second: Flash_001
+  - first:
+      213: -1993038054115375983
+    second: Flash_002
+  - first:
+      213: 2937118044907799003
+    second: Flash_003
+  - first:
+      213: 3907670743172264015
+    second: Flash_004
+  - first:
+      213: 2679416586014175315
+    second: Flash_005
+  - first:
+      213: 98800018178239142
+    second: Flash_006
+  - first:
+      213: 8298961775722800963
+    second: Flash_007
+  - first:
+      213: -3882788276559203022
+    second: Flash_008
+  - first:
+      213: 5540622292346242936
+    second: Flash_009
+  - first:
+      213: 2902230585198803359
+    second: Flash_010
+  - first:
+      213: 6358800291744009208
+    second: Flash_011
+  - first:
+      213: 6867333427140445323
+    second: Flash_012
+  - first:
+      213: 448108853111264645
+    second: Flash_013
+  - first:
+      213: 7100990604152500773
+    second: Flash_014
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 192
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Flash_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dff019fbfbe727cf0800000000000000
+      internalID: -256002866788888579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flash_001
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a52910ae81ceb8d30800000000000000
+      internalID: 4434897849825727066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flash_002
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1940e98037e4754e0800000000000000
+      internalID: -1993038054115375983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flash_003
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd18e12ec4db2c820800000000000000
+      internalID: 2937118044907799003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flash_004
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4038f156d5da3630800000000000000
+      internalID: 3907670743172264015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flash_005
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3503aa650333f2520800000000000000
+      internalID: 2679416586014175315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flash_006
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aae053d7120f5100800000000000000
+      internalID: 98800018178239142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flash_007
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 347a086e3c5db2370800000000000000
+      internalID: 8298961775722800963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flash_008
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23533a562a09d1ac0800000000000000
+      internalID: -3882788276559203022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flash_009
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87788e19e9e34ec40800000000000000
+      internalID: 5540622292346242936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flash_010
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f997c0f275bc64820800000000000000
+      internalID: 2902230585198803359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flash_011
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fb4d0bcc2ffe3850800000000000000
+      internalID: 6358800291744009208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flash_012
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b844fd60e5bad4f50800000000000000
+      internalID: 6867333427140445323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flash_013
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5859762b0a0083600800000000000000
+      internalID: 448108853111264645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flash_014
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52275e1f459cb8260800000000000000
+      internalID: 7100990604152500773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Flash_0: -6578892327267529403
+      Flash_000: -256002866788888579
+      Flash_001: 4434897849825727066
+      Flash_002: -1993038054115375983
+      Flash_003: 2937118044907799003
+      Flash_004: 3907670743172264015
+      Flash_005: 2679416586014175315
+      Flash_006: 98800018178239142
+      Flash_007: 8298961775722800963
+      Flash_008: -3882788276559203022
+      Flash_009: 5540622292346242936
+      Flash_010: 2902230585198803359
+      Flash_011: 6358800291744009208
+      Flash_012: 6867333427140445323
+      Flash_013: 448108853111264645
+      Flash_014: 7100990604152500773
+      Flash_1: -4221598902092674775
+      Flash_10: 9158609098299303134
+      Flash_100: 2095559909168871675
+      Flash_101: -5116222287201452252
+      Flash_102: 2551599918956231709
+      Flash_103: 2896402281183351436
+      Flash_104: 544410994221558691
+      Flash_105: 8191134624604252521
+      Flash_106: 6560227572589443012
+      Flash_107: 1978044211725858778
+      Flash_108: 445906772895120754
+      Flash_109: -611265219172768948
+      Flash_11: 318310925811718884
+      Flash_110: -3554662354461790698
+      Flash_111: -4031207196326420927
+      Flash_112: 8208493236018454993
+      Flash_113: -5326840546396923999
+      Flash_114: 1458058498081453455
+      Flash_115: 2508114459675049804
+      Flash_116: 3268032539602829240
+      Flash_117: -7771956339585123657
+      Flash_118: 6302245234007219611
+      Flash_119: 9152131590095062305
+      Flash_12: -5366041884839604906
+      Flash_120: -1900529566880852843
+      Flash_121: -7124628050145536312
+      Flash_122: -3473517906970348264
+      Flash_123: -1472543760626444362
+      Flash_124: -7826552630980396013
+      Flash_13: -423363237269482617
+      Flash_14: -6433574656872368683
+      Flash_15: -8666935462281986432
+      Flash_16: -4339339743314233422
+      Flash_17: -8351365600036116673
+      Flash_18: -5526051869957827713
+      Flash_19: -6685852689524352534
+      Flash_2: 5564759131187023308
+      Flash_20: -1152838802698441151
+      Flash_21: 7214501665212676554
+      Flash_22: 6805248322104943993
+      Flash_23: -1787721396820686580
+      Flash_24: -5991723889187371688
+      Flash_25: 1468753819048591977
+      Flash_26: 3403817241115372866
+      Flash_27: -1106361352393036530
+      Flash_28: -3072878215276774420
+      Flash_29: 729606697917760406
+      Flash_3: 4175653292564332668
+      Flash_30: 6916471162238379595
+      Flash_31: 6078210438528405651
+      Flash_32: -8617411917483018328
+      Flash_33: -7155236227530499087
+      Flash_34: 7066106622862863147
+      Flash_35: -7651392748557250659
+      Flash_36: -1445457075301126383
+      Flash_37: 3980317375015332502
+      Flash_38: 6859438636762848085
+      Flash_39: 7442200303581439659
+      Flash_4: 917622954545057210
+      Flash_40: 4270452845324899963
+      Flash_41: -5575301565787480364
+      Flash_42: -7161875157625487348
+      Flash_43: -7873350499459364970
+      Flash_44: 3870749817305241080
+      Flash_45: -8724713787177723939
+      Flash_46: -6746097611700347433
+      Flash_47: -7778589380161577698
+      Flash_48: -2651966094555417150
+      Flash_49: 6189395795174729402
+      Flash_5: -8994050219209162570
+      Flash_50: -2555069165047809036
+      Flash_51: -1938329671609592575
+      Flash_52: 8726905297824599843
+      Flash_53: 8870081247279898250
+      Flash_54: 5615929717848541179
+      Flash_55: 9075195502748801314
+      Flash_56: 926310580900271681
+      Flash_57: 1715934011401877611
+      Flash_58: -7871436201731868116
+      Flash_59: -7834502425258928573
+      Flash_6: 6134425590651783313
+      Flash_60: -660013758712276794
+      Flash_61: -2257997977870658713
+      Flash_62: 6988528606100346355
+      Flash_63: 267412978767565778
+      Flash_64: -2524849650989085170
+      Flash_65: -1457760534681627202
+      Flash_66: -6641830403868933933
+      Flash_67: -74907370664055717
+      Flash_68: 3376248102768975151
+      Flash_69: 4177524197564339631
+      Flash_7: -3297625524827019315
+      Flash_70: 5006952968377552262
+      Flash_71: 6415137083425795527
+      Flash_72: 155007824552238191
+      Flash_73: 6779939320968694530
+      Flash_74: -3839946761703174687
+      Flash_75: -1252864630577770354
+      Flash_76: 4198058811713179103
+      Flash_77: 3429210729824938126
+      Flash_78: 6048217785507338880
+      Flash_79: 7904732521774623023
+      Flash_8: -216811517340796845
+      Flash_80: 8964272242908878779
+      Flash_81: 3223630453766547638
+      Flash_82: 3633961635452749326
+      Flash_83: 6461034895793128376
+      Flash_84: -783530853093977508
+      Flash_85: 2856457620478580831
+      Flash_86: 5134947787615241858
+      Flash_87: 4642224456439524408
+      Flash_88: 3410066957887927364
+      Flash_89: 5459615402897748207
+      Flash_9: 5715448596964827120
+      Flash_90: 2051578536318992921
+      Flash_91: -3002729860235245587
+      Flash_92: -3841534158066717408
+      Flash_93: -1796060849787869032
+      Flash_94: -9098010947405355736
+      Flash_95: -4395970924016152582
+      Flash_96: -1697796321703990229
+      Flash_97: -5289345698135191096
+      Flash_98: 279116713367586753
+      Flash_99: -601692914064053365
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

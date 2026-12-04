@@ -17,6 +17,22 @@ namespace Roguelike.Weapons
         private const float HeaderHeight = 24f;
         private const float Margin = 14f;
 
+        private static Texture2D _slotTexture;
+        private static bool _slotTextureSearched;
+
+        private static Texture2D SlotTexture
+        {
+            get
+            {
+                if (!_slotTextureSearched)
+                {
+                    _slotTextureSearched = true;
+                    _slotTexture = Resources.Load<Texture2D>("UI/HUD/weapon_slot");
+                }
+                return _slotTexture;
+            }
+        }
+
         private void Awake()
         {
             if (inventory == null) inventory = GetComponent<WeaponInventory>();
@@ -82,8 +98,8 @@ namespace Roguelike.Weapons
             var key = new Rect(row.x + 9f, row.y + 8f, 16f, 16f);
             UiTheme.DrawKeyBadge(key, (index + 1).ToString());
 
-            var iconRect = new Rect(row.x + 31f, row.y + 8f, 36f, 36f);
-            UiTheme.DrawIconSlot(iconRect, weapon != null ? weapon.icon : null, selected ? UiTheme.GoldBright : UiTheme.GoldDim);
+            var slotRect = new Rect(row.x + 30f, row.y + 5f, 42f, 42f);
+            DrawWeaponSlot(slotRect, weapon, selected);
 
             if (weapon == null)
             {
@@ -123,6 +139,33 @@ namespace Roguelike.Weapons
                     UiTheme.Gold,
                     false);
             }
+        }
+
+        /// <summary>绘制武器槽底图，再把武器图标放进内框；底图缺失时回退到旧的色块槽位。</summary>
+        private static void DrawWeaponSlot(Rect rect, WeaponDefinition weapon, bool selected)
+        {
+            Texture2D texture = SlotTexture;
+            if (texture == null)
+            {
+                UiTheme.DrawIconSlot(rect, weapon != null ? weapon.icon : null,
+                    selected ? UiTheme.GoldBright : UiTheme.GoldDim);
+                return;
+            }
+
+            Color previous = GUI.color;
+            GUI.color = selected ? Color.white : new Color(0.82f, 0.82f, 0.86f, 1f);
+            GUI.DrawTexture(rect, texture, ScaleMode.ScaleToFit, true);
+            GUI.color = previous;
+
+            if (weapon != null)
+            {
+                UiTheme.DrawIcon(
+                    new Rect(rect.x + 7f, rect.y + 7f, rect.width - 14f, rect.height - 14f),
+                    weapon.icon);
+            }
+
+            if (selected)
+                UiTheme.DrawOutline(rect, new Color(1f, 0.82f, 0.35f, 0.45f), 1f);
         }
 
         private string GetDetailText(WeaponDefinition weapon, int index, bool selected)

@@ -41,6 +41,11 @@ namespace Roguelike.UI
         private Texture2D _crestTexture;
         private Texture2D _dividerTexture;
         private Texture2D _buttonFrameTexture;
+        private Texture2D _menuPanelTexture;
+        private Texture2D _menuButtonNormalTexture;
+        private Texture2D _menuButtonPrimaryTexture;
+        private Texture2D _menuButtonDangerTexture;
+        private Texture2D _menuHintBarTexture;
         private bool _artLoaded;
 
         private void Awake()
@@ -131,11 +136,15 @@ namespace Roguelike.UI
             _artLoaded = true;
 
             _backgroundTexture = Resources.Load<Texture2D>("UI/MainMenu/main_menu_background");
-            _frameTexture = Resources.Load<Texture2D>("UI/MainMenu/main_menu_frame");
             _titleTexture = Resources.Load<Texture2D>("UI/MainMenu/main_menu_title");
             _crestTexture = Resources.Load<Texture2D>("UI/MainMenu/main_menu_crest");
             _dividerTexture = Resources.Load<Texture2D>("UI/MainMenu/main_menu_divider");
             _buttonFrameTexture = Resources.Load<Texture2D>("UI/MainMenu/main_menu_button_frame");
+            _menuPanelTexture = Resources.Load<Texture2D>("UI/MainMenu/menu_frame");
+            _menuButtonNormalTexture = Resources.Load<Texture2D>("UI/MainMenu/menu_button_normal");
+            _menuButtonPrimaryTexture = Resources.Load<Texture2D>("UI/MainMenu/menu_button_primary");
+            _menuButtonDangerTexture = Resources.Load<Texture2D>("UI/MainMenu/menu_button_danger");
+            _menuHintBarTexture = Resources.Load<Texture2D>("UI/MainMenu/menu_hint_bar");
         }
 
         private void DrawBackdrop(bool showFrame)
@@ -144,24 +153,47 @@ namespace Roguelike.UI
             float height = Screen.height;
             var full = new Rect(0f, 0f, width, height);
 
-            if (_backgroundTexture != null)
+            if (showFrame && _menuPanelTexture != null)
             {
-                GUI.DrawTexture(full, _backgroundTexture, ScaleMode.ScaleAndCrop, false);
+                float margin = Mathf.Clamp(Mathf.Min(width, height) * 0.02f, 6f, 18f);
+                float bottomBar = Mathf.Clamp(height * 0.10f, 42f, 58f);
+                float maxHeight = Mathf.Max(10f, height - bottomBar - margin * 2f);
+                float maxWidth = Mathf.Max(10f, width - margin * 2f);
+                float frameWidth = Mathf.Min(maxWidth, maxHeight * 1.889f);
+                float frameHeight = frameWidth / 1.889f;
+                var frameRect = new Rect(
+                    (width - frameWidth) * 0.5f,
+                    margin + Mathf.Max(0f, (maxHeight - frameHeight) * 0.5f),
+                    frameWidth,
+                    frameHeight);
+                var innerRect = new Rect(
+                    frameRect.x + frameWidth * 0.0723f,
+                    frameRect.y + frameHeight * 0.0996f,
+                    frameWidth * (0.9277f - 0.0723f),
+                    frameHeight * (0.9004f - 0.0996f));
+
+                UiTheme.Fill(full, new Color(0.012f, 0.011f, 0.016f, 1f));
+                if (_backgroundTexture != null)
+                    GUI.DrawTexture(innerRect, _backgroundTexture, ScaleMode.ScaleAndCrop, false);
+
+                UiTheme.Fill(innerRect, new Color(0.008f, 0.007f, 0.012f, 0.16f));
+
+                Color previous = GUI.color;
+                GUI.color = new Color(1f, 1f, 1f, 0.96f);
+                GUI.DrawTexture(frameRect, _menuPanelTexture, ScaleMode.StretchToFill, true);
+                GUI.color = previous;
             }
             else
             {
-                UiTheme.DrawDim();
-                UiTheme.Fill(full, new Color(0.01f, 0.01f, 0.02f, 0.48f));
-            }
+                if (_backgroundTexture != null)
+                    GUI.DrawTexture(full, _backgroundTexture, ScaleMode.ScaleAndCrop, false);
+                else
+                {
+                    UiTheme.DrawDim();
+                    UiTheme.Fill(full, new Color(0.01f, 0.01f, 0.02f, 0.48f));
+                }
 
-            UiTheme.Fill(full, new Color(0.008f, 0.007f, 0.012f, showFrame ? 0.16f : 0.58f));
-
-            if (showFrame && _frameTexture != null)
-            {
-                Color previous = GUI.color;
-                GUI.color = new Color(1f, 1f, 1f, 0.92f);
-                GUI.DrawTexture(full, _frameTexture, ScaleMode.StretchToFill, true);
-                GUI.color = previous;
+                UiTheme.Fill(full, new Color(0.008f, 0.007f, 0.012f, showFrame ? 0.16f : 0.58f));
             }
 
             // 缓慢上升的金色余烬，让标题页保持生气；使用 unscaledTime 以在暂停时继续移动。
@@ -221,9 +253,15 @@ namespace Roguelike.UI
 
         private void DrawStartTitle(float width, float height, float centerX)
         {
-            float titleY = height * 0.065f;
-            float titleWidth = Mathf.Clamp(width * 0.54f, 400f, 560f);
-            _titleStyle.fontSize = Mathf.Clamp(Mathf.RoundToInt(height * 0.085f), 34, 56);
+            float margin = Mathf.Clamp(Mathf.Min(width, height) * 0.02f, 6f, 18f);
+            float bottomBar = Mathf.Clamp(height * 0.10f, 42f, 58f);
+            float maxHeight = Mathf.Max(10f, height - bottomBar - margin * 2f);
+            float frameHeight = Mathf.Min(maxHeight, (width - margin * 2f) / 1.889f);
+            float frameTop = margin + Mathf.Max(0f, (maxHeight - frameHeight) * 0.5f);
+            float innerTop = frameTop + frameHeight * 0.0996f;
+            float titleY = innerTop + Mathf.Clamp(height * 0.010f, 2f, 8f);
+            float titleWidth = Mathf.Clamp(width * 0.44f, 360f, 470f);
+            _titleStyle.fontSize = Mathf.Clamp(Mathf.RoundToInt(height * 0.075f), 30, 50);
             float titleHeight = _titleTexture != null
                 ? titleWidth * _titleTexture.height / _titleTexture.width
                 : _titleStyle.fontSize + 24f;
@@ -296,10 +334,10 @@ namespace Roguelike.UI
             }
             else
             {
-                float margin = Mathf.Clamp(width * 0.16f, 60f, 280f);
+                float dividerMargin = Mathf.Clamp(width * 0.16f, 60f, 280f);
                 UiTheme.DrawLine(
-                    new Vector2(margin, dividerY),
-                    new Vector2(width - margin, dividerY),
+                    new Vector2(dividerMargin, dividerY),
+                    new Vector2(width - dividerMargin, dividerY),
                     new Color(UiTheme.Gold.r, UiTheme.Gold.g, UiTheme.Gold.b, 0.32f),
                     1f);
                 UiTheme.DrawDiamond(new Vector2(centerX, dividerY), 7f, UiTheme.GoldBright);
@@ -308,35 +346,46 @@ namespace Roguelike.UI
 
         private void DrawStartMenu(float width, float height, float centerX)
         {
-            float startWidth = Mathf.Min(420f, width - 100f);
-            float startHeight = Mathf.Clamp(height * 0.085f, 42f, 58f);
-            float startY = height * 0.50f;
-            float gap = 14f;
             bool canResume = runManager != null && runManager.HasResumableRun;
 
-            if (DrawMenuButton(
-                    new Rect(centerX - startWidth * 0.5f, startY, startWidth, startHeight),
+            float margin = Mathf.Clamp(Mathf.Min(width, height) * 0.02f, 6f, 18f);
+            float bottomBar = Mathf.Clamp(height * 0.10f, 42f, 58f);
+            float maxHeight = Mathf.Max(10f, height - bottomBar - margin * 2f);
+            float maxWidth = Mathf.Max(10f, width - margin * 2f);
+            float frameWidth = Mathf.Min(maxWidth, maxHeight * 1.889f);
+            float innerWidth = frameWidth * (0.9277f - 0.0723f);
+
+            float primaryWidth = Mathf.Clamp(
+                width * 0.46f,
+                340f,
+                Mathf.Min(420f, innerWidth * 0.78f));
+            float primaryHeight = Mathf.Clamp(height * 0.085f, 42f, 58f);
+            float startY = height * 0.47f;
+
+            if (DrawKitButton(
+                    new Rect(centerX - primaryWidth * 0.5f, startY, primaryWidth, primaryHeight),
                     canResume ? "继续游戏   ENTER" : "开始游戏   ENTER",
-                    true,
+                    MenuButtonSkin.Primary,
                     20))
             {
                 StartGame();
             }
 
-            float rowWidth = Mathf.Min(720f, width - 100f);
-            float rowX = centerX - rowWidth * 0.5f;
-            float rowY = startY + startHeight + 16f;
-            float rowHeight = Mathf.Clamp(height * 0.06f, 36f, 44f);
             int secondaryCount = canResume ? 4 : 3;
+            float rowWidth = Mathf.Min(720f, innerWidth * 0.94f);
+            float gap = 14f;
+            float rowX = centerX - rowWidth * 0.5f;
+            float rowY = startY + primaryHeight + 16f;
+            float rowHeight = Mathf.Clamp(height * 0.06f, 36f, 44f);
             float secondaryWidth = (rowWidth - gap * (secondaryCount - 1)) / secondaryCount;
             int column = 0;
 
             if (canResume)
             {
-                if (DrawMenuButton(
+                if (DrawKitButton(
                         new Rect(rowX, rowY, secondaryWidth, rowHeight),
                         "新游戏",
-                        false,
+                        MenuButtonSkin.Normal,
                         15))
                 {
                     StartNewGame();
@@ -345,10 +394,10 @@ namespace Roguelike.UI
                 column++;
             }
 
-            if (DrawMenuButton(
+            if (DrawKitButton(
                     new Rect(rowX + (secondaryWidth + gap) * column, rowY, secondaryWidth, rowHeight),
                     "局外成长",
-                    false,
+                    MenuButtonSkin.Normal,
                     15))
             {
                 OpenSkillTree();
@@ -356,10 +405,10 @@ namespace Roguelike.UI
 
             column++;
 
-            if (DrawMenuButton(
+            if (DrawKitButton(
                     new Rect(rowX + (secondaryWidth + gap) * column, rowY, secondaryWidth, rowHeight),
                     "操作说明",
-                    false,
+                    MenuButtonSkin.Normal,
                     15))
             {
                 _showHelp = true;
@@ -368,81 +417,86 @@ namespace Roguelike.UI
 
             column++;
 
-            if (DrawMenuButton(
+            if (DrawKitButton(
                     new Rect(rowX + (secondaryWidth + gap) * column, rowY, secondaryWidth, rowHeight),
                     "退出游戏",
-                    false,
+                    MenuButtonSkin.Danger,
                     15))
             {
                 QuitGame();
             }
 
-            float hintY = rowY + rowHeight + 14f;
+            float hintWidth = Mathf.Min(460f, innerWidth * 0.62f);
+            float hintHeight = Mathf.Clamp(height * 0.05f, 24f, 34f);
+            var hintRect = new Rect(
+                centerX - hintWidth * 0.5f,
+                rowY + rowHeight + 12f,
+                hintWidth,
+                hintHeight);
+
+            if (_menuHintBarTexture != null)
+                UiTheme.DrawNineSlice(hintRect, _menuHintBarTexture, Color.white, 8f);
+
             UiTheme.DrawLabelShadow(
-                new Rect(0f, hintY, width, 18f),
+                hintRect,
                 canResume ? "鼠标点击，或按 Enter 继续上次进度" : "鼠标点击，或按 Enter 开始",
                 UiTheme.Center,
-                new Color(0.82f, 0.74f, 0.58f, 1f));
-
-            float loreY = height * 0.84f;
-            float loreMargin = Mathf.Clamp(width * 0.30f, 80f, 420f);
-            UiTheme.DrawLine(
-                new Vector2(loreMargin, loreY - 14f),
-                new Vector2(width - loreMargin, loreY - 14f),
-                new Color(UiTheme.Gold.r, UiTheme.Gold.g, UiTheme.Gold.b, 0.14f),
-                1f);
-            UiTheme.DrawDiamond(new Vector2(centerX, loreY - 14f), 5f, UiTheme.GoldDim);
-            UiTheme.DrawLabelShadow(
-                new Rect(0f, loreY, width, 20f),
-                "每一次深入，都是一次新的构筑。",
-                UiTheme.Center,
-                new Color(UiTheme.Muted.r, UiTheme.Muted.g, UiTheme.Muted.b, 0.65f));
+                new Color(0.9f, 0.82f, 0.65f, 1f));
         }
 
-        private bool DrawMenuButton(Rect rect, string text, bool selected, int fontSize)
+        private enum MenuButtonSkin
         {
+            Normal,
+            Primary,
+            Danger,
+        }
+
+        private bool DrawKitButton(Rect rect, string text, MenuButtonSkin skin, int fontSize)
+        {
+            Texture2D texture = skin == MenuButtonSkin.Primary
+                ? _menuButtonPrimaryTexture
+                : skin == MenuButtonSkin.Danger
+                    ? _menuButtonDangerTexture
+                    : _menuButtonNormalTexture;
+
+            if (texture == null)
+            {
+                UiTheme.DrawButton(rect, text, skin == MenuButtonSkin.Primary, false, fontSize);
+                return GUI.Button(rect, GUIContent.none, GUIStyle.none);
+            }
+
+            float press;
+            Rect draw = UiTheme.AnimateButton(rect, text, out press, true);
             bool hovered = rect.Contains(Event.current.mousePosition);
-            Color fill = selected
-                ? new Color(0.78f, 0.62f, 0.30f, 1f)
-                : hovered
-                    ? new Color(0.145f, 0.115f, 0.095f, 0.98f)
-                    : new Color(0.06f, 0.052f, 0.068f, 0.97f);
 
-            UiTheme.Fill(new Rect(rect.x + 2f, rect.y + 3f, rect.width, rect.height), UiTheme.Shadow);
-            UiTheme.Fill(rect, fill);
-            UiTheme.Fill(
-                new Rect(rect.x + 2f, rect.y + 2f, rect.width - 4f, rect.height * 0.46f),
-                new Color(1f, 1f, 1f, selected ? 0.10f : 0.035f));
-            UiTheme.Fill(
-                new Rect(rect.x + 2f, rect.yMax - rect.height * 0.30f, rect.width - 4f, rect.height * 0.28f),
-                new Color(0f, 0f, 0f, selected ? 0.10f : 0.16f));
-            UiTheme.Fill(
-                new Rect(rect.x + 8f, rect.y + 4f, rect.width - 16f, 1f),
-                new Color(1f, 1f, 1f, selected ? 0.22f : 0.08f));
+            Color tint = hovered ? Color.white : new Color(0.9f, 0.9f, 0.92f, 1f);
+            if (press > 0f)
+                tint = Color.Lerp(tint, new Color(0.66f, 0.66f, 0.70f, 1f), press * 0.32f);
 
-            if (_buttonFrameTexture != null)
+            float borderX = skin == MenuButtonSkin.Primary ? 0.13f : skin == MenuButtonSkin.Danger ? 0.07f : 0.06f;
+            float borderY = skin == MenuButtonSkin.Primary ? 0.32f : skin == MenuButtonSkin.Danger ? 0.22f : 0.18f;
+            UiTheme.DrawNineSliceRatio(draw, texture, tint, borderX, borderY);
+
+            if (hovered)
             {
-                UiTheme.DrawNineSlice(
-                    rect,
-                    _buttonFrameTexture,
-                    selected
-                        ? new Color(1f, 0.98f, 0.88f, 1f)
-                        : hovered
-                            ? new Color(1f, 0.92f, 0.72f, 1f)
-                            : new Color(0.92f, 0.84f, 0.68f, 1f),
-                    14f);
-            }
-            else
-            {
-                UiTheme.DrawOutline(rect, selected ? UiTheme.GoldBright : UiTheme.GoldDim, 1f);
+                Color outline = skin == MenuButtonSkin.Danger
+                    ? new Color(1f, 0.5f, 0.4f, 0.55f)
+                    : skin == MenuButtonSkin.Primary
+                        ? new Color(0.55f, 0.85f, 1f, 0.55f)
+                        : UiTheme.GoldBright;
+                UiTheme.DrawOutline(draw, outline, 1f);
             }
 
-            Color textColor = selected
-                ? new Color(0.09f, 0.07f, 0.04f, 1f)
-                : UiTheme.Text;
+            Color textColor = skin == MenuButtonSkin.Primary
+                ? new Color(0.94f, 0.97f, 1f, 1f)
+                : skin == MenuButtonSkin.Danger
+                    ? new Color(1f, 0.9f, 0.8f, 1f)
+                    : UiTheme.Text;
+            if (press > 0f)
+                textColor = Color.Lerp(textColor, new Color(0.62f, 0.58f, 0.52f, 1f), press * 0.3f);
             GUIStyle style = fontSize >= 18 ? UiTheme.ButtonLargeText : UiTheme.ButtonText;
             UiTheme.DrawLabelShadow(
-                new Rect(rect.x + 4f, rect.y, rect.width - 8f, rect.height),
+                new Rect(draw.x + 4f, draw.y, draw.width - 8f, draw.height),
                 text,
                 style,
                 textColor);

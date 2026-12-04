@@ -1,0 +1,587 @@
+fileFormatVersion: 2
+guid: 806e31f68e8901247aab4a7bd300d1f5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5787935540282006080
+    second: Water3_0
+  - first:
+      213: 709862457151417273
+    second: Water3_1
+  - first:
+      213: 4109678207856462448
+    second: Water3_2
+  - first:
+      213: 1894318581452489136
+    second: Water3_3
+  - first:
+      213: 1728109957264395675
+    second: Water3_4
+  - first:
+      213: -7372595271926785357
+    second: Water3_5
+  - first:
+      213: -7723173873539102276
+    second: Water3_6
+  - first:
+      213: -1502372707918810883
+    second: Water3_7
+  - first:
+      213: 8693695069491928161
+    second: Water3_8
+  - first:
+      213: 8348436995314607614
+    second: Water3_9
+  - first:
+      213: -1243721914967807436
+    second: Water3_10
+  - first:
+      213: -2967241924075048839
+    second: Water3_11
+  - first:
+      213: 357782897679435285
+    second: Water3_12
+  - first:
+      213: 4220239550477484994
+    second: Water3_13
+  - first:
+      213: 5040148461713823267
+    second: Water3_14
+  - first:
+      213: -3647691710827413932
+    second: Water3_15
+  - first:
+      213: 897474768813352846
+    second: Water3_16
+  - first:
+      213: 7205139076578134733
+    second: Water3_17
+  - first:
+      213: 3460123374143344916
+    second: Water3_18
+  - first:
+      213: -5842561562073405273
+    second: Water3_19
+  - first:
+      213: 4389490125328379463
+    second: Water3_000
+  - first:
+      213: -8202818402463216663
+    second: Water3_001
+  - first:
+      213: -2472338774070575741
+    second: Water3_002
+  - first:
+      213: 8091080568770917100
+    second: Water3_003
+  - first:
+      213: -1000210885425445102
+    second: Water3_004
+  - first:
+      213: -1797455727851931188
+    second: Water3_005
+  - first:
+      213: -4389780777765453784
+    second: Water3_006
+  - first:
+      213: 8242173685350425557
+    second: Water3_007
+  - first:
+      213: 3501183595310387337
+    second: Water3_008
+  - first:
+      213: -415252427715056551
+    second: Water3_009
+  - first:
+      213: -4948003340218311951
+    second: Water3_010
+  - first:
+      213: 6223566497126393032
+    second: Water3_011
+  - first:
+      213: 8671753759360175578
+    second: Water3_012
+  - first:
+      213: -9168270015397926138
+    second: Water3_013
+  - first:
+      213: 9115185414661751111
+    second: Water3_014
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 192
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Water3_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74e6841330a9aec30800000000000000
+      internalID: 4389490125328379463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water3_001
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9eb84249f1cb92e80800000000000000
+      internalID: -8202818402463216663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water3_002
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38d3917ebfc70bdd0800000000000000
+      internalID: -2472338774070575741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water3_003
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce2f7aea8ea494070800000000000000
+      internalID: 8091080568770917100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water3_004
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 217ccb1cf798e12f0800000000000000
+      internalID: -1000210885425445102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water3_005
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc9f4e1f9872e07e0800000000000000
+      internalID: -1797455727851931188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water3_006
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 820c37304ad5413c0800000000000000
+      internalID: -4389780777765453784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water3_007
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d362644c45126270800000000000000
+      internalID: 8242173685350425557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water3_008
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98096eb0ee3b69030800000000000000
+      internalID: 3501183595310387337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water3_009
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95cece9fd1abc3af0800000000000000
+      internalID: -415252427715056551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water3_010
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fa57de7d29255bb0800000000000000
+      internalID: -4948003340218311951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water3_011
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c4ad3951cc8e5650800000000000000
+      internalID: 6223566497126393032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water3_012
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: add42566912485870800000000000000
+      internalID: 8671753759360175578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water3_013
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60b675f1ff2c3c080800000000000000
+      internalID: -9168270015397926138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Water3_014
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7414cbe17d4af7e70800000000000000
+      internalID: 9115185414661751111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Water3_0: 5787935540282006080
+      Water3_000: 4389490125328379463
+      Water3_001: -8202818402463216663
+      Water3_002: -2472338774070575741
+      Water3_003: 8091080568770917100
+      Water3_004: -1000210885425445102
+      Water3_005: -1797455727851931188
+      Water3_006: -4389780777765453784
+      Water3_007: 8242173685350425557
+      Water3_008: 3501183595310387337
+      Water3_009: -415252427715056551
+      Water3_010: -4948003340218311951
+      Water3_011: 6223566497126393032
+      Water3_012: 8671753759360175578
+      Water3_013: -9168270015397926138
+      Water3_014: 9115185414661751111
+      Water3_1: 709862457151417273
+      Water3_10: -1243721914967807436
+      Water3_11: -2967241924075048839
+      Water3_12: 357782897679435285
+      Water3_13: 4220239550477484994
+      Water3_14: 5040148461713823267
+      Water3_15: -3647691710827413932
+      Water3_16: 897474768813352846
+      Water3_17: 7205139076578134733
+      Water3_18: 3460123374143344916
+      Water3_19: -5842561562073405273
+      Water3_2: 4109678207856462448
+      Water3_3: 1894318581452489136
+      Water3_4: 1728109957264395675
+      Water3_5: -7372595271926785357
+      Water3_6: -7723173873539102276
+      Water3_7: -1502372707918810883
+      Water3_8: 8693695069491928161
+      Water3_9: 8348436995314607614
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Roguelike.Audio;
 using Roguelike.Dungeon;
 using Roguelike.Player;
+using Roguelike.Visual;
 using UnityEngine;
 
 namespace Roguelike.Combat
@@ -181,6 +182,7 @@ namespace Roguelike.Combat
 
             if (body == null) body = GetComponentInChildren<SpriteRenderer>();
             if (body != null) _baseColor = body.color;
+            GroundShadow.Attach(body);
         }
 
         protected virtual void OnEnable()

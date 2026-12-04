@@ -7,7 +7,8 @@ namespace Roguelike.Dungeon
     /// 房间几何规格（单位：世界单位，1 单位 = 1 瓦片）。
     ///
     /// 房间外框尺寸可变，且不小于原来的 15 × 9：
-    /// 宽度取自 {15,17,19}，高度取自 {9,11}。
+    /// 普通房间宽度取自 {15,17,19}，高度取自 {9,11}；
+    /// Boss 房固定 23 × 13（内部 21 × 11）。
     /// 为了让相邻房间继续共用一面 1 格厚的墙，同一行的房间高度相同、
     /// 同一列的房间宽度相同；这样墙长和居中的门洞都能精确对齐。
     ///
@@ -21,6 +22,10 @@ namespace Roguelike.Dungeon
 
         public const int MinFootprintWidth = FootprintWidth;
         public const int MinFootprintHeight = FootprintHeight;
+
+        /// <summary>Boss 房固定尺寸：比普通房间更大，给大特效和走位留空间。</summary>
+        public const int BossFootprintWidth = 23;
+        public const int BossFootprintHeight = 13;
 
         public const float WallThickness = 1f;
         public const float DoorWidth = 3f;
@@ -39,6 +44,8 @@ namespace Roguelike.Dungeon
 
         public static bool IsSupportedSize(int width, int height)
         {
+            if (width == BossFootprintWidth && height == BossFootprintHeight) return true;
+
             for (int i = 0; i < AllowedWidths.Length; i++)
                 if (AllowedWidths[i] == width) return IsSupportedHeight(height);
             return false;

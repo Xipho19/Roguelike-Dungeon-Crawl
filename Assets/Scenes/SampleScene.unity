@@ -77365,11 +77365,12 @@ MonoBehaviour:
   inventory: {fileID: 1235456015}
   runManager: {fileID: 429175104}
   flow: {fileID: 429175102}
-  floorIcon: {fileID: 21300000, guid: 7c1ddf10ec5dc9d41ac75f089656abcb, type: 3}
-  heartIcon: {fileID: 21300000, guid: 0790eecad50bdb3469b1cbbb2dd2c5a4, type: 3}
-  shieldIcon: {fileID: 21300000, guid: b6b35bb06fe0deb47a71933c616909e8, type: 3}
-  coinIcon: {fileID: 21300000, guid: 351c354e0f553a74787c02a8ae4ac946, type: 3}
-  backpackIcon: {fileID: 21300000, guid: 24c3a944d57a553418b24adcf92d8182, type: 3}
+  floorIcon: {fileID: 21300000, guid: 750bee26e081e034d942de5404a9ae14, type: 3}
+  heartIcon: {fileID: 21300000, guid: 34b7bf77a6c30fd48aae5e60868d9498, type: 3}
+  shieldIcon: {fileID: 21300000, guid: f732f98a655b40e48a9a49b81ebf4430, type: 3}
+  coinIcon: {fileID: 21300000, guid: e3d899462c34b3b4da1b125dc0bc0d17, type: 3}
+  backpackIcon: {fileID: 21300000, guid: dfdbd7a0914a86b44b496ea671250628, type: 3}
+  mapIcon: {fileID: 21300000, guid: 16950daa066fe3c44b6b25efacda8274, type: 3}
 --- !u!114 &429175104
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -77389,6 +77390,8 @@ MonoBehaviour:
   roomCamera: {fileID: 519420033}
   inventory: {fileID: 1235456015}
   wallet: {fileID: 1235456014}
+  playerStats: {fileID: 0}
+  weaponInventory: {fileID: 0}
   portalPrefab: {fileID: 0}
   currentFloor: 1
   maxFloor: 6
@@ -218852,6 +218855,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 60952a5f57cd3f64985fa4d6dc4ff5a6, type: 3}
   - {fileID: 21300000, guid: 6a8a1ed7792fb2b4c9676514c2480851, type: 3}
   - {fileID: 21300000, guid: 48cb914a5654a7849bac8851c3a87d53, type: 3}
+  idleDownFrames: []
+  runDownFrames: []
+  idleSideFrames: []
+  runSideFrames: []
+  idleUpFrames: []
+  runUpFrames: []
   idleFps: 5
   runFps: 10
   movingThreshold: 0.15

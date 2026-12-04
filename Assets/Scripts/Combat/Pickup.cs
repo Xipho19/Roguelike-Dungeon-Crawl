@@ -12,7 +12,7 @@ namespace Roguelike.Combat
 
     /// <summary>
     /// 地面掉落物：金币 / 回血。
-    /// 玩家碰到即自动拾取，带轻微上下浮动动画。
+    /// 玩家碰到即自动拾取；金币带旋转序列帧与轻微上下浮动。
     /// </summary>
     public sealed class Pickup : MonoBehaviour
     {
@@ -24,8 +24,16 @@ namespace Roguelike.Combat
         [SerializeField] private float bobHeight = 0.12f;
         [SerializeField] private float bobSpeed = 3f;
 
+        [Header("旋转序列帧")]
+        [Tooltip("金币旋转的循环帧；为空时保持静态图标")]
+        [SerializeField] private Sprite[] spinFrames;
+        [SerializeField] private float spinFramesPerSecond = 8f;
+
         private Vector3 _basePosition;
         private float _phase;
+        private SpriteRenderer _renderer;
+        private int _frameIndex;
+        private float _frameTimer;
 
         public PickupType Type => type;
         public int CoinValue => coinValue;
@@ -39,6 +47,13 @@ namespace Roguelike.Combat
             healAmount = heal;
         }
 
+        private void Awake()
+        {
+            _renderer = GetComponentInChildren<SpriteRenderer>();
+            if (_renderer != null && spinFrames != null && spinFrames.Length > 0)
+                _renderer.sprite = spinFrames[0];
+        }
+
         private void Start()
         {
             _basePosition = transform.position;
@@ -48,6 +63,17 @@ namespace Roguelike.Combat
         private void Update()
         {
             transform.position = _basePosition + Vector3.up * (Mathf.Sin(Time.time * bobSpeed + _phase) * bobHeight);
+
+            if (_renderer == null || spinFrames == null || spinFrames.Length < 2 || spinFramesPerSecond <= 0f)
+                return;
+
+            _frameTimer += Time.deltaTime * spinFramesPerSecond;
+            if (_frameTimer < 1f) return;
+
+            int steps = Mathf.FloorToInt(_frameTimer);
+            _frameTimer -= steps;
+            _frameIndex = (_frameIndex + steps) % spinFrames.Length;
+            _renderer.sprite = spinFrames[_frameIndex];
         }
 
         private void OnTriggerEnter2D(Collider2D other)

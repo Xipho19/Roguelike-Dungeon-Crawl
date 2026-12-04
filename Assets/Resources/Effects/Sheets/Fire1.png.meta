@@ -1,0 +1,1149 @@
+fileFormatVersion: 2
+guid: 25d4e9e6217fff14087c55351e1d8e88
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2085297131118140966
+    second: Fire1_0
+  - first:
+      213: 2469033851445598716
+    second: Fire1_1
+  - first:
+      213: 3242852554281066579
+    second: Fire1_2
+  - first:
+      213: -3312327535390791081
+    second: Fire1_3
+  - first:
+      213: 1033412679963994307
+    second: Fire1_4
+  - first:
+      213: 1601381086964363177
+    second: Fire1_5
+  - first:
+      213: 8325545706620066509
+    second: Fire1_6
+  - first:
+      213: 1755033254961316109
+    second: Fire1_7
+  - first:
+      213: 5448622151208290923
+    second: Fire1_8
+  - first:
+      213: 767275881243087891
+    second: Fire1_9
+  - first:
+      213: 4717479194549166724
+    second: Fire1_10
+  - first:
+      213: 741564202561748535
+    second: Fire1_11
+  - first:
+      213: -2263443639419737509
+    second: Fire1_12
+  - first:
+      213: 5816005833443997956
+    second: Fire1_13
+  - first:
+      213: -4321844286452402176
+    second: Fire1_14
+  - first:
+      213: 6428867732993131146
+    second: Fire1_15
+  - first:
+      213: 8808121763291518099
+    second: Fire1_16
+  - first:
+      213: 4221535208914004966
+    second: Fire1_17
+  - first:
+      213: -4740708963974847801
+    second: Fire1_18
+  - first:
+      213: 6475305882808177222
+    second: Fire1_19
+  - first:
+      213: -2673395221517857460
+    second: Fire1_20
+  - first:
+      213: 1107281996586908779
+    second: Fire1_21
+  - first:
+      213: 7538145850181758272
+    second: Fire1_22
+  - first:
+      213: 8499270899555481216
+    second: Fire1_23
+  - first:
+      213: 4057565074509274177
+    second: Fire1_24
+  - first:
+      213: -5084973692003974634
+    second: Fire1_25
+  - first:
+      213: 246560182387383281
+    second: Fire1_26
+  - first:
+      213: 1554888071134941798
+    second: Fire1_27
+  - first:
+      213: -9157038788424886357
+    second: Fire1_28
+  - first:
+      213: 1364376447249049346
+    second: Fire1_29
+  - first:
+      213: -5367178297281817676
+    second: Fire1_30
+  - first:
+      213: -8006184989549921861
+    second: Fire1_31
+  - first:
+      213: 6382971674749177392
+    second: Fire1_32
+  - first:
+      213: 6085064689101548385
+    second: Fire1_33
+  - first:
+      213: 4721383798794219254
+    second: Fire1_34
+  - first:
+      213: -2115647327790502002
+    second: Fire1_35
+  - first:
+      213: -6402968015715399326
+    second: Fire1_36
+  - first:
+      213: 736258830952161447
+    second: Fire1_37
+  - first:
+      213: 3224500242679536927
+    second: Fire1_38
+  - first:
+      213: 5058725201476904853
+    second: Fire1_39
+  - first:
+      213: -6488332759060874260
+    second: Fire1_40
+  - first:
+      213: 1254834244282012889
+    second: Fire1_41
+  - first:
+      213: 8630936301553273849
+    second: Fire1_42
+  - first:
+      213: -8393029908149152033
+    second: Fire1_43
+  - first:
+      213: 243332495329599000
+    second: Fire1_44
+  - first:
+      213: 6784954259567072935
+    second: Fire1_45
+  - first:
+      213: 6847922851690891274
+    second: Fire1_46
+  - first:
+      213: 8207124286730158165
+    second: Fire1_47
+  - first:
+      213: 5287263727136205272
+    second: Fire1_48
+  - first:
+      213: 6222813726348656536
+    second: Fire1_49
+  - first:
+      213: -4833438112148410850
+    second: Fire1_50
+  - first:
+      213: -216226328342705396
+    second: Fire1_51
+  - first:
+      213: -5812121207756240505
+    second: Fire1_52
+  - first:
+      213: -3603462526685328553
+    second: Fire1_53
+  - first:
+      213: -6352683149037970027
+    second: Fire1_54
+  - first:
+      213: 1526729314393368068
+    second: Fire1_55
+  - first:
+      213: 2795778135639160709
+    second: Fire1_56
+  - first:
+      213: 2375168686022007663
+    second: Fire1_57
+  - first:
+      213: 3782601329839508250
+    second: Fire1_58
+  - first:
+      213: 2463066226860548812
+    second: Fire1_59
+  - first:
+      213: -1051194825471761240
+    second: Fire1_60
+  - first:
+      213: 5707200780493689373
+    second: Fire1_61
+  - first:
+      213: 4005692747593024437
+    second: Fire1_62
+  - first:
+      213: 1334228745389320451
+    second: Fire1_000
+  - first:
+      213: 225271952265407627
+    second: Fire1_001
+  - first:
+      213: 5582437166016630448
+    second: Fire1_002
+  - first:
+      213: 1765867865587180655
+    second: Fire1_003
+  - first:
+      213: -3478779236939497424
+    second: Fire1_004
+  - first:
+      213: 430508120965370975
+    second: Fire1_005
+  - first:
+      213: 3977054002073165156
+    second: Fire1_006
+  - first:
+      213: -3378246812405882869
+    second: Fire1_007
+  - first:
+      213: 3220354306485273960
+    second: Fire1_008
+  - first:
+      213: -512368706827814856
+    second: Fire1_009
+  - first:
+      213: 1323122418739720986
+    second: Fire1_010
+  - first:
+      213: 2454906228420394210
+    second: Fire1_011
+  - first:
+      213: 5912642764929481090
+    second: Fire1_012
+  - first:
+      213: -1020575982401386322
+    second: Fire1_013
+  - first:
+      213: 8395831406544680531
+    second: Fire1_014
+  - first:
+      213: -6766625394725103736
+    second: Fire1_015
+  - first:
+      213: -1722880480324007364
+    second: Fire1_016
+  - first:
+      213: -8041697929305266620
+    second: Fire1_017
+  - first:
+      213: -5117316657226648543
+    second: Fire1_018
+  - first:
+      213: -6370592166405061274
+    second: Fire1_019
+  - first:
+      213: -1872227591109717681
+    second: Fire1_020
+  - first:
+      213: -5542415099271510767
+    second: Fire1_021
+  - first:
+      213: 1039220580146710616
+    second: Fire1_022
+  - first:
+      213: -61616634065337682
+    second: Fire1_023
+  - first:
+      213: 325718884259568420
+    second: Fire1_024
+  - first:
+      213: 7898166122122490454
+    second: Fire1_025
+  - first:
+      213: -1014067461719335501
+    second: Fire1_026
+  - first:
+      213: -1080837485287657296
+    second: Fire1_027
+  - first:
+      213: -3342005248633607481
+    second: Fire1_028
+  - first:
+      213: 753184431021532790
+    second: Fire1_029
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 192
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Fire1_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 960
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 309ab0299f1248210800000000000000
+      internalID: 1334228745389320451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire1_001
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 960
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8c63a4a5a3502300800000000000000
+      internalID: 225271952265407627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire1_002
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 960
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0be0c55860dc87d40800000000000000
+      internalID: 5582437166016630448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire1_003
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 960
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f64e990c77f918810800000000000000
+      internalID: 1765867865587180655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire1_004
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 960
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 030873227b4e8bfc0800000000000000
+      internalID: -3478779236939497424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire1_005
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f54df07ead879f500800000000000000
+      internalID: 430508120965370975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire1_006
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46ddd162b85513730800000000000000
+      internalID: 3977054002073165156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire1_007
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b00a3fe3c6e0e11d0800000000000000
+      internalID: -3378246812405882869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire1_008
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86544f8fd2ff0bc20800000000000000
+      internalID: 3220354306485273960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire1_009
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83870833063b3e8f0800000000000000
+      internalID: -512368706827814856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire1_010
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a13365364dcac5210800000000000000
+      internalID: 1323122418739720986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire1_011
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ec34e54534911220800000000000000
+      internalID: 2454906228420394210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire1_012
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 289b767a44ded0250800000000000000
+      internalID: 5912642764929481090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire1_013
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea88bae1d8f26d1f0800000000000000
+      internalID: -1020575982401386322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire1_014
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 356f9256e2cf38470800000000000000
+      internalID: 8395831406544680531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire1_015
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 887d54bfd0e1812a0800000000000000
+      internalID: -6766625394725103736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire1_016
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3a45d3d4591718e0800000000000000
+      internalID: -1722880480324007364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire1_017
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 446e3cc0756266090800000000000000
+      internalID: -8041697929305266620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire1_018
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 124f0daec93abf8b0800000000000000
+      internalID: -5117316657226648543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire1_019
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6654a807d2c1797a0800000000000000
+      internalID: -6370592166405061274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire1_020
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f415835ece28406e0800000000000000
+      internalID: -1872227591109717681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire1_021
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 115092a05d26513b0800000000000000
+      internalID: -5542415099271510767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire1_022
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8588be29c9d0c6e00800000000000000
+      internalID: 1039220580146710616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire1_023
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea2c74e6ff7152ff0800000000000000
+      internalID: -61616634065337682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire1_024
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42b9de8799f258400800000000000000
+      internalID: 325718884259568420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire1_025
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 652b226ed3ceb9d60800000000000000
+      internalID: 7898166122122490454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire1_026
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bddfed240f4de1f0800000000000000
+      internalID: -1014067461719335501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire1_027
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b0b08d98081001f0800000000000000
+      internalID: -1080837485287657296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire1_028
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cae3bddeefce91d0800000000000000
+      internalID: -3342005248633607481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fire1_029
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 676a46ddf39d37a00800000000000000
+      internalID: 753184431021532790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Fire1_0: -2085297131118140966
+      Fire1_000: 1334228745389320451
+      Fire1_001: 225271952265407627
+      Fire1_002: 5582437166016630448
+      Fire1_003: 1765867865587180655
+      Fire1_004: -3478779236939497424
+      Fire1_005: 430508120965370975
+      Fire1_006: 3977054002073165156
+      Fire1_007: -3378246812405882869
+      Fire1_008: 3220354306485273960
+      Fire1_009: -512368706827814856
+      Fire1_010: 1323122418739720986
+      Fire1_011: 2454906228420394210
+      Fire1_012: 5912642764929481090
+      Fire1_013: -1020575982401386322
+      Fire1_014: 8395831406544680531
+      Fire1_015: -6766625394725103736
+      Fire1_016: -1722880480324007364
+      Fire1_017: -8041697929305266620
+      Fire1_018: -5117316657226648543
+      Fire1_019: -6370592166405061274
+      Fire1_020: -1872227591109717681
+      Fire1_021: -5542415099271510767
+      Fire1_022: 1039220580146710616
+      Fire1_023: -61616634065337682
+      Fire1_024: 325718884259568420
+      Fire1_025: 7898166122122490454
+      Fire1_026: -1014067461719335501
+      Fire1_027: -1080837485287657296
+      Fire1_028: -3342005248633607481
+      Fire1_029: 753184431021532790
+      Fire1_1: 2469033851445598716
+      Fire1_10: 4717479194549166724
+      Fire1_11: 741564202561748535
+      Fire1_12: -2263443639419737509
+      Fire1_13: 5816005833443997956
+      Fire1_14: -4321844286452402176
+      Fire1_15: 6428867732993131146
+      Fire1_16: 8808121763291518099
+      Fire1_17: 4221535208914004966
+      Fire1_18: -4740708963974847801
+      Fire1_19: 6475305882808177222
+      Fire1_2: 3242852554281066579
+      Fire1_20: -2673395221517857460
+      Fire1_21: 1107281996586908779
+      Fire1_22: 7538145850181758272
+      Fire1_23: 8499270899555481216
+      Fire1_24: 4057565074509274177
+      Fire1_25: -5084973692003974634
+      Fire1_26: 246560182387383281
+      Fire1_27: 1554888071134941798
+      Fire1_28: -9157038788424886357
+      Fire1_29: 1364376447249049346
+      Fire1_3: -3312327535390791081
+      Fire1_30: -5367178297281817676
+      Fire1_31: -8006184989549921861
+      Fire1_32: 6382971674749177392
+      Fire1_33: 6085064689101548385
+      Fire1_34: 4721383798794219254
+      Fire1_35: -2115647327790502002
+      Fire1_36: -6402968015715399326
+      Fire1_37: 736258830952161447
+      Fire1_38: 3224500242679536927
+      Fire1_39: 5058725201476904853
+      Fire1_4: 1033412679963994307
+      Fire1_40: -6488332759060874260
+      Fire1_41: 1254834244282012889
+      Fire1_42: 8630936301553273849
+      Fire1_43: -8393029908149152033
+      Fire1_44: 243332495329599000
+      Fire1_45: 6784954259567072935
+      Fire1_46: 6847922851690891274
+      Fire1_47: 8207124286730158165
+      Fire1_48: 5287263727136205272
+      Fire1_49: 6222813726348656536
+      Fire1_5: 1601381086964363177
+      Fire1_50: -4833438112148410850
+      Fire1_51: -216226328342705396
+      Fire1_52: -5812121207756240505
+      Fire1_53: -3603462526685328553
+      Fire1_54: -6352683149037970027
+      Fire1_55: 1526729314393368068
+      Fire1_56: 2795778135639160709
+      Fire1_57: 2375168686022007663
+      Fire1_58: 3782601329839508250
+      Fire1_59: 2463066226860548812
+      Fire1_6: 8325545706620066509
+      Fire1_60: -1051194825471761240
+      Fire1_61: 5707200780493689373
+      Fire1_62: 4005692747593024437
+      Fire1_7: 1755033254961316109
+      Fire1_8: 5448622151208290923
+      Fire1_9: 767275881243087891
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

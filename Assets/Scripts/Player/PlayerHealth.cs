@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Roguelike.Audio;
 using Roguelike.Combat;
 using Roguelike.Items;
+using Roguelike.Visual;
 using UnityEngine;
 
 namespace Roguelike.Player
@@ -47,6 +48,7 @@ namespace Roguelike.Player
         private float _lastDamageTime = -999f;
         private float _nextShieldRegenTime;
         private float _invulnerableUntil;
+        private int _invulnerabilityHitGroup;
         private int _contactHits;
         private float _contactWindowStart = -999f;
         private bool _escapeActive;
@@ -93,6 +95,7 @@ namespace Roguelike.Player
             _shield = MaxShield;
 
             if (_renderer != null) _baseColor = _renderer.color;
+            GroundShadow.Attach(_renderer);
             if (_stats != null) _stats.StatsChanged += HandleStatsChanged;
         }
 
@@ -153,7 +156,23 @@ namespace Roguelike.Player
         /// <summary>尝试对玩家造成伤害。无敌中或已死亡返回 false。</summary>
         public bool TryDamage(int amount)
         {
-            if (amount <= 0 || IsDead || IsInvulnerable) return false;
+            return ApplyDamage(amount, 0);
+        }
+
+        /// <summary>
+        /// 同一招式的多段伤害入口：hitGroup 相同的后续段数可以穿透
+        /// 该招式自己造成的无敌帧，但其他来源的无敌帧仍然有效。
+        /// hitGroup 为 0 时等价于 TryDamage。
+        /// </summary>
+        public bool TryDamageFromHitGroup(int amount, int hitGroup)
+        {
+            return ApplyDamage(amount, hitGroup);
+        }
+
+        private bool ApplyDamage(int amount, int hitGroup)
+        {
+            bool sameAttackRepeat = hitGroup != 0 && hitGroup == _invulnerabilityHitGroup;
+            if (amount <= 0 || IsDead || (IsInvulnerable && !sameAttackRepeat)) return false;
 
             // 守护之壳：只要还有护盾，伤害就全部由护盾承担，不会溢出扣血。
             bool shieldGuard = _shield > 0
@@ -183,6 +202,7 @@ namespace Roguelike.Player
             _lastDamageTime = Time.time;
             _nextShieldRegenTime = Time.time + shieldRegenDelay;
             _invulnerableUntil = Time.time + invulnerableDuration;
+            _invulnerabilityHitGroup = hitGroup;
 
             Damaged?.Invoke();
 
@@ -338,6 +358,7 @@ namespace Roguelike.Player
             if (seconds <= 0f || IsDead) return;
 
             _invulnerableUntil = Mathf.Max(_invulnerableUntil, Time.time + seconds);
+            _invulnerabilityHitGroup = 0;
         }
 
         /// <summary>局外技能树提供的护盾上限加成。</summary>
@@ -390,6 +411,7 @@ namespace Roguelike.Player
             _lastDamageTime = -999f;
             _nextShieldRegenTime = 0f;
             _invulnerableUntil = Time.time + 1f;
+            _invulnerabilityHitGroup = 0;
         }
 
         /// <summary>重开一局：恢复满血并重新启用操作。</summary>
@@ -405,6 +427,7 @@ namespace Roguelike.Player
             _lastDamageTime = -999f;
             _nextShieldRegenTime = 0f;
             _invulnerableUntil = Time.time + 1f;
+            _invulnerabilityHitGroup = 0;
 
             if (_controller != null) _controller.enabled = true;
             if (_combat != null) _combat.enabled = true;

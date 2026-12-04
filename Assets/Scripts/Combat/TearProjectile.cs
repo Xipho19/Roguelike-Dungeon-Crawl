@@ -74,6 +74,10 @@ namespace Roguelike.Combat
         private int _remainingBounces;
         private float _bounceSpeedScale = 1f;
 
+        private string _impactEffect;
+        private float _impactScale = 1f;
+        private Color _impactColor = Color.white;
+
         private SpriteRenderer _renderer;
         private Sprite _defaultSprite;
         private ProjectileGlow _glow;
@@ -133,6 +137,9 @@ namespace Roguelike.Combat
             _nextHomingSearch = 0f;
             _exploded = false;
             _canSplit = true;
+            _impactEffect = null;
+            _impactScale = 1f;
+            _impactColor = Color.white;
 
             if (_rb == null) _rb = GetComponent<Rigidbody2D>();
             _rb.linearVelocity = direction.normalized * speed;
@@ -188,6 +195,20 @@ namespace Roguelike.Combat
             }
 
             if (_glow != null) _glow.SyncNow();
+        }
+
+        /// <summary>命中时播放的序列帧特效；由 PlayerCombat 按当前武器设置。</summary>
+        public void SetImpactEffect(string sheet, float scale, Color color)
+        {
+            _impactEffect = sheet;
+            _impactScale = Mathf.Max(0.1f, scale);
+            _impactColor = color;
+        }
+
+        private void PlayImpact()
+        {
+            if (string.IsNullOrEmpty(_impactEffect)) return;
+            AnimatedEffect.Play(_impactEffect, transform.position, _impactScale, _impactColor, 0f);
         }
 
         /// <summary>眼泪与光晕始终压在角色和石像之上。</summary>
@@ -367,6 +388,7 @@ namespace Roguelike.Combat
             if (breakable != null)
             {
                 breakable.TakeHit();
+                PlayImpact();
                 Despawn();
                 return;
             }
@@ -392,6 +414,8 @@ namespace Roguelike.Combat
                 if (_poisonTicks > 0 && _poisonDamage > 0f)
                     enemy.ApplyPoison(_poisonDamage, _poisonTicks, _poisonInterval);
 
+                PlayImpact();
+
                 TrySplit();
 
                 // 每颗眼泪只爆炸一次；后续穿透命中不会再触发
@@ -411,6 +435,7 @@ namespace Roguelike.Combat
             if (!other.isTrigger)
             {
                 if (TryBounce(other)) return;
+                PlayImpact();
                 Despawn();
             }
         }

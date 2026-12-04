@@ -24,7 +24,11 @@ namespace Roguelike.EditorTools
         public const string DoorWarningHorizontalPath = "Assets/Art/DoorWarningH.png";
         public const string DoorWarningVerticalPath = "Assets/Art/DoorWarningV.png";
 
-        /// <summary>所有房间外框尺寸组合（宽 × 高）。</summary>
+        /// <summary>
+        /// 所有房间外框尺寸组合（宽 × 高）。
+        /// 普通房间为 15/17/19 × 9/11；Boss 房 23×13，并且同一行/列的房间
+        /// 会继承 23 宽或 13 高，因此还需要 15/17/19×13 与 23×9/11/13。
+        /// </summary>
         public static readonly Vector2Int[] SizeVariants =
         {
             new Vector2Int(15, 9),
@@ -33,6 +37,12 @@ namespace Roguelike.EditorTools
             new Vector2Int(17, 11),
             new Vector2Int(19, 9),
             new Vector2Int(19, 11),
+            new Vector2Int(15, 13),
+            new Vector2Int(17, 13),
+            new Vector2Int(19, 13),
+            new Vector2Int(23, 9),
+            new Vector2Int(23, 11),
+            new Vector2Int(23, 13),
         };
 
         public static string VariantPath(int width, int height) =>

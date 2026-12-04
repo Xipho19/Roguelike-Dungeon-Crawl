@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Roguelike.Items;
 using UnityEngine;
 
@@ -205,9 +206,86 @@ namespace Roguelike.UI
             }
         }
 
+        private struct ButtonPressState
+        {
+            public float value;
+            public float velocity;
+            public float lastTime;
+            public bool held;
+        }
+
+        private static readonly Dictionary<int, ButtonPressState> ButtonPressStates =
+            new Dictionary<int, ButtonPressState>();
+
+        /// <summary>
+        /// 按钮按下的弹簧动画：按下时下沉并轻微缩小，松手后回弹过冲再归位。
+        /// 返回视觉绘制矩形；press 为按压量，负数表示回弹过冲。
+        /// </summary>
+        public static Rect AnimateButton(Rect rect, string id, out float press, bool enabled = true)
+        {
+            int key = ((id ?? string.Empty) + "|" + Mathf.RoundToInt(rect.x) + "|" +
+                       Mathf.RoundToInt(rect.y) + "|" + Mathf.RoundToInt(rect.width) + "|" +
+                       Mathf.RoundToInt(rect.height)).GetHashCode();
+
+            ButtonPressState state;
+            if (!ButtonPressStates.TryGetValue(key, out state))
+            {
+                state = new ButtonPressState { lastTime = Time.unscaledTime };
+            }
+
+            float now = Time.unscaledTime;
+            float dt = Mathf.Clamp(now - state.lastTime, 0f, 0.05f);
+            state.lastTime = now;
+
+            Event e = Event.current;
+            bool over = rect.Contains(e.mousePosition);
+
+            if (!enabled)
+            {
+                state.held = false;
+            }
+            else if (e.type == EventType.MouseDown && e.button == 0 && over)
+            {
+                state.held = true;
+                state.value = Mathf.Max(state.value, 0.18f);
+            }
+            else if (state.held && (e.type == EventType.MouseUp || e.type == EventType.MouseLeaveWindow))
+            {
+                state.held = false;
+            }
+
+            float target = state.held ? 1f : 0f;
+            float stiffness = state.held ? 720f : 430f;
+            float damping = state.held ? 40f : 15f;
+            state.velocity += (-(state.value - target) * stiffness - state.velocity * damping) * dt;
+            state.value += state.velocity * dt;
+
+            if (Mathf.Abs(state.value - target) < 0.0015f && Mathf.Abs(state.velocity) < 0.02f)
+            {
+                state.value = target;
+                state.velocity = 0f;
+            }
+
+            if (ButtonPressStates.Count > 256)
+                ButtonPressStates.Clear();
+            ButtonPressStates[key] = state;
+
+            press = Mathf.Clamp(state.value, -0.14f, 1.05f);
+
+            float shrink = press * 0.018f;
+            return new Rect(
+                rect.x + rect.width * shrink * 0.5f,
+                rect.y + press * 4f + rect.height * press * 0.012f,
+                rect.width * (1f - shrink),
+                rect.height * (1f - press * 0.024f));
+        }
+
         public static bool DrawButton(Rect rect, string text, bool selected = false, bool disabled = false, int size = 14)
         {
+            float press;
+            Rect draw = AnimateButton(rect, text, out press, !disabled);
             bool hovered = !disabled && rect.Contains(Event.current.mousePosition);
+
             Color fill = disabled
                 ? new Color(0.055f, 0.050f, 0.065f, 1f)
                 : selected
@@ -217,24 +295,78 @@ namespace Roguelike.UI
                         : new Color(0.085f, 0.072f, 0.105f, 1f);
             Color border = disabled ? GoldDim : selected ? GoldBright : hovered ? Gold : GoldDim;
 
-            DrawSolid(new Rect(rect.x + 2f, rect.y + 3f, rect.width, rect.height), Shadow);
-            DrawSolid(rect, border);
-            DrawSolid(new Rect(rect.x + 1f, rect.y + 1f, rect.width - 2f, rect.height - 2f), fill);
-            DrawSolid(new Rect(rect.x + 2f, rect.y + 2f, rect.width - 4f, 1f), new Color(1f, 1f, 1f, selected ? 0.25f : 0.07f));
+            if (press > 0f)
+            {
+                fill = Color.Lerp(fill, Color.black, press * 0.22f);
+                border = Color.Lerp(border, Color.black, press * 0.16f);
+            }
+
+            DrawSolid(new Rect(draw.x + 2f, draw.y + 3f, draw.width, draw.height), Shadow);
+            DrawSolid(draw, border);
+            DrawSolid(new Rect(draw.x + 1f, draw.y + 1f, draw.width - 2f, draw.height - 2f), fill);
+            DrawSolid(new Rect(draw.x + 2f, draw.y + 2f, draw.width - 4f, 1f), new Color(1f, 1f, 1f, selected ? 0.25f : 0.07f));
 
             Color textColor = disabled
                 ? new Color(0.42f, 0.40f, 0.46f, 1f)
                 : selected
                     ? new Color(0.10f, 0.075f, 0.04f, 1f)
                     : Text;
+            if (press > 0f && !disabled)
+                textColor = Color.Lerp(textColor, Color.black, press * 0.18f);
 
             GUIStyle style = size >= 16 ? ButtonLargeText : ButtonText;
-            DrawLabelShadow(new Rect(rect.x + 4f, rect.y, rect.width - 8f, rect.height), text, style, textColor);
+            DrawLabelShadow(new Rect(draw.x + 4f, draw.y, draw.width - 8f, draw.height), text, style, textColor);
 
             if (disabled) return false;
 
             bool clicked = GUI.Button(rect, GUIContent.none, GUIStyle.none);
             return clicked;
+        }
+
+        private static Texture2D _artButtonTexture;
+        private static bool _artButtonSearched;
+
+        /// <summary>项目方提供的金色石质按钮皮肤（UI/Result/result_button）。</summary>
+        public static Texture2D ArtButtonTexture
+        {
+            get
+            {
+                if (!_artButtonSearched)
+                {
+                    _artButtonSearched = true;
+                    _artButtonTexture = Resources.Load<Texture2D>("UI/Result/result_button");
+                }
+                return _artButtonTexture;
+            }
+        }
+
+        /// <summary>用按钮皮肤绘制 9-slice 按钮；皮肤缺失时回退 DrawButton。</summary>
+        public static bool DrawArtButton(Rect rect, string text, bool primary, int size = 16)
+        {
+            Texture2D texture = ArtButtonTexture;
+            if (texture == null) return DrawButton(rect, text, primary, false, size);
+
+            float press;
+            Rect draw = AnimateButton(rect, text, out press, true);
+            bool hovered = rect.Contains(Event.current.mousePosition);
+            Color tint = primary ? Color.white : new Color(0.80f, 0.80f, 0.84f, 1f);
+            if (hovered) tint = Color.Lerp(tint, Color.white, 0.35f);
+            if (press > 0f) tint = Color.Lerp(tint, new Color(0.62f, 0.58f, 0.52f, 1f), press * 0.35f);
+
+            Color previous = GUI.color;
+            GUI.color = tint;
+            GUI.DrawTexture(draw, texture, ScaleMode.StretchToFill, true);
+            GUI.color = previous;
+            if (hovered) DrawOutline(draw, new Color(1f, 0.84f, 0.38f, 0.7f), 1f);
+
+            Color textColor = primary
+                ? new Color(1f, 0.93f, 0.72f, 1f)
+                : new Color(0.88f, 0.86f, 0.82f, 1f);
+            if (press > 0f) textColor = Color.Lerp(textColor, new Color(0.55f, 0.5f, 0.42f, 1f), press * 0.35f);
+            GUIStyle style = size >= 16 ? ButtonLargeText : ButtonText;
+            DrawLabelShadow(new Rect(draw.x + 4f, draw.y, draw.width - 8f, draw.height), text, style, textColor);
+
+            return GUI.Button(rect, GUIContent.none, GUIStyle.none);
         }
 
         public static bool DrawIconButton(Rect rect, Sprite icon, bool selected = false)
@@ -335,6 +467,45 @@ namespace Roguelike.UI
         public static void Fill(Rect rect, Color color) => DrawSolid(rect, color);
 
         /// <summary>IMGUI 线段：用于技能树的放射连线。</summary>
+        /// <summary>
+        /// 按源图比例做 9-slice：角区大小随源图缩放，适合角饰较大的宽幅按钮皮肤。
+        /// </summary>
+        public static void DrawNineSliceRatio(Rect rect, Texture2D texture, Color color,
+            float ratioX, float ratioY)
+        {
+            if (texture == null || rect.width <= 0f || rect.height <= 0f) return;
+
+            float scale = Mathf.Min(rect.width / texture.width, rect.height / texture.height);
+            float bx = Mathf.Clamp(texture.width * ratioX * scale, 1f, rect.width * 0.45f);
+            float by = Mathf.Clamp(texture.height * ratioY * scale, 1f, rect.height * 0.45f);
+            float u = Mathf.Clamp01(ratioX);
+            float v = Mathf.Clamp01(ratioY);
+
+            float[] xs = { rect.x, rect.x + bx, rect.xMax - bx, rect.xMax };
+            float[] ys = { rect.y, rect.y + by, rect.yMax - by, rect.yMax };
+            float[] us = { 0f, u, 1f - u, 1f };
+            float[] vs = { 0f, v, 1f - v, 1f };
+
+            Color previous = GUI.color;
+            GUI.color = color;
+
+            for (int row = 0; row < 3; row++)
+            {
+                for (int col = 0; col < 3; col++)
+                {
+                    var dest = new Rect(
+                        xs[col], ys[row],
+                        xs[col + 1] - xs[col], ys[row + 1] - ys[row]);
+                    var uv = new Rect(
+                        us[col], vs[row],
+                        us[col + 1] - us[col], vs[row + 1] - vs[row]);
+                    GUI.DrawTextureWithTexCoords(dest, texture, uv, true);
+                }
+            }
+
+            GUI.color = previous;
+        }
+
         /// <summary>用 9-slice 绘制带边框的按钮/面板贴图，避免拉伸时边框变形。</summary>
         public static void DrawNineSlice(Rect rect, Texture2D texture, Color color, float border = 14f)
         {

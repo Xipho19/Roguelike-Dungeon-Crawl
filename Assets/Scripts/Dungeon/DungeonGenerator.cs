@@ -149,8 +149,8 @@ namespace Roguelike.Dungeon
 
             if (data.Boss != null)
             {
-                data.SetColumnWidth(data.Boss.Grid.x, 19);
-                data.SetRowHeight(data.Boss.Grid.y, 11);
+                data.SetColumnWidth(data.Boss.Grid.x, RoomGeometry.BossFootprintWidth);
+                data.SetRowHeight(data.Boss.Grid.y, RoomGeometry.BossFootprintHeight);
             }
 
             data.ApplyLayout();

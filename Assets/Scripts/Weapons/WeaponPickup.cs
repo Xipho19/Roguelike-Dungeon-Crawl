@@ -38,6 +38,7 @@ namespace Roguelike.Weapons
         private bool _taken;
         private bool _forSale;
         private int _price;
+        private float _pickupReadyTime;
 
         public WeaponDefinition Weapon => _weapon;
         public bool IsPurchased => _taken;
@@ -90,6 +91,32 @@ namespace Roguelike.Weapons
             _price = Mathf.Max(1, price);
         }
 
+        /// <summary>新掉落的武器加一点拾取延迟，避免同一次按键立刻把它捡回去。</summary>
+        public void SetPickupDelay(float seconds)
+        {
+            _pickupReadyTime = Time.time + Mathf.Max(0f, seconds);
+        }
+
+        /// <summary>把被替换下来的旧武器生成成地面可拾取物。</summary>
+        public static WeaponPickup SpawnDrop(
+            WeaponDefinition weapon,
+            WeaponInventory inventory,
+            Vector3 position,
+            RoomView room = null)
+        {
+            if (weapon == null || inventory == null) return null;
+
+            var go = new GameObject($"WeaponDrop_{weapon.weaponName}");
+            go.transform.position = position;
+            // 挂在房间下面：换层/重开时随房间一起清理，避免旧掉落物飘到新地图。
+            if (room != null) go.transform.SetParent(room.transform, true);
+
+            var pickup = go.AddComponent<WeaponPickup>();
+            pickup.Setup(weapon, inventory, room);
+            pickup.SetPickupDelay(0.35f);
+            return pickup;
+        }
+
         private void ConfigureView()
         {
             var renderer = GetComponent<SpriteRenderer>();
@@ -128,6 +155,12 @@ namespace Roguelike.Weapons
             Vector2 delta = _inventory.transform.position - transform.position;
             _near = delta.sqrMagnitude <= pickupRadius * pickupRadius;
 
+            if (Time.time < _pickupReadyTime)
+            {
+                _near = false;
+                return;
+            }
+
             if (_near && WasPickupPressed() && CanUse())
             {
                 if (_forSale) TryBuy();
@@ -148,13 +181,15 @@ namespace Roguelike.Weapons
         {
             if (_weapon == null || _inventory == null) return;
 
-            bool isNew = _inventory.Equip(_weapon);
+            bool isNew = _inventory.Equip(_weapon, out WeaponDefinition replaced);
+            DropReplacedWeapon(replaced);
             AudioService.Play(isNew ? "bookOpen" : "drawKnife1", 0.7f);
 
             if (_hud != null)
             {
                 string action = isNew ? "获得武器" : "切换武器";
-                _hud.ShowToast($"{action}：{_weapon.weaponName}\n{_weapon.description}", 2.8f);
+                string dropped = replaced != null ? $"\n旧武器「{replaced.weaponName}」已掉落" : string.Empty;
+                _hud.ShowToast($"{action}：{_weapon.weaponName}\n{_weapon.description}{dropped}", 2.8f);
             }
 
             MarkTaken(true);
@@ -182,14 +217,30 @@ namespace Roguelike.Weapons
 
             if (!_wallet.TrySpend(cost)) return;
 
-            _inventory.Equip(_weapon);
+            _inventory.Equip(_weapon, out WeaponDefinition replaced);
+            DropReplacedWeapon(replaced);
             AudioService.Play("handleCoins", 0.55f);
             AudioService.Play("drawKnife1", 0.65f);
 
             if (_hud != null)
-                _hud.ShowToast($"购买武器：{_weapon.weaponName}\n-{cost} 金币", 2.6f);
+            {
+                string dropped = replaced != null ? $"\n旧武器「{replaced.weaponName}」已掉落" : string.Empty;
+                _hud.ShowToast($"购买武器：{_weapon.weaponName}\n-{cost} 金币{dropped}", 2.6f);
+            }
 
             MarkTaken(true);
+        }
+
+        /// <summary>被替换下来的武器掉在货架另一侧，稍微远离玩家，避免立刻又被捡起。</summary>
+        private void DropReplacedWeapon(WeaponDefinition replaced)
+        {
+            if (replaced == null || _inventory == null) return;
+
+            Vector3 away = transform.position - _inventory.transform.position;
+            if (away.sqrMagnitude < 0.0001f) away = Vector3.right;
+
+            Vector3 dropPosition = transform.position + away.normalized * 0.6f;
+            WeaponPickup.SpawnDrop(replaced, _inventory, dropPosition, _rewardRoom);
         }
 
         private void MarkTaken(bool markReward)

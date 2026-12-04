@@ -36,6 +36,12 @@ namespace Roguelike.Dungeon
         [SerializeField] private int roomWidth = RoomGeometry.FootprintWidth;
         [SerializeField] private int roomHeight = RoomGeometry.FootprintHeight;
 
+        /// <summary>
+        /// 玩家碰撞直径约 0.72（半径 0.45、缩放 0.8）。道具与墙之间小于 1 单位的窄缝
+        /// 刚好能挤进去却会被两侧碰撞体夹死，构建碰撞体时直接把这种缝封到墙面上。
+        /// </summary>
+        private const float MinPlayerCorridor = 1f;
+
         private readonly List<SpriteRenderer> _wallTinted = new List<SpriteRenderer>();
         private Sprite _activeCrateSprite;
         private Sprite[] _crateVariants;
@@ -130,13 +136,9 @@ namespace Roguelike.Dungeon
             }
 
             // ---- 特殊房：立柱 ----
-            if (type == RoomType.Boss)
-            {
-                // Boss 房只在房间正中央立一根柱子，作为唯一掩体；
-                // 四周留出的空间足够玩家完整绕柱，Boss 体型更大、转身更笨重。
-                BuildColumn(new Vector2(centerX, centerY - 1f), theme);
-            }
-            else if ((type == RoomType.Treasure || type == RoomType.Shop) && roomWidth >= 13 && roomHeight >= 9)
+            // Boss 房不再放置中央立柱：大型 Boss 的圆形碰撞体会卡在柱角，
+            // 加上精灵包围盒夹紧后无法从柱子上方绕过，导致 Boss 始终走不到玩家身边。
+            if ((type == RoomType.Treasure || type == RoomType.Shop) && roomWidth >= 13 && roomHeight >= 9)
             {
                 // 小房间跳过侧柱，避免遮挡左右入口和三件商品
                 BuildColumn(new Vector2(2.0f, innerBottomY + 0.5f), theme);
@@ -256,15 +258,15 @@ namespace Roguelike.Dungeon
             if (type == RoomType.Boss)
             {
                 float brazierY = ClutteredBottomY(theme.brazierSprite, innerBottomY);
-                Add("Brazier_L", theme.brazierSprite, new Vector2(2.0f, brazierY), 2);
-                Add("Brazier_R", theme.brazierSprite, new Vector2(roomWidth - 2.0f, brazierY), 2);
+                AddSolidClutter("Brazier_L", theme.brazierSprite, new Vector2(2.0f, brazierY));
+                AddSolidClutter("Brazier_R", theme.brazierSprite, new Vector2(roomWidth - 2.0f, brazierY));
                 return;
             }
 
             if (type == RoomType.Treasure)
             {
-                Add("Brazier_L", theme.brazierSprite,
-                    new Vector2(ClutteredLeftX(theme.brazierSprite, RoomGeometry.WallThickness, 0.8f), topY), 2);
+                AddSolidClutter("Brazier_L", theme.brazierSprite,
+                    new Vector2(ClutteredLeftX(theme.brazierSprite, RoomGeometry.WallThickness, 0.8f), topY));
                 // 放在右上角：远离所有敌人出生点（x=3.5 / width-3.5 / centerX）与门洞入口
                 AddThemeClutter("Urn_R", theme.urnSprite,
                     new Vector2(ClutteredRightX(theme.urnSprite, roomWidth - RoomGeometry.WallThickness, 0.8f),
@@ -388,7 +390,7 @@ namespace Roguelike.Dungeon
             Add(objectName, sprite, position, 2);
         }
 
-        /// <summary>水晶、骸骨、墓碑、石棺这类看起来实心的杂物要给碰撞，不能直接穿过去。</summary>
+        /// <summary>水晶、骸骨、墓碑、石棺、石块、原木这类看起来实心的杂物要给碰撞，不能直接穿过去。</summary>
         private static bool IsSolidClutter(Sprite sprite)
         {
             if (sprite == null) return false;
@@ -406,7 +408,11 @@ namespace Roguelike.Dungeon
                 || n.Contains("ore")
                 || n.Contains("idol")
                 || n.Contains("shrine")
-                || n.Contains("statue");
+                || n.Contains("statue")
+                || n.Contains("rock")
+                || n.Contains("log")
+                || n.Contains("tree")
+                || n.Contains("spire");
         }
 
         /// <summary>按贴图尺寸生成贴合地面的方形碰撞体；不可破坏，仅作为障碍。</summary>
@@ -417,10 +423,11 @@ namespace Roguelike.Dungeon
             float unitWidth = sprite.rect.width / Mathf.Max(1f, sprite.pixelsPerUnit);
             float unitHeight = sprite.rect.height / Mathf.Max(1f, sprite.pixelsPerUnit);
 
-            // 高一点的墓碑/石棺要能挡住上半身，所以高度上限放到 1.6
+            // 大型石龛、石像要整块挡住：否则玩家能从两侧绕进拱门，
+            // 视觉上变成"站在石碑上"。上限保留，避免特大道具占满房间。
             Vector2 size = new Vector2(
-                Mathf.Clamp(unitWidth * 0.7f, 0.4f, 0.95f),
-                Mathf.Clamp(unitHeight * 0.55f, 0.35f, 1.6f));
+                Mathf.Clamp(unitWidth * 0.8f, 0.4f, 1.7f),
+                Mathf.Clamp(unitHeight * 0.8f, 0.35f, 2.2f));
 
             // 碰撞体略向下压，贴合"放在地上"的视觉
             AddSolid(objectName, sprite, position, 2, size, new Vector2(0f, -unitHeight * 0.15f));
@@ -553,9 +560,8 @@ namespace Roguelike.Dungeon
 
             if (theme != null && theme.columnSprite != null)
             {
-                // 兼容旧主题的整块雕像：完整碰撞。
-                Add("Column_Statue", theme.columnSprite, basePosition + Vector2.up, baseOrder, false);
-                AddBoxCollider("Column_Obstacle", basePosition + Vector2.up, new Vector2(0.75f, colliderHeight));
+                // 整块石像：贴图底边落在 basePosition 上
+                AddSolidThemeColumn("Column_Statue", theme.columnSprite, basePosition);
                 return;
             }
 
@@ -565,6 +571,17 @@ namespace Roguelike.Dungeon
 
             // 三段拼成的整体用一个方形碰撞体挡住；Boss 房略矮，留出穿行缝隙
             AddBoxCollider("Column_Obstacle", basePosition + Vector2.up, new Vector2(0.75f, colliderHeight));
+        }
+
+        /// <summary>
+        /// 整块主题立柱：按贴图自身尺寸的 80% 生成碰撞体，
+        /// 保证 2 格高的苔藓石柱、3 格高的石像都能挡住玩家，而不是只有底座有碰撞。
+        /// </summary>
+        private void AddSolidThemeColumn(string objectName, Sprite sprite, Vector2 basePosition)
+        {
+            Vector2 units = SpriteUnits(sprite);
+            Vector2 center = basePosition + new Vector2(0f, units.y * 0.5f);
+            AddSolidClutter(objectName, sprite, center);
         }
 
         /// <summary>创建纯视觉 Sprite；返回对象以便需要时追加碰撞体。</summary>
@@ -594,6 +611,33 @@ namespace Roguelike.Dungeon
             return go;
         }
 
+        /// <summary>
+        /// 道具贴墙摆放时，碰撞体与内墙之间可能留下刚好够玩家挤进去的窄缝。
+        /// 玩家一旦进入就会被道具和墙同时夹住、完全动不了，所以把小于安全通道的缝隙
+        /// 直接封到墙面上。贴墙道具的贴图通常已经覆盖这段区域，封死后视觉上是实心的。
+        /// </summary>
+        private void SealNarrowWallGaps(Vector2 localPosition, ref Vector2 colliderSize, ref Vector2 colliderOffset)
+        {
+            float innerLeft = RoomGeometry.WallThickness;
+            float innerRight = roomWidth - RoomGeometry.WallThickness;
+            float innerBottom = RoomGeometry.WallThickness;
+            float innerTop = roomHeight - RoomGeometry.WallThickness;
+
+            Vector2 center = localPosition + colliderOffset;
+            float left = center.x - colliderSize.x * 0.5f;
+            float right = center.x + colliderSize.x * 0.5f;
+            float bottom = center.y - colliderSize.y * 0.5f;
+            float top = center.y + colliderSize.y * 0.5f;
+
+            if (left > innerLeft && left - innerLeft < MinPlayerCorridor) left = innerLeft;
+            if (right < innerRight && innerRight - right < MinPlayerCorridor) right = innerRight;
+            if (bottom > innerBottom && bottom - innerBottom < MinPlayerCorridor) bottom = innerBottom;
+            if (top < innerTop && innerTop - top < MinPlayerCorridor) top = innerTop;
+
+            colliderSize = new Vector2(right - left, top - bottom);
+            colliderOffset = new Vector2((left + right) * 0.5f, (bottom + top) * 0.5f) - localPosition;
+        }
+
         /// <summary>视觉 + 实心碰撞体（木箱、宝箱）。</summary>
         private GameObject AddSolid(
             string objectName,
@@ -606,14 +650,86 @@ namespace Roguelike.Dungeon
             GameObject go = Add(objectName, sprite, localPosition, sortingOrder);
             if (go == null) return null;
 
-            // 实心道具参与 Y 排序：角色走到后面会被挡住，走到前面则挡住它
+            // 实体道具按贴图底边（脚底） Y 排序，与角色一致：
+            // 站在石龛后方的角色会被石龛盖住，而不是因为贴图中心更高而被画到前面。
+            float bottomY = go.transform.position.y - SpriteUnits(sprite).y * 0.5f;
             var renderer = go.GetComponent<SpriteRenderer>();
-            if (renderer != null) renderer.sortingOrder = DepthSort.OrderFor(go.transform.position.y);
+            if (renderer != null) renderer.sortingOrder = DepthSort.OrderFor(bottomY);
+
+            AddContactShadow(localPosition, sprite, bottomY);
+
+            SealNarrowWallGaps(localPosition, ref colliderSize, ref colliderOffset);
 
             var box = go.AddComponent<BoxCollider2D>();
             box.size = colliderSize;
             box.offset = colliderOffset;
             return go;
+        }
+
+        private static Sprite _softShadowSprite;
+
+        /// <summary>运行时生成的柔和椭圆接触阴影，避免为每个道具单独准备贴图。</summary>
+        private static Sprite SoftShadowSprite
+        {
+            get
+            {
+                if (_softShadowSprite != null) return _softShadowSprite;
+
+                const int size = 64;
+                var texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
+                {
+                    wrapMode = TextureWrapMode.Clamp,
+                    filterMode = FilterMode.Bilinear,
+                };
+
+                var pixels = new Color32[size * size];
+                for (int y = 0; y < size; y++)
+                {
+                    for (int x = 0; x < size; x++)
+                    {
+                        float nx = (x + 0.5f) / size * 2f - 1f;
+                        float ny = (y + 0.5f) / size * 2f - 1f;
+                        float falloff = Mathf.Clamp01(1f - Mathf.Sqrt(nx * nx + ny * ny));
+                        float alpha = falloff * falloff * 0.65f;
+                        pixels[y * size + x] = new Color(0f, 0f, 0f, alpha);
+                    }
+                }
+
+                texture.SetPixels32(pixels);
+                texture.Apply();
+
+                _softShadowSprite = Sprite.Create(
+                    texture,
+                    new Rect(0f, 0f, size, size),
+                    new Vector2(0.5f, 0.5f),
+                    size);
+                _softShadowSprite.name = "SoftContactShadow";
+                return _softShadowSprite;
+            }
+        }
+
+        /// <summary>在实体道具脚下加一层椭圆接触阴影，让它“压”在地面上。</summary>
+        private void AddContactShadow(Vector2 localPosition, Sprite sprite, float bottomY)
+        {
+            Sprite shadow = SoftShadowSprite;
+            if (shadow == null) return;
+
+            Vector2 units = SpriteUnits(sprite);
+            float width = Mathf.Clamp(units.x * 0.9f, 0.35f, 1.9f);
+            float height = Mathf.Clamp(width * 0.38f, 0.2f, 0.6f);
+
+            var go = new GameObject("Shadow_" + sprite.name);
+            go.transform.SetParent(container, false);
+            go.transform.localPosition = new Vector3(
+                localPosition.x,
+                localPosition.y - units.y * 0.5f + height * 0.12f,
+                0f);
+            go.transform.localScale = new Vector3(width, height, 1f);
+
+            var renderer = go.AddComponent<SpriteRenderer>();
+            renderer.sprite = shadow;
+            renderer.color = new Color(1f, 1f, 1f, 0.75f);
+            renderer.sortingOrder = DepthSort.OrderFor(bottomY) - 1;
         }
 
         /// <summary>木箱：3 次命中后破碎，30% 概率掉 1 金币。</summary>
@@ -641,8 +757,12 @@ namespace Roguelike.Dungeon
             go.transform.SetParent(container, false);
             go.transform.localPosition = localPosition;
 
+            Vector2 offset = Vector2.zero;
+            SealNarrowWallGaps(localPosition, ref size, ref offset);
+
             var box = go.AddComponent<BoxCollider2D>();
             box.size = size;
+            box.offset = offset;
         }
 
         private void Clear()

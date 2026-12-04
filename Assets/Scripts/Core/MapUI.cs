@@ -19,22 +19,36 @@ namespace Roguelike.Core
         [SerializeField] private PlayerRoomTracker tracker;
         [SerializeField] private RunManager runManager;
 
-        [Header("地图图标")]
-        [SerializeField] private Sprite shopIcon;
-        [SerializeField] private Sprite treasureIcon;
-        [SerializeField] private Sprite bossIcon;
-        [SerializeField] private Sprite exploredIcon;
-        [SerializeField] private Sprite unexploredIcon;
-        [SerializeField] private Sprite startIcon;
+        private Texture2D _panelTexture;
+        private Texture2D _mapTileBase;
+        private Texture2D _mapTileCurrent;
+        private Texture2D _mapUnknownOverlay;
+        private Texture2D _iconShop;
+        private Texture2D _iconTreasure;
+        private Texture2D _iconBoss;
+        private Texture2D _iconStart;
+        private Texture2D _iconUnknown;
+        private Texture2D _iconCurrent;
 
         [Tooltip("调试用：强制显示地图（Tab 之外）")]
         public bool ForceVisible;
 
-        private const float CellSize = 30f;
-        private const float CellGap = 6f;
-        private const float Padding = 20f;
-        private const float HeaderHeight = 58f;
-        private const float FooterHeight = 26f;
+        private const float BaseCellSize = 34f;
+        private const float BaseCellGap = 8f;
+        private float _cellSize = BaseCellSize;
+        private float _cellGap = BaseCellGap;
+        private const float HeaderHeight = 52f;
+        private const float LegendHeight = 30f;
+        private const float ContentPadding = 14f;
+
+        // 石框面板内开口（相对整张面板的比例）
+        private const float PanelInnerLeft = 0.0988f;
+        private const float PanelInnerRight = 0.9012f;
+        private const float PanelInnerTop = 0.1525f;
+        private const float PanelInnerBottom = 0.8475f;
+        private const float PanelAspect = 1843f / 1200f;
+        private const float OpeningAspect = (PanelInnerRight - PanelInnerLeft) * PanelAspect /
+                                             (PanelInnerBottom - PanelInnerTop);
 
         public static bool IsOpen { get; private set; }
 
@@ -43,6 +57,17 @@ namespace Roguelike.Core
             if (builder == null) builder = FindFirstObjectByType<DungeonBuilder>();
             if (tracker == null) tracker = FindFirstObjectByType<PlayerRoomTracker>();
             if (runManager == null) runManager = FindFirstObjectByType<RunManager>();
+
+            _panelTexture = Resources.Load<Texture2D>("UI/Map/map_panel");
+            _mapTileBase = Resources.Load<Texture2D>("UI/Map/map_tile_base");
+            _mapTileCurrent = Resources.Load<Texture2D>("UI/Map/map_tile_current");
+            _mapUnknownOverlay = Resources.Load<Texture2D>("UI/Map/map_unknown_overlay");
+            _iconShop = Resources.Load<Texture2D>("UI/Map/icons/icon_shop");
+            _iconTreasure = Resources.Load<Texture2D>("UI/Map/icons/icon_treasure");
+            _iconBoss = Resources.Load<Texture2D>("UI/Map/icons/icon_boss");
+            _iconStart = Resources.Load<Texture2D>("UI/Map/icons/icon_start");
+            _iconUnknown = Resources.Load<Texture2D>("UI/Map/icons/icon_unknown");
+            _iconCurrent = Resources.Load<Texture2D>("UI/Map/icons/icon_current");
         }
 
         private void Update()
@@ -92,10 +117,43 @@ namespace Roguelike.Core
 
             if (!any) return;
 
-            float contentWidth = (maxX - minX + 1) * (CellSize + CellGap) - CellGap;
-            float contentHeight = (maxY - minY + 1) * (CellSize + CellGap) - CellGap;
-            float width = Mathf.Max(440f, contentWidth + Padding * 2f);
-            float height = Mathf.Max(280f, contentHeight + Padding * 2f + HeaderHeight + FooterHeight);
+            int columns = maxX - minX + 1;
+            int rows = maxY - minY + 1;
+
+            // 屏幕允许的最大内开口
+            float maxWidth = Screen.width - 48f;
+            float maxHeight = Screen.height - 48f;
+            float maxOpeningWidth = maxWidth * (PanelInnerRight - PanelInnerLeft);
+            float maxOpeningHeight = maxHeight * (PanelInnerBottom - PanelInnerTop);
+
+            // 格子按可用空间收缩，避免小窗口下溢出内框
+            float availableW = maxOpeningWidth - ContentPadding * 2f;
+            float availableH = maxOpeningHeight - HeaderHeight - LegendHeight - 4f;
+            float scale = Mathf.Min(
+                1f,
+                Mathf.Min(
+                    availableW / (columns * (BaseCellSize + BaseCellGap)),
+                    availableH / (rows * (BaseCellSize + BaseCellGap))));
+
+            _cellSize = Mathf.Max(18f, BaseCellSize * scale);
+            _cellGap = Mathf.Max(4f, BaseCellGap * scale);
+
+            float contentWidth = columns * (_cellSize + _cellGap) - _cellGap;
+            float contentHeight = rows * (_cellSize + _cellGap) - _cellGap;
+
+            float openingWidth = Mathf.Max(contentWidth + ContentPadding * 2f, 330f);
+            float openingHeight = HeaderHeight + contentHeight + LegendHeight + 4f;
+            if (openingWidth / openingHeight < OpeningAspect)
+                openingWidth = openingHeight * OpeningAspect;
+            else
+                openingHeight = openingWidth / OpeningAspect;
+
+            float width = openingWidth / (PanelInnerRight - PanelInnerLeft);
+            float height = width / PanelAspect;
+
+            float fit = Mathf.Min(1f, Mathf.Min(maxWidth / width, maxHeight / height));
+            width *= fit;
+            height *= fit;
 
             var panel = new Rect(
                 (Screen.width - width) * 0.5f,
@@ -103,36 +161,46 @@ namespace Roguelike.Core
                 width,
                 height);
 
+            var opening = new Rect(
+                panel.x + panel.width * PanelInnerLeft,
+                panel.y + panel.height * PanelInnerTop,
+                panel.width * (PanelInnerRight - PanelInnerLeft),
+                panel.height * (PanelInnerBottom - PanelInnerTop));
+
+            float contentTop = opening.y + HeaderHeight;
+            float contentBottom = opening.yMax - LegendHeight - 4f;
             var contentRect = new Rect(
-                panel.x + (panel.width - contentWidth) * 0.5f,
-                panel.y + HeaderHeight + (panel.height - HeaderHeight - FooterHeight - contentHeight) * 0.5f,
+                opening.center.x - contentWidth * 0.5f,
+                contentTop + Mathf.Max(0f, (contentBottom - contentTop - contentHeight) * 0.5f),
                 contentWidth,
                 contentHeight);
 
             UiTheme.DrawDim();
-            UiTheme.DrawPanel(panel, UiTheme.Gold, false);
-
-            UiTheme.DrawIconSlot(
-                new Rect(panel.x + 16f, panel.y + 12f, 36f, 36f),
-                startIcon != null ? startIcon : exploredIcon,
-                UiTheme.Gold);
+            if (_panelTexture != null)
+                GUI.DrawTexture(panel, _panelTexture, ScaleMode.StretchToFill, true);
+            else
+                UiTheme.DrawPanel(panel, UiTheme.Gold, false);
 
             UiTheme.DrawLabelShadow(
-                new Rect(panel.x + 62f, panel.y + 9f, panel.width - 80f, 26f),
-                "地牢地图",
-                UiTheme.Title,
-                UiTheme.Text);
+                new Rect(opening.x + 4f, opening.y + 4f, opening.width - 8f, 24f),
+                "地 牢 地 图",
+                UiTheme.TitleCenter,
+                new Color(0.93f, 0.79f, 0.47f, 1f));
 
             string subtitle = runManager != null
                 ? $"第 {runManager.CurrentFloor} 层 · {runManager.CurrentThemeName}"
                 : "未知楼层";
             UiTheme.DrawLabelShadow(
-                new Rect(panel.x + 64f, panel.y + 35f, panel.width - 80f, 16f),
+                new Rect(opening.x + 6f, opening.y + 27f, opening.width - 12f, 16f),
                 subtitle,
-                UiTheme.Small,
-                UiTheme.Muted);
+                UiTheme.Center,
+                new Color(0.68f, 0.66f, 0.62f, 1f));
 
-            UiTheme.DrawDivider(new Rect(panel.x + 16f, panel.y + HeaderHeight - 4f, panel.width - 32f, 1f));
+            UiTheme.DrawDivider(new Rect(
+                opening.x + 8f,
+                opening.y + HeaderHeight - 6f,
+                opening.width - 16f,
+                1f));
 
             DrawConnections(contentRect, minX, maxY);
 
@@ -150,55 +218,104 @@ namespace Roguelike.Core
                     ? Color.Lerp(accent, UiTheme.Inset, 0.72f)
                     : new Color(0.055f, 0.05f, 0.07f, 1f);
 
-                UiTheme.DrawInset(cell, fill);
-                UiTheme.DrawOutline(
-                    cell,
-                    current ? UiTheme.GoldBright : visited ? new Color(accent.r, accent.g, accent.b, 0.55f) : UiTheme.GoldDim,
-                    current ? 2f : 1f);
-
-                if (current)
+                if (_mapTileBase != null)
                 {
+                    UiTheme.Fill(cell, new Color(0.025f, 0.03f, 0.06f, 0.6f));
+                    GUI.DrawTexture(cell, _mapTileBase, ScaleMode.ScaleToFit, true);
+
+                    if (current)
+                    {
+                        if (_iconCurrent != null)
+                            GUI.DrawTexture(cell, _iconCurrent, ScaleMode.ScaleToFit, true);
+                        else if (_mapTileCurrent != null)
+                            GUI.DrawTexture(cell, _mapTileCurrent, ScaleMode.ScaleToFit, true);
+                    }
+                    else if (!visited)
+                    {
+                        UiTheme.Fill(cell, new Color(0.015f, 0.012f, 0.03f, 0.45f));
+
+                        // Boss 房一旦出现在地图上（与已探索房间相邻）就直接暴露骷髅图标，
+                        // 让玩家知道该往哪走，其余特殊房仍保持未知。
+                        if (room.RoomType == RoomType.Boss && _iconBoss != null)
+                            DrawPaintedIcon(cell, _iconBoss, 0.66f, Color.white);
+                        else if (_iconUnknown != null)
+                            DrawPaintedIcon(cell, _iconUnknown, 0.62f, Color.white);
+                        else if (_mapUnknownOverlay != null)
+                            GUI.DrawTexture(cell, _mapUnknownOverlay, ScaleMode.ScaleToFit, true);
+                    }
+
+                    if (current)
+                    {
+                        UiTheme.DrawOutline(
+                            new Rect(cell.x - 2f, cell.y - 2f, cell.width + 4f, cell.height + 4f),
+                            new Color(UiTheme.GoldBright.r, UiTheme.GoldBright.g, UiTheme.GoldBright.b, 0.55f),
+                            1f);
+                    }
+                    else if (visited)
+                    {
+                        UiTheme.DrawOutline(
+                            cell,
+                            new Color(0.62f, 0.50f, 0.30f, 0.35f),
+                            1f);
+                    }
+                }
+                else
+                {
+                    UiTheme.DrawInset(cell, fill);
                     UiTheme.DrawOutline(
-                        new Rect(cell.x - 3f, cell.y - 3f, cell.width + 6f, cell.height + 6f),
-                        new Color(UiTheme.GoldBright.r, UiTheme.GoldBright.g, UiTheme.GoldBright.b, 0.28f),
-                        1f);
+                        cell,
+                        current ? UiTheme.GoldBright : visited ? new Color(accent.r, accent.g, accent.b, 0.55f) : UiTheme.GoldDim,
+                        current ? 2f : 1f);
                 }
 
                 DrawRoomIcon(room, cell, visited);
             }
 
-            DrawLegend(panel);
+            DrawLegend(opening);
+        }
+
+        private void DrawLegend(Rect opening)
+        {
+            float y = opening.yMax - LegendHeight + 4f;
+            float totalWidth = Mathf.Min(6f * 62f, opening.width - 16f);
+            float step = totalWidth / 6f;
+            float x = opening.center.x - totalWidth * 0.5f;
+            UiTheme.DrawDivider(new Rect(opening.x + 8f, y - 4f, opening.width - 16f, 1f));
+
+            x = DrawLegendItem(x, y, step, _iconShop, "商店");
+            x = DrawLegendItem(x, y, step, _iconTreasure, "宝箱");
+            x = DrawLegendItem(x, y, step, _iconBoss, "Boss");
+            x = DrawLegendItem(x, y, step, _iconStart, "起点");
+            x = DrawLegendItem(x, y, step, _iconCurrent, "当前");
+            DrawLegendItem(x, y, step, _iconUnknown, "未知");
+        }
+
+        private static float DrawLegendItem(float x, float y, float step, Texture2D icon, string label)
+        {
+            const float size = 18f;
+            if (icon != null)
+                GUI.DrawTexture(new Rect(x, y - 2f, size, size), icon, ScaleMode.ScaleToFit, true);
 
             UiTheme.DrawLabelShadow(
-                new Rect(panel.x, panel.yMax - FooterHeight + 4f, panel.width, 18f),
-                "按住 TAB 查看 · 松开隐藏",
-                UiTheme.Center,
-                UiTheme.Muted);
+                new Rect(x + size + 3f, y - 2f, Mathf.Max(20f, step - size - 4f), 18f),
+                label,
+                UiTheme.Small,
+                new Color(0.76f, 0.70f, 0.60f, 1f));
+            return x + step;
         }
 
-        private void DrawLegend(Rect panel)
+        private static void DrawPaintedIcon(Rect cell, Texture2D icon, float scale, Color tint)
         {
-            float y = panel.yMax - FooterHeight - 24f;
-            float x = panel.x + 20f;
-            UiTheme.DrawDivider(new Rect(panel.x + 20f, y - 6f, panel.width - 40f, 1f));
-
-            x = DrawLegendItem(x, y, shopIcon, "商店");
-            x = DrawLegendItem(x, y, treasureIcon, "宝箱");
-            x = DrawLegendItem(x, y, bossIcon, "Boss");
-            x = DrawLegendItem(x, y, startIcon, "起点");
-            DrawLegendItem(x, y, unexploredIcon, "未知");
-        }
-
-        private static float DrawLegendItem(float x, float y, Sprite icon, string label)
-        {
-            if (icon != null && icon.texture != null)
-            {
-                UiTheme.DrawIcon(new Rect(x, y, 16f, 16f), icon, new Color(0.85f, 0.85f, 0.90f, 0.9f));
-                x += 19f;
-            }
-
-            UiTheme.DrawLabelShadow(new Rect(x, y - 2f, 46f, 18f), label, UiTheme.Small, UiTheme.Muted);
-            return x + 58f;
+            if (icon == null) return;
+            float size = cell.width * scale;
+            Color previous = GUI.color;
+            GUI.color = tint;
+            GUI.DrawTexture(
+                new Rect(cell.center.x - size * 0.5f, cell.center.y - size * 0.5f, size, size),
+                icon,
+                ScaleMode.ScaleToFit,
+                true);
+            GUI.color = previous;
         }
 
         private void DrawConnections(Rect contentRect, int minX, int maxY)
@@ -227,16 +344,16 @@ namespace Roguelike.Core
 
                     Rect b = CellRect(other, contentRect, minX, maxY);
                     Color link = room.IsVisited && other.IsVisited
-                        ? new Color(0.70f, 0.58f, 0.32f, 0.85f)
-                        : new Color(0.34f, 0.30f, 0.28f, 0.65f);
+                        ? new Color(0.82f, 0.66f, 0.34f, 0.95f)
+                        : new Color(0.40f, 0.36f, 0.32f, 0.55f);
 
                     if (neighborGrid.x > room.GridPosition.x)
                     {
-                        UiTheme.Fill(new Rect(a.xMax, a.center.y - 1f, CellGap, 3f), link);
+                        UiTheme.Fill(new Rect(a.xMax, a.center.y - 1f, _cellGap, 3f), link);
                     }
                     else
                     {
-                        UiTheme.Fill(new Rect(a.center.x - 1f, b.yMax, 3f, CellGap), link);
+                        UiTheme.Fill(new Rect(a.center.x - 1f, b.yMax, 3f, _cellGap), link);
                     }
                 }
             }
@@ -262,38 +379,33 @@ namespace Roguelike.Core
 
         private void DrawRoomIcon(RoomView room, Rect cell, bool visited)
         {
-            Sprite icon = visited ? GetRoomIcon(room) : unexploredIcon;
-            if (icon == null || icon.texture == null) return;
+            if (!visited) return; // 未探索房间已绘制问号云
 
-            float size = cell.width - 10f;
-            UiTheme.DrawIcon(
-                new Rect(cell.center.x - size * 0.5f, cell.center.y - size * 0.5f, size, size),
-                icon,
-                visited ? Color.white : new Color(0.62f, 0.62f, 0.70f, 0.9f));
+            DrawPaintedIcon(cell, GetRoomIcon(room), 0.66f, Color.white);
         }
 
-        private Sprite GetRoomIcon(RoomView room)
+        private Texture2D GetRoomIcon(RoomView room)
         {
             switch (room.RoomType)
             {
                 case RoomType.Start:
-                    return startIcon != null ? startIcon : exploredIcon;
+                    return _iconStart;
                 case RoomType.Shop:
-                    return shopIcon != null ? shopIcon : exploredIcon;
+                    return _iconShop;
                 case RoomType.Treasure:
-                    return treasureIcon != null ? treasureIcon : exploredIcon;
+                    return _iconTreasure;
                 case RoomType.Boss:
-                    return bossIcon != null ? bossIcon : exploredIcon;
+                    return _iconBoss;
                 default:
-                    return exploredIcon;
+                    return null;
             }
         }
 
-        private static Rect CellRect(RoomView room, Rect contentRect, int minX, int maxY)
+        private Rect CellRect(RoomView room, Rect contentRect, int minX, int maxY)
         {
-            float x = contentRect.x + (room.GridPosition.x - minX) * (CellSize + CellGap);
-            float y = contentRect.y + (maxY - room.GridPosition.y) * (CellSize + CellGap);
-            return new Rect(x, y, CellSize, CellSize);
+            float x = contentRect.x + (room.GridPosition.x - minX) * (_cellSize + _cellGap);
+            float y = contentRect.y + (maxY - room.GridPosition.y) * (_cellSize + _cellGap);
+            return new Rect(x, y, _cellSize, _cellSize);
         }
 
         private static bool IsTabHeld()

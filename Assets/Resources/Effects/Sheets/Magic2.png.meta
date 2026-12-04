@@ -1,0 +1,729 @@
+fileFormatVersion: 2
+guid: cb96dbc96b8f83241b4389dac048d3ac
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 319791164090114007
+    second: Magic2_0
+  - first:
+      213: 1536086534697114405
+    second: Magic2_1
+  - first:
+      213: -8755644002394934228
+    second: Magic2_2
+  - first:
+      213: 5890284602765978579
+    second: Magic2_3
+  - first:
+      213: -528608795691427616
+    second: Magic2_4
+  - first:
+      213: -8080185033431056660
+    second: Magic2_5
+  - first:
+      213: 2615393519267394635
+    second: Magic2_6
+  - first:
+      213: -4634581238949993151
+    second: Magic2_7
+  - first:
+      213: -1313016397996330543
+    second: Magic2_8
+  - first:
+      213: 501958612558909699
+    second: Magic2_9
+  - first:
+      213: -3770972434358210036
+    second: Magic2_10
+  - first:
+      213: -1868802196028046691
+    second: Magic2_11
+  - first:
+      213: -8826748229147777145
+    second: Magic2_12
+  - first:
+      213: 1801825992789330745
+    second: Magic2_13
+  - first:
+      213: 2632802699832043617
+    second: Magic2_14
+  - first:
+      213: 7662663122614771784
+    second: Magic2_15
+  - first:
+      213: -186907192003648943
+    second: Magic2_16
+  - first:
+      213: 5380570113394636935
+    second: Magic2_17
+  - first:
+      213: 8119064281777589022
+    second: Magic2_18
+  - first:
+      213: 2169063604033307125
+    second: Magic2_19
+  - first:
+      213: -5361043525935171874
+    second: Magic2_20
+  - first:
+      213: -5569179172639101007
+    second: Magic2_21
+  - first:
+      213: 2721133936358924681
+    second: Magic2_22
+  - first:
+      213: 7014292339747408102
+    second: Magic2_000
+  - first:
+      213: 9013210182582068839
+    second: Magic2_001
+  - first:
+      213: 363049597754712283
+    second: Magic2_002
+  - first:
+      213: -7226024078217483777
+    second: Magic2_003
+  - first:
+      213: 2252951982247418047
+    second: Magic2_004
+  - first:
+      213: 7774930866101571337
+    second: Magic2_005
+  - first:
+      213: 2344028852751394733
+    second: Magic2_006
+  - first:
+      213: 1733646697112365019
+    second: Magic2_007
+  - first:
+      213: -7840233805651752188
+    second: Magic2_008
+  - first:
+      213: 826832932036236229
+    second: Magic2_009
+  - first:
+      213: 6672100633323677580
+    second: Magic2_010
+  - first:
+      213: -4609540232337936273
+    second: Magic2_011
+  - first:
+      213: -4034996065076440302
+    second: Magic2_012
+  - first:
+      213: 4632263716837432922
+    second: Magic2_013
+  - first:
+      213: 6315766598507361441
+    second: Magic2_014
+  - first:
+      213: 63596437568874738
+    second: Magic2_015
+  - first:
+      213: 3115616771023218227
+    second: Magic2_016
+  - first:
+      213: -4662126956890375543
+    second: Magic2_017
+  - first:
+      213: -8028989626695892891
+    second: Magic2_018
+  - first:
+      213: -5247896213427615355
+    second: Magic2_019
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 192
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Magic2_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e8436d38b5c75160800000000000000
+      internalID: 7014292339747408102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magic2_001
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 766ecb238ea551d70800000000000000
+      internalID: 9013210182582068839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magic2_002
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd0a4068fafc90500800000000000000
+      internalID: 363049597754712283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magic2_003
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff96d6fc26108bb90800000000000000
+      internalID: -7226024078217483777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magic2_004
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb89ed524e7144f10800000000000000
+      internalID: 2252951982247418047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magic2_005
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90f443bed6a16eb60800000000000000
+      internalID: 7774930866101571337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magic2_006
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da7638782d9a78020800000000000000
+      internalID: 2344028852751394733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magic2_007
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd7696b5c762f0810800000000000000
+      internalID: 1733646697112365019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magic2_008
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40b4e12a4e4e13390800000000000000
+      internalID: -7840233805651752188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magic2_009
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c35d92cb20897b00800000000000000
+      internalID: 826832932036236229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magic2_010
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c87aaeafc20189c50800000000000000
+      internalID: 6672100633323677580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magic2_011
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6030a1c49f9700c0800000000000000
+      internalID: -4609540232337936273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magic2_012
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21315070570d008c0800000000000000
+      internalID: -4034996065076440302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magic2_013
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5e9604ce4b194040800000000000000
+      internalID: 4632263716837432922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magic2_014
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a4fe4c424c16a750800000000000000
+      internalID: 6315766598507361441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magic2_015
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f8e54e7f90f1e000800000000000000
+      internalID: 63596437568874738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magic2_016
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 336a61d22f4ec3b20800000000000000
+      internalID: 3115616771023218227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magic2_017
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98ab6c4db3ccc4fb0800000000000000
+      internalID: -4662126956890375543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magic2_018
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 560ce73597c439090800000000000000
+      internalID: -8028989626695892891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Magic2_019
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 589878cc23abb27b0800000000000000
+      internalID: -5247896213427615355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Magic2_0: 319791164090114007
+      Magic2_000: 7014292339747408102
+      Magic2_001: 9013210182582068839
+      Magic2_002: 363049597754712283
+      Magic2_003: -7226024078217483777
+      Magic2_004: 2252951982247418047
+      Magic2_005: 7774930866101571337
+      Magic2_006: 2344028852751394733
+      Magic2_007: 1733646697112365019
+      Magic2_008: -7840233805651752188
+      Magic2_009: 826832932036236229
+      Magic2_010: 6672100633323677580
+      Magic2_011: -4609540232337936273
+      Magic2_012: -4034996065076440302
+      Magic2_013: 4632263716837432922
+      Magic2_014: 6315766598507361441
+      Magic2_015: 63596437568874738
+      Magic2_016: 3115616771023218227
+      Magic2_017: -4662126956890375543
+      Magic2_018: -8028989626695892891
+      Magic2_019: -5247896213427615355
+      Magic2_1: 1536086534697114405
+      Magic2_10: -3770972434358210036
+      Magic2_11: -1868802196028046691
+      Magic2_12: -8826748229147777145
+      Magic2_13: 1801825992789330745
+      Magic2_14: 2632802699832043617
+      Magic2_15: 7662663122614771784
+      Magic2_16: -186907192003648943
+      Magic2_17: 5380570113394636935
+      Magic2_18: 8119064281777589022
+      Magic2_19: 2169063604033307125
+      Magic2_2: -8755644002394934228
+      Magic2_20: -5361043525935171874
+      Magic2_21: -5569179172639101007
+      Magic2_22: 2721133936358924681
+      Magic2_3: 5890284602765978579
+      Magic2_4: -528608795691427616
+      Magic2_5: -8080185033431056660
+      Magic2_6: 2615393519267394635
+      Magic2_7: -4634581238949993151
+      Magic2_8: -1313016397996330543
+      Magic2_9: 501958612558909699
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

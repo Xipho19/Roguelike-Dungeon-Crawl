@@ -1,0 +1,787 @@
+fileFormatVersion: 2
+guid: cd74775000bcee6419041c7dd3660abc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5361583254245842779
+    second: Wind2_0
+  - first:
+      213: 8251717845740592850
+    second: Wind2_1
+  - first:
+      213: -959491091694036873
+    second: Wind2_2
+  - first:
+      213: 910950190059245017
+    second: Wind2_3
+  - first:
+      213: 6436271279759119478
+    second: Wind2_4
+  - first:
+      213: -5169102595644743673
+    second: Wind2_5
+  - first:
+      213: -2725755492902750980
+    second: Wind2_6
+  - first:
+      213: 3337623546793726799
+    second: Wind2_7
+  - first:
+      213: 1131107751518282218
+    second: Wind2_8
+  - first:
+      213: -5042141654208711080
+    second: Wind2_9
+  - first:
+      213: 4290974662252654973
+    second: Wind2_10
+  - first:
+      213: -5572043911159024780
+    second: Wind2_11
+  - first:
+      213: 2920380155761215210
+    second: Wind2_12
+  - first:
+      213: 6078363441007311707
+    second: Wind2_13
+  - first:
+      213: -4908181842410868964
+    second: Wind2_14
+  - first:
+      213: 1826724821958067939
+    second: Wind2_15
+  - first:
+      213: -4706044606848212920
+    second: Wind2_16
+  - first:
+      213: 1212978951305079246
+    second: Wind2_17
+  - first:
+      213: -5256574302561745003
+    second: Wind2_18
+  - first:
+      213: -1037233676351745084
+    second: Wind2_19
+  - first:
+      213: -2615747572278813892
+    second: Wind2_20
+  - first:
+      213: -1163070839829154106
+    second: Wind2_21
+  - first:
+      213: 1000876416873254065
+    second: Wind2_22
+  - first:
+      213: 4114820248275706359
+    second: Wind2_23
+  - first:
+      213: -872359772631016885
+    second: Wind2_24
+  - first:
+      213: 4561154372025695678
+    second: Wind2_25
+  - first:
+      213: -1839395696526832809
+    second: Wind2_26
+  - first:
+      213: 4276199399869124272
+    second: Wind2_27
+  - first:
+      213: 5178260230664998844
+    second: Wind2_28
+  - first:
+      213: 7130486426216113567
+    second: Wind2_29
+  - first:
+      213: 3583716637329808108
+    second: Wind2_30
+  - first:
+      213: -4889484765175990716
+    second: Wind2_31
+  - first:
+      213: 7886913939615550898
+    second: Wind2_32
+  - first:
+      213: 3409408063237707933
+    second: Wind2_33
+  - first:
+      213: -5402957029189409685
+    second: Wind2_34
+  - first:
+      213: -85857967226863801
+    second: Wind2_35
+  - first:
+      213: 6682176481606790536
+    second: Wind2_36
+  - first:
+      213: -1868880351576061186
+    second: Wind2_37
+  - first:
+      213: 6417113654634833281
+    second: Wind2_38
+  - first:
+      213: 8118572176360725752
+    second: Wind2_39
+  - first:
+      213: -9193809670388149077
+    second: Wind2_40
+  - first:
+      213: 2043329830210871975
+    second: Wind2_41
+  - first:
+      213: 7013801455481076448
+    second: Wind2_42
+  - first:
+      213: 7280355821830420700
+    second: Wind2_43
+  - first:
+      213: 2784990514577010376
+    second: Wind2_44
+  - first:
+      213: -8218079370378824107
+    second: Wind2_45
+  - first:
+      213: 3848396502648515451
+    second: Wind2_46
+  - first:
+      213: -8855035067572947809
+    second: Wind2_47
+  - first:
+      213: 2185069230030128541
+    second: Wind2_48
+  - first:
+      213: 2899616180708450058
+    second: Wind2_49
+  - first:
+      213: 5977676600831518180
+    second: Wind2_50
+  - first:
+      213: -1620051548861775371
+    second: Wind2_51
+  - first:
+      213: 1125735482203467861
+    second: Wind2_52
+  - first:
+      213: 3369395765964429161
+    second: Wind2_53
+  - first:
+      213: 7865308160761229211
+    second: Wind2_54
+  - first:
+      213: 6552283876175328638
+    second: Wind2_55
+  - first:
+      213: 2208755043057464538
+    second: Wind2_56
+  - first:
+      213: -1563388748702585795
+    second: Wind2_57
+  - first:
+      213: 5839987300760243662
+    second: Wind2_58
+  - first:
+      213: -8247999862313894201
+    second: Wind2_59
+  - first:
+      213: -728181659800384946
+    second: Wind2_60
+  - first:
+      213: 3200689972746271878
+    second: Wind2_61
+  - first:
+      213: -6821577835843053669
+    second: Wind2_62
+  - first:
+      213: -795543147817465358
+    second: Wind2_63
+  - first:
+      213: 1642269909948084737
+    second: Wind2_64
+  - first:
+      213: -4629043534825869474
+    second: Wind2_65
+  - first:
+      213: 1267194426849948941
+    second: Wind2_66
+  - first:
+      213: -89806046560941634
+    second: Wind2_67
+  - first:
+      213: 4933148277441705644
+    second: Wind2_68
+  - first:
+      213: 8821084314800577675
+    second: Wind2_69
+  - first:
+      213: 4756444456396353341
+    second: Wind2_000
+  - first:
+      213: 5911212381305448364
+    second: Wind2_001
+  - first:
+      213: -9141561267741663358
+    second: Wind2_002
+  - first:
+      213: -8237732795897566990
+    second: Wind2_003
+  - first:
+      213: 5470663398629309969
+    second: Wind2_004
+  - first:
+      213: -1462687969325206215
+    second: Wind2_005
+  - first:
+      213: 124330156701542551
+    second: Wind2_006
+  - first:
+      213: -6205960931961685733
+    second: Wind2_007
+  - first:
+      213: -5783311418285426494
+    second: Wind2_008
+  - first:
+      213: 4766753195202868425
+    second: Wind2_009
+  - first:
+      213: 1999637552281702511
+    second: Wind2_010
+  - first:
+      213: -2242725818762092085
+    second: Wind2_011
+  - first:
+      213: 5328741397191468515
+    second: Wind2_012
+  - first:
+      213: 3783895235411068804
+    second: Wind2_013
+  - first:
+      213: -1636221847316354251
+    second: Wind2_014
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 192
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Wind2_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3f61694809420240800000000000000
+      internalID: 4756444456396353341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind2_001
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca72a938758d80250800000000000000
+      internalID: 5911212381305448364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind2_002
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28fd9c70676a22180800000000000000
+      internalID: -9141561267741663358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind2_003
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f8a0f1eaa1bdad80800000000000000
+      internalID: -8237732795897566990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind2_004
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11ef7015063bbeb40800000000000000
+      internalID: 5470663398629309969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind2_005
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9353223aa0d73bbe0800000000000000
+      internalID: -1462687969325206215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind2_006
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79860196e95b9b100800000000000000
+      internalID: 124330156701542551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind2_007
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b19b878b96fffd9a0800000000000000
+      internalID: -6205960931961685733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind2_008
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c8f2a708ec8dbfa0800000000000000
+      internalID: -5783311418285426494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind2_009
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c4760496c8e62240800000000000000
+      internalID: 4766753195202868425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind2_010
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f60584f52c320cb10800000000000000
+      internalID: 1999637552281702511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind2_011
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc1a61410cc30e0e0800000000000000
+      internalID: -2242725818762092085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind2_012
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e5248f511e73f940800000000000000
+      internalID: 5328741397191468515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind2_013
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48748fd2ba8138430800000000000000
+      internalID: 3783895235411068804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind2_014
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53ba9f026e8fa49e0800000000000000
+      internalID: -1636221847316354251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Wind2_0: 5361583254245842779
+      Wind2_000: 4756444456396353341
+      Wind2_001: 5911212381305448364
+      Wind2_002: -9141561267741663358
+      Wind2_003: -8237732795897566990
+      Wind2_004: 5470663398629309969
+      Wind2_005: -1462687969325206215
+      Wind2_006: 124330156701542551
+      Wind2_007: -6205960931961685733
+      Wind2_008: -5783311418285426494
+      Wind2_009: 4766753195202868425
+      Wind2_010: 1999637552281702511
+      Wind2_011: -2242725818762092085
+      Wind2_012: 5328741397191468515
+      Wind2_013: 3783895235411068804
+      Wind2_014: -1636221847316354251
+      Wind2_1: 8251717845740592850
+      Wind2_10: 4290974662252654973
+      Wind2_11: -5572043911159024780
+      Wind2_12: 2920380155761215210
+      Wind2_13: 6078363441007311707
+      Wind2_14: -4908181842410868964
+      Wind2_15: 1826724821958067939
+      Wind2_16: -4706044606848212920
+      Wind2_17: 1212978951305079246
+      Wind2_18: -5256574302561745003
+      Wind2_19: -1037233676351745084
+      Wind2_2: -959491091694036873
+      Wind2_20: -2615747572278813892
+      Wind2_21: -1163070839829154106
+      Wind2_22: 1000876416873254065
+      Wind2_23: 4114820248275706359
+      Wind2_24: -872359772631016885
+      Wind2_25: 4561154372025695678
+      Wind2_26: -1839395696526832809
+      Wind2_27: 4276199399869124272
+      Wind2_28: 5178260230664998844
+      Wind2_29: 7130486426216113567
+      Wind2_3: 910950190059245017
+      Wind2_30: 3583716637329808108
+      Wind2_31: -4889484765175990716
+      Wind2_32: 7886913939615550898
+      Wind2_33: 3409408063237707933
+      Wind2_34: -5402957029189409685
+      Wind2_35: -85857967226863801
+      Wind2_36: 6682176481606790536
+      Wind2_37: -1868880351576061186
+      Wind2_38: 6417113654634833281
+      Wind2_39: 8118572176360725752
+      Wind2_4: 6436271279759119478
+      Wind2_40: -9193809670388149077
+      Wind2_41: 2043329830210871975
+      Wind2_42: 7013801455481076448
+      Wind2_43: 7280355821830420700
+      Wind2_44: 2784990514577010376
+      Wind2_45: -8218079370378824107
+      Wind2_46: 3848396502648515451
+      Wind2_47: -8855035067572947809
+      Wind2_48: 2185069230030128541
+      Wind2_49: 2899616180708450058
+      Wind2_5: -5169102595644743673
+      Wind2_50: 5977676600831518180
+      Wind2_51: -1620051548861775371
+      Wind2_52: 1125735482203467861
+      Wind2_53: 3369395765964429161
+      Wind2_54: 7865308160761229211
+      Wind2_55: 6552283876175328638
+      Wind2_56: 2208755043057464538
+      Wind2_57: -1563388748702585795
+      Wind2_58: 5839987300760243662
+      Wind2_59: -8247999862313894201
+      Wind2_6: -2725755492902750980
+      Wind2_60: -728181659800384946
+      Wind2_61: 3200689972746271878
+      Wind2_62: -6821577835843053669
+      Wind2_63: -795543147817465358
+      Wind2_64: 1642269909948084737
+      Wind2_65: -4629043534825869474
+      Wind2_66: 1267194426849948941
+      Wind2_67: -89806046560941634
+      Wind2_68: 4933148277441705644
+      Wind2_69: 8821084314800577675
+      Wind2_7: 3337623546793726799
+      Wind2_8: 1131107751518282218
+      Wind2_9: -5042141654208711080
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

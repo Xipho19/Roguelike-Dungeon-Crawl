@@ -14,39 +14,39 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 BOSSES = [
     {
-        "floor": 1, "theme": "地牢", "name": "蓝晶雏龙",
-        "moves": "三连冲锋 · 震地重击 · 岩石冲击波",
-        "sprite": "Assets/Art/Bosses/Ogre/idle_down.png",
+        "floor": 1, "theme": "地牢", "name": "炎鞭刑吏·莫尔甘",
+        "moves": "鞭刃横扫",
+        "sprite": "Assets/Art/Bosses/MaehvMk2/idle_00.png",
         "bg": (18, 24, 36), "accent": (104, 178, 255), "final": False,
     },
     {
-        "floor": 2, "theme": "墓穴", "name": "死亡骑士",
-        "moves": "召唤骷髅 · 腐蚀弹幕 · 召唤毒环",
-        "sprite": "Assets/Art/Bosses/BigZombie/idle_down.png",
+        "floor": 2, "theme": "墓穴", "name": "雷葬蜂皇·瓦兹兰",
+        "moves": "双段雷击",
+        "sprite": "Assets/Art/Bosses/Noshrak/idle_00.png",
         "bg": (27, 21, 38), "accent": (170, 120, 255), "final": False,
     },
     {
-        "floor": 3, "theme": "黄金城", "name": "赤金狮蝎",
-        "moves": "螺旋弹幕 · 追踪火球 · 闪现突袭",
-        "sprite": "Assets/Art/Bosses/BigDemon/idle_down.png",
+        "floor": 3, "theme": "黄金城", "name": "金斧断魂·巴尔",
+        "moves": "黄金裂空斩",
+        "sprite": "Assets/Art/Bosses/BromeMk2/idle_00.png",
         "bg": (38, 20, 18), "accent": (255, 124, 66), "final": False,
     },
     {
-        "floor": 4, "theme": "下水道", "name": "瘟疫鼠王",
-        "moves": "额外冲锋 · 震地毒液环",
-        "sprite": "Assets/Art/Bosses/SewerTroll/idle_down.png",
+        "floor": 4, "theme": "下水道", "name": "凝冰之息·维瑟拉",
+        "moves": "冰晶爆发",
+        "sprite": "Assets/Art/Bosses/GreatWhiteNorth/idle_00.png",
         "bg": (34, 20, 22), "accent": (235, 92, 92), "final": False,
     },
     {
-        "floor": 5, "theme": "遗迹", "name": "深蓝守望者",
-        "moves": "震地重击 · 石环冲击波 · 石弹弹幕",
-        "sprite": "Assets/Art/Bosses/RuinsGolem/idle_down.png",
+        "floor": 5, "theme": "遗迹", "name": "刀狱机神·奥古斯",
+        "moves": "回旋双刃",
+        "sprite": "Assets/Art/Bosses/Tier2General/idle_00.png",
         "bg": (17, 26, 40), "accent": (120, 190, 255), "final": False,
     },
     {
-        "floor": 6, "theme": "黑曜", "name": "深渊魔君",
-        "moves": "三阶段 · 螺旋 / 追踪 / 闪现 / 召唤",
-        "sprite": "Assets/Art/Bosses/ObsidianKing/idle_down.png",
+        "floor": 6, "theme": "黑曜", "name": "终焉黑翼·涅赫洛斯",
+        "moves": "三阶段 · 三翼裁决",
+        "sprite": "Assets/Art/Bosses/TrinityWing/idle_00.png",
         "bg": (24, 15, 38), "accent": (178, 100, 255), "final": True,
     },
 ]
@@ -112,7 +112,7 @@ def draw_boss_card(boss, size=(600, 600)):
     draw.text((w // 2, 486), boss["name"], font=f_name, fill=(245, 232, 200), anchor="mm")
     draw.text((w // 2, 524), boss["moves"], font=f_move, fill=boss["accent"], anchor="mm")
     if boss["final"]:
-        draw.text((w // 2, 554), "66% / 33% 阶段转换 · 最终阶段紫色新星", font=label_font(14),
+        draw.text((w // 2, 554), "66% / 33% 阶段转换 · 三翼裁决范围提升", font=label_font(14),
                   fill=mix(boss["accent"], (255, 255, 255), 0.2), anchor="mm")
     else:
         draw.text((w // 2, 554), "Boss 血条显示名称与阶段", font=label_font(14),
@@ -145,7 +145,7 @@ def draw_roster(cards):
         thumb = card.resize((cell_w, cell_h), Image.Resampling.LANCZOS)
         img.paste(thumb, (x, y))
 
-    draw.text((w // 2, h - 16), "素材：0x72 DungeonTilesetII / BossMonsters · 项目内实际 Boss 精灵",
+    draw.text((w // 2, h - 16), "素材：sampler_free_sampler（六层 Boss）· 项目内实际 Boss 精灵",
               font=label_font(13), fill=(118, 108, 126), anchor="ms")
     return img
 

@@ -1,0 +1,887 @@
+fileFormatVersion: 2
+guid: 91ce6ee471006bc4e8cfac6996703022
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2703148418061261845
+    second: Laser1_0
+  - first:
+      213: 1841460403595705446
+    second: Laser1_1
+  - first:
+      213: -6320838398567329547
+    second: Laser1_2
+  - first:
+      213: 8360792535817978746
+    second: Laser1_3
+  - first:
+      213: -3761887567809245158
+    second: Laser1_4
+  - first:
+      213: 8919724863171860947
+    second: Laser1_5
+  - first:
+      213: 7279326929623259704
+    second: Laser1_6
+  - first:
+      213: 8182958400490674177
+    second: Laser1_7
+  - first:
+      213: 4764079600534073304
+    second: Laser1_8
+  - first:
+      213: 4346145379691134102
+    second: Laser1_9
+  - first:
+      213: -2113979610513998922
+    second: Laser1_10
+  - first:
+      213: 3899366120845628315
+    second: Laser1_11
+  - first:
+      213: 435563556675522457
+    second: Laser1_12
+  - first:
+      213: -1383929552020987903
+    second: Laser1_13
+  - first:
+      213: 8868491550939306730
+    second: Laser1_14
+  - first:
+      213: -4941186286440838362
+    second: Laser1_15
+  - first:
+      213: 4909028206850711243
+    second: Laser1_16
+  - first:
+      213: -5710068879545656493
+    second: Laser1_17
+  - first:
+      213: -476039426776383846
+    second: Laser1_18
+  - first:
+      213: -72324557141624207
+    second: Laser1_19
+  - first:
+      213: -3603187971559441120
+    second: Laser1_20
+  - first:
+      213: 6604116803146724643
+    second: Laser1_21
+  - first:
+      213: 8240948431645033442
+    second: Laser1_22
+  - first:
+      213: -7186843903774912490
+    second: Laser1_23
+  - first:
+      213: -7726361204596946215
+    second: Laser1_24
+  - first:
+      213: -3204017975525196207
+    second: Laser1_25
+  - first:
+      213: 8148189882495594648
+    second: Laser1_26
+  - first:
+      213: -6249729176305067195
+    second: Laser1_27
+  - first:
+      213: -1005557979608974566
+    second: Laser1_28
+  - first:
+      213: -2170508329248652343
+    second: Laser1_29
+  - first:
+      213: -6699549288567722474
+    second: Laser1_000
+  - first:
+      213: 3825243929686216289
+    second: Laser1_001
+  - first:
+      213: -2564121962317353076
+    second: Laser1_002
+  - first:
+      213: 4597018470145768097
+    second: Laser1_003
+  - first:
+      213: -3173238796151380699
+    second: Laser1_004
+  - first:
+      213: -1429983713262735291
+    second: Laser1_005
+  - first:
+      213: 1058547631379087385
+    second: Laser1_006
+  - first:
+      213: 1794472340706438493
+    second: Laser1_007
+  - first:
+      213: -4856232515160986905
+    second: Laser1_008
+  - first:
+      213: -1665534534874500924
+    second: Laser1_009
+  - first:
+      213: 6461477235366632304
+    second: Laser1_010
+  - first:
+      213: 5466829780144855118
+    second: Laser1_011
+  - first:
+      213: 119201218830038849
+    second: Laser1_012
+  - first:
+      213: -8130903593967841323
+    second: Laser1_013
+  - first:
+      213: -4197323213880666119
+    second: Laser1_014
+  - first:
+      213: 3066062532062862913
+    second: Laser1_015
+  - first:
+      213: 4548366220254053816
+    second: Laser1_016
+  - first:
+      213: -3805809327960463891
+    second: Laser1_017
+  - first:
+      213: -2778807778967752030
+    second: Laser1_018
+  - first:
+      213: 7825703779230119101
+    second: Laser1_019
+  - first:
+      213: -8410641833947284119
+    second: Laser1_020
+  - first:
+      213: -3939024449510434319
+    second: Laser1_021
+  - first:
+      213: -7907270751986907252
+    second: Laser1_022
+  - first:
+      213: 3166923985425168470
+    second: Laser1_023
+  - first:
+      213: -5083460904448062387
+    second: Laser1_024
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 192
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Laser1_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61e23b3fa6b6603a0800000000000000
+      internalID: -6699549288567722474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Laser1_001
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16e8a28461ff51530800000000000000
+      internalID: 3825243929686216289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Laser1_002
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8feb4b19a86a6cd0800000000000000
+      internalID: -2564121962317353076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Laser1_003
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aab2fa41f3ebcf30800000000000000
+      internalID: 4597018470145768097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Laser1_004
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 525a8ef902466f3d0800000000000000
+      internalID: -3173238796151380699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Laser1_005
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5407160a36da72ce0800000000000000
+      internalID: -1429983713262735291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Laser1_006
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9108e2a5677b0be00800000000000000
+      internalID: 1058547631379087385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Laser1_007
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5d221b161f37e810800000000000000
+      internalID: 1794472340706438493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Laser1_008
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7eaa023c1423b9cb0800000000000000
+      internalID: -4856232515160986905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Laser1_009
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c0f8a73a25d2e8e0800000000000000
+      internalID: -1665534534874500924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Laser1_010
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07b1d4aaf47cba950800000000000000
+      internalID: 6461477235366632304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Laser1_011
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e489f0578b41edb40800000000000000
+      internalID: 5466829780144855118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Laser1_012
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 147782180ec77a100800000000000000
+      internalID: 119201218830038849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Laser1_013
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5df899ab24a392f80800000000000000
+      internalID: -8130903593967841323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Laser1_014
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f7542d76cc10c5c0800000000000000
+      internalID: -4197323213880666119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Laser1_015
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14eddb2d0a7dc8a20800000000000000
+      internalID: 3066062532062862913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Laser1_016
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b501a2aafa0f1f30800000000000000
+      internalID: 4548366220254053816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Laser1_017
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de56c0c849c0f2bc0800000000000000
+      internalID: -3805809327960463891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Laser1_018
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a2f88b3c01bf69d0800000000000000
+      internalID: -2778807778967752030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Laser1_019
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db47176ff1c7a9c60800000000000000
+      internalID: 7825703779230119101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Laser1_020
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96d388240d5674b80800000000000000
+      internalID: -8410641833947284119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Laser1_021
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f91a5d0226c559c0800000000000000
+      internalID: -3939024449510434319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Laser1_022
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c870cf4452bb34290800000000000000
+      internalID: -7907270751986907252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Laser1_023
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6587eede59c23fb20800000000000000
+      internalID: 3166923985425168470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Laser1_024
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4c89c0ad3be379b0800000000000000
+      internalID: -5083460904448062387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Laser1_0: -2703148418061261845
+      Laser1_000: -6699549288567722474
+      Laser1_001: 3825243929686216289
+      Laser1_002: -2564121962317353076
+      Laser1_003: 4597018470145768097
+      Laser1_004: -3173238796151380699
+      Laser1_005: -1429983713262735291
+      Laser1_006: 1058547631379087385
+      Laser1_007: 1794472340706438493
+      Laser1_008: -4856232515160986905
+      Laser1_009: -1665534534874500924
+      Laser1_010: 6461477235366632304
+      Laser1_011: 5466829780144855118
+      Laser1_012: 119201218830038849
+      Laser1_013: -8130903593967841323
+      Laser1_014: -4197323213880666119
+      Laser1_015: 3066062532062862913
+      Laser1_016: 4548366220254053816
+      Laser1_017: -3805809327960463891
+      Laser1_018: -2778807778967752030
+      Laser1_019: 7825703779230119101
+      Laser1_020: -8410641833947284119
+      Laser1_021: -3939024449510434319
+      Laser1_022: -7907270751986907252
+      Laser1_023: 3166923985425168470
+      Laser1_024: -5083460904448062387
+      Laser1_1: 1841460403595705446
+      Laser1_10: -2113979610513998922
+      Laser1_11: 3899366120845628315
+      Laser1_12: 435563556675522457
+      Laser1_13: -1383929552020987903
+      Laser1_14: 8868491550939306730
+      Laser1_15: -4941186286440838362
+      Laser1_16: 4909028206850711243
+      Laser1_17: -5710068879545656493
+      Laser1_18: -476039426776383846
+      Laser1_19: -72324557141624207
+      Laser1_2: -6320838398567329547
+      Laser1_20: -3603187971559441120
+      Laser1_21: 6604116803146724643
+      Laser1_22: 8240948431645033442
+      Laser1_23: -7186843903774912490
+      Laser1_24: -7726361204596946215
+      Laser1_25: -3204017975525196207
+      Laser1_26: 8148189882495594648
+      Laser1_27: -6249729176305067195
+      Laser1_28: -1005557979608974566
+      Laser1_29: -2170508329248652343
+      Laser1_3: 8360792535817978746
+      Laser1_4: -3761887567809245158
+      Laser1_5: 8919724863171860947
+      Laser1_6: 7279326929623259704
+      Laser1_7: 8182958400490674177
+      Laser1_8: 4764079600534073304
+      Laser1_9: 4346145379691134102
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

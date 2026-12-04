@@ -16,6 +16,31 @@ namespace Roguelike.Core
     {
         [SerializeField] private RunManager runManager;
 
+        private const float PausePlateLeft = 0.158f;
+        private const float PausePlateRight = 0.846f;
+        private const float PausePlate1Top = 0.148f;
+        private const float PausePlate1Bottom = 0.313f;
+        private const float PausePlate2Top = 0.374f;
+        private const float PausePlate2Bottom = 0.557f;
+        private const float PausePlate3Top = 0.617f;
+        private const float PausePlate3Bottom = 0.800f;
+
+        private static Texture2D _panelTexture;
+        private static bool _panelTextureSearched;
+
+        private static Texture2D PausePanelTexture
+        {
+            get
+            {
+                if (!_panelTextureSearched)
+                {
+                    _panelTextureSearched = true;
+                    _panelTexture = Resources.Load<Texture2D>("UI/HUD/pause_panel");
+                }
+                return _panelTexture;
+            }
+        }
+
         private bool _paused;
         private bool _musicDragging;
         private bool _sfxDragging;
@@ -63,113 +88,126 @@ namespace Roguelike.Core
 
             UiTheme.DrawDim();
 
-            float width = Mathf.Min(470f, Screen.width - 60f);
-            float height = 344f;
+            Texture2D art = PausePanelTexture;
+            float aspect = art != null ? art.width / (float)art.height : 0.87f;
+            const float topBarHeight = 58f;
+            float maxWidth = Mathf.Min(680f, Screen.width - 60f);
+            float maxHeight = Screen.height - topBarHeight - 24f;
+            float height = Mathf.Min(maxHeight, maxWidth / aspect);
+            float width = height * aspect;
             var panel = new Rect(
                 (Screen.width - width) * 0.5f,
-                Mathf.Max(52f, (Screen.height - height) * 0.5f),
+                Mathf.Max(topBarHeight + 8f, (Screen.height - height) * 0.5f),
                 width,
                 height);
 
-            UiTheme.DrawPanel(panel, UiTheme.Gold, false);
+            if (art != null)
+                GUI.DrawTexture(panel, art, ScaleMode.StretchToFill, true);
+            else
+                UiTheme.DrawPanel(panel, UiTheme.Gold, false);
 
             UiTheme.DrawLabelShadow(
-                new Rect(panel.x + 24f, panel.y + 12f, panel.width - 48f, 32f),
+                new Rect(panel.x + panel.width * 0.12f, panel.y + panel.height * 0.075f,
+                    panel.width * 0.76f, panel.height * 0.065f),
                 "暂 停",
-                UiTheme.TitleCenter,
+                UiTheme.FloorTitle,
                 UiTheme.GoldBright);
 
-            UiTheme.DrawLabelShadow(
-                new Rect(panel.x + 24f, panel.y + 42f, panel.width - 48f, 18f),
-                "地牢的回声暂时沉寂",
-                UiTheme.Center,
-                UiTheme.Muted);
+            Rect plate1 = GetPlateRect(panel, PausePlate1Top, PausePlate1Bottom);
+            Rect plate2 = GetPlateRect(panel, PausePlate2Top, PausePlate2Bottom);
+            Rect plate3 = GetPlateRect(panel, PausePlate3Top, PausePlate3Bottom);
 
-            UiTheme.DrawDivider(new Rect(panel.x + 26f, panel.y + 64f, panel.width - 52f, 1f));
+            if (DrawPlateButton(plate1, "继续游戏  Esc", true))
+                SetPaused(false);
 
-            float row1 = panel.y + 82f;
-            float row2 = panel.y + 130f;
-            float sliderX = panel.x + 176f;
-            float sliderWidth = panel.width - 260f;
+            DrawAudioRow(plate2, 0.24f, "音乐音量", AudioService.MusicVolume, UiTheme.Gold,
+                ref _musicDragging, AudioService.SetMusicVolume);
+            DrawAudioRow(plate2, 0.62f, "音效音量", AudioService.SfxVolume, UiTheme.Shield,
+                ref _sfxDragging, AudioService.SetSfxVolume);
 
-            DrawVolumeRow(
-                panel,
-                row1,
-                "音乐音量",
-                AudioService.MusicVolume,
-                sliderX,
-                sliderWidth,
-                ref _musicDragging,
-                UiTheme.Gold,
-                value => AudioService.SetMusicVolume(value));
-
-            DrawVolumeRow(
-                panel,
-                row2,
-                "音效音量",
-                AudioService.SfxVolume,
-                sliderX,
-                sliderWidth,
-                ref _sfxDragging,
-                UiTheme.Shield,
-                value => AudioService.SetSfxVolume(value));
-
-            UiTheme.DrawDivider(new Rect(panel.x + 26f, panel.y + 164f, panel.width - 52f, 1f));
-
-            if (UiTheme.DrawButton(
-                    new Rect(panel.center.x - 132f, panel.y + 180f, 264f, 40f),
-                    "保存并返回主页",
-                    false,
-                    false,
-                    15))
+            if (DrawPlateButton(plate3, "保存并返回主页", false, plate3.height * 0.045f))
             {
                 SetPaused(false);
                 if (runManager != null && !runManager.SuspendRunToMainMenu())
                     SetPaused(true);
             }
 
-            if (UiTheme.DrawButton(
-                    new Rect(panel.center.x - 88f, panel.y + 232f, 176f, 38f),
-                    "继续游戏  Esc",
-                    true,
-                    false,
-                    15))
-            {
-                SetPaused(false);
-            }
-
-            UiTheme.DrawLabelShadow(
-                new Rect(panel.x + 24f, panel.yMax - 36f, panel.width - 48f, 20f),
-                "返回主页会保存当前进度，可从主页面继续",
-                UiTheme.Small,
-                UiTheme.Muted);
         }
 
-        private static void DrawVolumeRow(
-            Rect panel,
-            float y,
+        private static Rect GetPlateRect(Rect panel, float top, float bottom)
+        {
+            return new Rect(
+                panel.x + panel.width * PausePlateLeft,
+                panel.y + panel.height * top,
+                panel.width * (PausePlateRight - PausePlateLeft),
+                panel.height * (bottom - top));
+        }
+
+        private static bool DrawPlateButton(Rect plate, string label, bool primary, float labelOffsetY = 0f)
+        {
+            float press;
+            Rect draw = UiTheme.AnimateButton(plate, label, out press, true);
+            float inset = Mathf.Clamp(draw.height * 0.1f, 4f, 10f);
+            var inner = new Rect(
+                draw.x + inset,
+                draw.y + inset,
+                draw.width - inset * 2f,
+                draw.height - inset * 2f);
+
+            bool hovered = plate.Contains(Event.current.mousePosition);
+            if (hovered || press > 0.02f)
+            {
+                UiTheme.Fill(inner, new Color(1f, 0.82f, 0.35f, 0.08f + press * 0.08f));
+                UiTheme.DrawOutline(inner, primary ? UiTheme.GoldBright : UiTheme.Gold, 1f);
+            }
+
+            if (press > 0f)
+                UiTheme.Fill(inner, new Color(0f, 0f, 0f, press * 0.22f));
+
+            var labelRect = new Rect(draw.x, draw.y + labelOffsetY, draw.width, draw.height);
+            UiTheme.DrawLabelShadow(
+                labelRect,
+                label,
+                primary ? UiTheme.TitleCenter : UiTheme.FloorTitle,
+                primary ? UiTheme.GoldBright : UiTheme.Text);
+
+            return GUI.Button(plate, GUIContent.none, GUIStyle.none);
+        }
+
+        private static void DrawAudioRow(
+            Rect plate,
+            float yRatio,
             string label,
             float value,
-            float sliderX,
-            float sliderWidth,
-            ref bool dragging,
             Color fill,
+            ref bool dragging,
             System.Action<float> apply)
         {
+            float rowY = plate.y + plate.height * yRatio;
+            float rowH = plate.height * 0.26f;
+            float labelW = plate.width * 0.26f;
+            float sliderX = plate.x + plate.width * 0.35f;
+            float sliderW = plate.width * 0.40f;
+            float percentW = plate.width * 0.14f;
+
             UiTheme.DrawLabelShadow(
-                new Rect(panel.x + 28f, y, 140f, 22f),
+                new Rect(plate.x + plate.width * 0.07f, rowY, labelW, rowH),
                 label,
-                UiTheme.Body,
+                UiTheme.Small,
                 UiTheme.Text);
 
-            var slider = new Rect(sliderX, y + 2f, sliderWidth, 20f);
+            var slider = new Rect(
+                sliderX,
+                rowY + rowH * 0.25f,
+                sliderW,
+                Mathf.Clamp(rowH * 0.5f, 10f, 18f));
             float next = DrawVolumeSlider(slider, value, ref dragging, fill);
             if (!Mathf.Approximately(next, value)) apply(next);
 
             UiTheme.DrawLabelShadow(
-                new Rect(panel.x + panel.width - 58f, y, 42f, 22f),
+                new Rect(plate.xMax - plate.width * 0.09f - percentW, rowY, percentW, rowH),
                 $"{Mathf.RoundToInt(next * 100f)}%",
-                UiTheme.Small,
+                UiTheme.Tiny,
                 UiTheme.GoldBright);
         }
 

@@ -714,7 +714,7 @@ namespace Roguelike.Core
         }
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-        /// <summary>调试：直接跳到指定楼层，默认补满全部道具。</summary>
+        /// <summary>调试：直接跳到指定楼层的 Boss 房，默认补满全部道具。</summary>
         public void DebugJumpToFloor(int floor, bool grantAllItems = true)
         {
             if (_state != RunState.Playing) return;
@@ -745,15 +745,22 @@ namespace Roguelike.Core
 
             if (tracker != null && builder != null && builder.Data != null)
             {
-                RoomView start = builder.GetRoom(builder.Data.Start.Grid);
-                tracker.TeleportTo(start);
+                // 直接落在 Boss 房：触发 RoomChanged → 锁门并激活 Boss。
+                // 落点抬高 2u，避免出生时就压在 Boss 的碰撞体上。
+                RoomNode node = builder.Data.Boss != null ? builder.Data.Boss : builder.Data.Start;
+                RoomView targetRoom = builder.GetRoom(node.Grid);
+                if (targetRoom != null)
+                {
+                    Vector2 spawn = targetRoom.InteriorRect.center + Vector2.up * 1f;
+                    tracker.TeleportTo(targetRoom, spawn);
 
-                if (roomCamera != null) roomCamera.SnapTo(start);
+                    if (roomCamera != null) roomCamera.SnapTo(targetRoom);
+                }
             }
 
             if (grantAllItems) GrantAllItems();
 
-            Debug.Log($"[Run] 调试跳转到第 {currentFloor} 层（{CurrentThemeName}）");
+            Debug.Log($"[Run] 调试跳转到第 {currentFloor} 层 Boss 房（{CurrentThemeName}）");
         }
 
         private void GrantAllItems()
@@ -824,33 +831,74 @@ namespace Roguelike.Core
             Debug.Log($"[Run] 已重开，新种子 {(builder != null ? builder.Seed : 0)}，道具{(keepItems ? "已继承" : "已清空")}");
         }
 
+        private static Texture2D _victoryPanelTexture;
+        private static Texture2D _defeatPanelTexture;
+        private static Texture2D _resultCoinTexture;
+        private static bool _resultArtSearched;
+
+        private static void EnsureResultArt()
+        {
+            if (_resultArtSearched) return;
+            _resultArtSearched = true;
+            _victoryPanelTexture = Resources.Load<Texture2D>("UI/Result/victory_panel");
+            _defeatPanelTexture = Resources.Load<Texture2D>("UI/Result/defeat_panel");
+            _resultCoinTexture = Resources.Load<Texture2D>("UI/HUD/icons/icon_coin");
+        }
+
         private void OnGUI()
         {
             if (_state == RunState.Playing || _state == RunState.MainMenu) return;
 
             UiTheme.DrawDim();
+            EnsureResultArt();
 
             float cx = Screen.width * 0.5f;
-            float cy = Screen.height * 0.5f;
             bool victory = _state == RunState.Victory;
-            var panel = new Rect(cx - 260f, Mathf.Max(66f, cy - 160f), 520f, 320f);
-            UiTheme.DrawPanel(panel, victory ? UiTheme.Gold : UiTheme.Danger, false);
+            Texture2D art = victory ? _victoryPanelTexture : _defeatPanelTexture;
+
+            float aspect = art != null ? art.width / (float)art.height : 520f / 320f;
+            float width = Mathf.Min(660f, Screen.width - 60f);
+            float height = width / aspect;
+            float maxHeight = Screen.height - 64f;
+            if (height > maxHeight)
+            {
+                height = maxHeight;
+                width = height * aspect;
+            }
+
+            var panel = new Rect(
+                cx - width * 0.5f,
+                Mathf.Max(58f, (Screen.height - height) * 0.5f),
+                width,
+                height);
+
+            if (art != null)
+                GUI.DrawTexture(panel, art, ScaleMode.StretchToFill, true);
+            else
+                UiTheme.DrawPanel(panel, victory ? UiTheme.Gold : UiTheme.Danger, false);
+
+            float innerX = panel.x + panel.width * 0.10f;
+            float innerW = panel.width * 0.80f;
 
             string title = victory ? "通 关" : "你 死 了";
             Color titleColor = victory ? UiTheme.GoldBright : UiTheme.Danger;
             UiTheme.DrawLabelShadow(
-                new Rect(panel.x + 24f, panel.y + 24f, panel.width - 48f, 42f),
+                new Rect(innerX, panel.y + panel.height * 0.275f, innerW, panel.height * 0.09f),
                 title,
                 UiTheme.TitleCenter,
                 titleColor);
 
             UiTheme.DrawLabelShadow(
-                new Rect(panel.x + 24f, panel.y + 68f, panel.width - 48f, 16f),
+                new Rect(innerX, panel.y + panel.height * 0.365f, innerW, panel.height * 0.04f),
                 victory ? "RUN COMPLETE" : "YOU DIED",
                 UiTheme.Tiny,
                 UiTheme.Muted);
 
-            UiTheme.DrawDivider(new Rect(panel.x + 30f, panel.y + 94f, panel.width - 60f, 1f));
+            UiTheme.DrawDivider(new Rect(
+                panel.x + panel.width * 0.15f,
+                panel.y + panel.height * 0.415f,
+                panel.width * 0.70f,
+                1f));
 
             string body = !victory
                 ? "本局结束"
@@ -858,7 +906,7 @@ namespace Roguelike.Core
                     ? $"你已征服 {maxFloor} 层地牢"
                     : "Boss 已被击败";
             UiTheme.DrawLabelShadow(
-                new Rect(panel.x + 28f, panel.y + 116f, panel.width - 56f, 30f),
+                new Rect(innerX, panel.y + panel.height * 0.44f, innerW, panel.height * 0.07f),
                 body,
                 UiTheme.Center,
                 UiTheme.Text);
@@ -867,24 +915,36 @@ namespace Roguelike.Core
                 ? "已获得的道具与武器将保留到下一局；剩余金币已存入局外金库"
                 : "剩余金币已存入局外金库；返回主页后可开始新的一局";
             UiTheme.DrawLabelShadow(
-                new Rect(panel.x + 28f, panel.y + 152f, panel.width - 56f, 22f),
+                new Rect(innerX, panel.y + panel.height * 0.515f, innerW, panel.height * 0.05f),
                 detail,
                 UiTheme.Center,
                 UiTheme.Muted);
 
-            var coinIconRect = new Rect(panel.x + 36f, panel.y + 187f, 16f, 16f);
-            UiTheme.DrawCoinIcon(coinIconRect);
+            var coinIconRect = new Rect(
+                panel.x + panel.width * 0.20f,
+                panel.y + panel.height * 0.585f,
+                18f,
+                18f);
+            if (_resultCoinTexture != null)
+                GUI.DrawTexture(coinIconRect, _resultCoinTexture, ScaleMode.ScaleToFit, true);
+            else
+                UiTheme.DrawCoinIcon(coinIconRect);
             UiTheme.DrawLabelShadow(
-                new Rect(coinIconRect.x + 24f, panel.y + 183f, panel.width - 100f, 24f),
+                new Rect(coinIconRect.x + 24f, coinIconRect.y - 4f, panel.width * 0.58f, 24f),
                 $"带出金币 +{_lastBankedCoins}  ·  局外金库 {_lastBankedTotal}",
                 UiTheme.Small,
                 UiTheme.GoldBright);
 
-            if (UiTheme.DrawButton(
-                    new Rect(panel.center.x - 110f, panel.yMax - 64f, 220f, 42f),
+            float buttonHeight = panel.height * 0.16f;
+            float buttonWidth = buttonHeight * 2.67f;
+            if (UiTheme.DrawArtButton(
+                    new Rect(
+                        panel.center.x - buttonWidth * 0.5f,
+                        panel.y + panel.height * 0.695f,
+                        buttonWidth,
+                        buttonHeight),
                     "返回主页面",
                     true,
-                    false,
                     16))
             {
                 ReturnToMainMenuFromResults();

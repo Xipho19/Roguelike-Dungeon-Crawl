@@ -42,6 +42,14 @@ namespace Roguelike.Visual
         private bool _directional;
         private int _facingDirection; // 0 下 / 1 侧 / 2 上
 
+        // 单次动作动画（Boss 攻击/施法）：优先于 idle/run，播完自动回到行走循环。
+        private Sprite[] _actionFrames;
+        private float _actionFps = 12f;
+        private bool _actionLoop;
+        private bool _actionActive;
+        private int _actionFrame;
+        private float _actionTimer;
+
         private Sprite[] CurrentFrames
         {
             get
@@ -77,6 +85,8 @@ namespace Roguelike.Visual
             _frame = 0;
             _timer = 0f;
             _initialized = false;
+            _actionActive = false;
+            _actionFrames = null;
             ApplyFrame();
         }
 
@@ -104,8 +114,37 @@ namespace Roguelike.Visual
             _frame = 0;
             _timer = 0f;
             _initialized = false;
+            _actionActive = false;
+            _actionFrames = null;
             ApplyFrame();
         }
+
+        /// <summary>覆盖 idle/run 的播放速度；0 表示保持原值。</summary>
+        public void SetFrameRates(float idle, float run)
+        {
+            if (idle > 0f) idleFps = idle;
+            if (run > 0f) runFps = run;
+        }
+
+        /// <summary>
+        /// 播放一段单次动作动画（Boss 攻击、施法），播完自动回到 idle/run。
+        /// </summary>
+        public void PlayAction(Sprite[] frames, float fps, bool loop = false)
+        {
+            if (frames == null || frames.Length == 0) return;
+
+            _actionFrames = frames;
+            _actionFps = Mathf.Max(0.01f, fps);
+            _actionLoop = loop;
+            _actionActive = true;
+            _actionFrame = 0;
+            _actionTimer = 0f;
+
+            if (_renderer == null) _renderer = GetComponentInChildren<SpriteRenderer>();
+            if (_renderer != null) _renderer.sprite = frames[0];
+        }
+
+        public bool IsPlayingAction => _actionActive;
 
         private void Awake()
         {
@@ -127,12 +166,21 @@ namespace Roguelike.Visual
             _frame = 0;
             _timer = 0f;
             _initialized = false;
+            _actionActive = false;
+            _actionFrames = null;
             ApplyFrame();
         }
 
         private void Update()
         {
             if (_renderer == null) return;
+
+            if (_actionActive)
+            {
+                UpdateAction();
+                return;
+            }
+
             if (idleFrames == null || idleFrames.Length == 0) return;
 
             bool running = (_directional
@@ -170,6 +218,42 @@ namespace Roguelike.Visual
                 _timer = 0f;
             }
 
+            UpdateFacing();
+        }
+
+        private void UpdateAction()
+        {
+            if (_actionFrames == null || _actionFrames.Length == 0)
+            {
+                _actionActive = false;
+                _initialized = false;
+                return;
+            }
+
+            _actionTimer += Time.deltaTime * _actionFps;
+            while (_actionTimer >= 1f)
+            {
+                _actionTimer -= 1f;
+                _actionFrame++;
+
+                if (_actionFrame < _actionFrames.Length) continue;
+
+                if (_actionLoop)
+                {
+                    _actionFrame = 0;
+                    continue;
+                }
+
+                // 单次动画结束：停在最后一帧，下一帧回到 idle/run。
+                _actionFrame = _actionFrames.Length - 1;
+                _actionActive = false;
+                _initialized = false;
+                _renderer.sprite = _actionFrames[_actionFrame];
+                return;
+            }
+
+            _actionFrame = Mathf.Clamp(_actionFrame, 0, _actionFrames.Length - 1);
+            _renderer.sprite = _actionFrames[_actionFrame];
             UpdateFacing();
         }
 

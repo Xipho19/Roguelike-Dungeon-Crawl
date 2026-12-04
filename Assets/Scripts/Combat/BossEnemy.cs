@@ -13,27 +13,28 @@ namespace Roguelike.Combat
         Chase,
         RadialWindup,
         SpiralFiring,
-        ChargeWindup,
-        Charging,
+        MeleeWindup,
+        TrinityStrike,
         SlamWindup,
         SummonWindup,
         VolleyWindup,
+        LightningCast,
         HomingWindup,
         BlinkWindup,
     }
 
     /// <summary>
-    /// Boss 基类：按楼层主题切换形象，并拥有三套不同的攻击风格。
+    /// Boss 基类：按楼层主题切换形象，并拥有六种自带动画攻击。
     ///
-    /// 地牢 Ogre：三连冲锋 + 震地重击（近身压制）
-    /// 墓穴 Big Zombie：召唤骷髅 + 腐蚀弹幕（人海与远程）
-    /// 黄金城 Big Demon：螺旋弹幕 + 追踪火球（高密度弹幕）
-    /// 下水道 Sewer Troll：额外冲锋 + 震地毒液环
-    /// 遗迹 Ruins Golem：震地重击 + 石弹扇形弹
-    /// 黑曜 Obsidian King：暗紫弹幕 + 额外追踪球
+    /// 地牢炎鞭刑吏·莫尔甘：鞭刃横扫（播放自带攻击动画）
+    /// 墓穴雷葬蜂皇·瓦兹兰：双段雷击（雷电压制）
+    /// 黄金城金斧断魂·巴尔：黄金裂空斩（自带攻击动画）
+    /// 下水道凝冰之息·维瑟拉：冰晶爆发（自带攻击动画）
+    /// 遗迹刀狱机神·奥古斯：回旋双刃（自带攻击动画）
+    /// 黑曜终焉黑翼·涅赫洛斯：三翼裁决（自带攻击动画）
     ///
     /// 所有 Boss 共用：追击、接触伤害、50% 血量进入二阶段、楼层成长。
-    /// 最终层黑曜君王额外拥有 66% / 33% 两个转阶段点、第三阶段与专属连招。
+    /// 最终层终焉黑翼·涅赫洛斯额外拥有 66% / 33% 两个转阶段点与第三阶段。
     /// </summary>
     public sealed class BossEnemy : Enemy
     {
@@ -45,9 +46,6 @@ namespace Roguelike.Combat
         [Header("通用节奏")]
         [SerializeField] private float chaseDuration = 2f;
         [SerializeField] private float radialWindup = 0.5f;
-        [SerializeField] private float chargeWindup = 0.6f;
-        [SerializeField] private float chargeDuration = 0.5f;
-        [SerializeField] private float chargeSpeed = 11f;
         [SerializeField] private float projectileSpeed = 5f;
         [SerializeField] private float projectileLifetime = 4f;
 
@@ -59,12 +57,49 @@ namespace Roguelike.Combat
 
         public int CurrentAttackDamage => _attackDamage;
 
-        [Header("Ogre：蛮力冲锋")]
-        [Tooltip("一次技能连续冲锋的次数")]
-        [SerializeField] private int ogreChargeCount = 3;
+        [Header("刀狱机神·奥古斯：回旋双刃")]
+        [Tooltip("第一段回旋在攻击动画中的时间比例")]
+        [SerializeField, Range(0.05f, 0.9f)] private float ruinFirstHitRatio = 0.37f;
 
-        [Tooltip("连续冲锋之间的短暂停顿")]
-        [SerializeField] private float ogreChargePause = 0.18f;
+        [Tooltip("第二段遗迹风暴在攻击动画中的时间比例")]
+        [SerializeField, Range(0.1f, 0.98f)] private float ruinSecondHitRatio = 0.86f;
+
+        [SerializeField] private float ruinFirstRadius = 3.2f;
+        [SerializeField] private float ruinSecondRadius = 4.4f;
+
+        [Header("终焉黑翼·涅赫洛斯：三翼裁决")]
+        [Tooltip("第一段三翼斩击在攻击动画中的时间比例")]
+        [SerializeField, Range(0.05f, 0.9f)] private float trinityFirstHitRatio = 0.28f;
+
+        [Tooltip("第二段冰晶柱在攻击动画中的时间比例")]
+        [SerializeField, Range(0.1f, 0.98f)] private float trinitySecondHitRatio = 0.42f;
+
+        [Tooltip("第三段深渊裂地在攻击动画中的时间比例")]
+        [SerializeField, Range(0.15f, 0.99f)] private float trinityThirdHitRatio = 0.65f;
+
+        [SerializeField] private float trinityWingRadius = 3.2f;
+        [SerializeField] private float trinityColumnRadius = 3.8f;
+        [SerializeField] private float trinityEruptionRadius = 4.6f;
+
+        [Header("凝冰之息·维瑟拉：冰晶爆发")]
+        [Tooltip("第一段冰晶在攻击动画中的时间比例")]
+        [SerializeField, Range(0.05f, 0.9f)] private float frostFirstHitRatio = 0.34f;
+
+        [Tooltip("第二段寒霜爆发在攻击动画中的时间比例")]
+        [SerializeField, Range(0.1f, 0.98f)] private float frostSecondHitRatio = 0.65f;
+
+        [SerializeField] private float frostStrikeRadius = 3.0f;
+        [SerializeField] private float frostBurstRadius = 4.2f;
+
+        [Header("炎鞭刑吏·莫尔甘：鞭刃横扫")]
+        [Tooltip("近身鞭击的伤害半径")]
+        [SerializeField] private float whipRadius = 3.0f;
+
+        [Tooltip("第一段鞭击（第一次星爆）造成伤害的时刻占整段攻击动画的比例")]
+        [SerializeField, Range(0.05f, 0.9f)] private float whipFirstHitRatio = 0.33f;
+
+        [Tooltip("第二段鞭击（第二次星爆）造成伤害的时刻占整段攻击动画的比例")]
+        [SerializeField, Range(0.1f, 0.95f)] private float whipHitRatio = 0.58f;
 
         [SerializeField] private float slamWindup = 0.8f;
         [SerializeField] private float slamRadius = 2.8f;
@@ -75,10 +110,34 @@ namespace Roguelike.Combat
         [SerializeField] private int summonCount = 2;
         [SerializeField] private int maxSummons = 4;
         [SerializeField] private float summonWindup = 0.7f;
+
+        [Header("雷葬蜂皇·瓦兹兰：双段雷击")]
+        [Tooltip("第一段雷击在攻击动画中的时间比例（约第 8/35 帧）")]
+        [SerializeField, Range(0.05f, 0.9f)] private float firstStrikeRatio = 0.23f;
+
+        [Tooltip("第二段雷击在攻击动画中的时间比例（约第 24/35 帧）")]
+        [SerializeField, Range(0.1f, 0.98f)] private float secondStrikeRatio = 0.69f;
+
+        [Tooltip("第一段近身雷击的伤害半径")]
+        [SerializeField] private float lightningFirstRadius = 3.2f;
+
+        [Tooltip("第二段雷暴的伤害半径")]
+        [SerializeField] private float lightningSecondRadius = 4.4f;
+
         [SerializeField] private int volleyCount = 5;
         [SerializeField] private float volleySpread = 50f;
         [SerializeField] private float volleySpeed = 4.5f;
         [SerializeField] private Color zombieProjectileTint = new Color(0.55f, 1f, 0.55f, 1f);
+
+        [Header("金斧断魂·巴尔：黄金裂空斩")]
+        [Tooltip("第一段斩击在攻击动画中的时间比例")]
+        [SerializeField, Range(0.05f, 0.9f)] private float goldenFirstHitRatio = 0.32f;
+
+        [Tooltip("第二段金焰旋风在攻击动画中的时间比例")]
+        [SerializeField, Range(0.1f, 0.98f)] private float goldenSecondHitRatio = 0.82f;
+
+        [SerializeField] private float goldenStrikeRadius = 3.0f;
+        [SerializeField] private float goldenCycloneRadius = 4.2f;
 
         [Header("Big Demon：黄金城弹幕")]
         [SerializeField] private int spiralWaves = 3;
@@ -105,11 +164,6 @@ namespace Roguelike.Combat
 
         [SerializeField] private float maxProjectileSpeedBonus = 0.15f;
 
-        [Tooltip("每层冲锋速度成长比例")]
-        [SerializeField] private float chargeSpeedGrowthPerFloor = 0.03f;
-
-        [SerializeField] private float maxChargeSpeedBonus = 0.12f;
-
         [Header("Boss 形象")]
         [SerializeField] private Sprite[] ogreIdleFrames;
         [SerializeField] private Sprite[] ogreRunFrames;
@@ -131,7 +185,6 @@ namespace Roguelike.Combat
         private readonly List<Enemy> _summons = new List<Enemy>();
 
         private static readonly Color FinalBossTint = new Color(0.68f, 0.4f, 1f, 1f);
-        private static readonly Color OgreShockwaveTint = new Color(1f, 0.62f, 0.22f, 1f);
         private static readonly Color GolemShockwaveTint = new Color(0.7f, 0.8f, 1f, 1f);
 
         private BossState _state = BossState.Intro;
@@ -142,12 +195,20 @@ namespace Roguelike.Combat
         private bool _phase3;
         private bool _isFinalBoss;
         private int _attackCounter;
-        private Vector2 _chargeDirection;
-        private int _chargesLeft;
+        private float _actionHitTimer;
+        private bool _actionHitPending;
+        private float _firstStrikeTimer;
+        private bool _firstStrikePending;
+        private float _secondStrikeTimer;
+        private bool _secondStrikePending;
+        private float _thirdStrikeTimer;
+        private bool _thirdStrikePending;
         private int _spiralWavesLeft;
         private int _spiralIndex;
         private float _spiralTimer;
         private int _floorIndex = 1;
+        private int _whipHitGroup;
+        private static int _nextHitGroup = 1;
 
         public BossState CurrentState => _state;
         public bool IsPhase2 => _phase2;
@@ -167,12 +228,12 @@ namespace Roguelike.Combat
 
                 switch (_archetype)
                 {
-                    case FloorBossVisual.Ogre: return "蓝晶雏龙";
-                    case FloorBossVisual.BigZombie: return "死亡骑士";
-                    case FloorBossVisual.BigDemon: return "赤金狮蝎";
-                    case FloorBossVisual.SewerTroll: return "瘟疫鼠王";
-                    case FloorBossVisual.RuinsGolem: return "深蓝守望者";
-                    case FloorBossVisual.ObsidianKing: return "深渊魔君";
+                    case FloorBossVisual.Ogre: return "炎鞭刑吏·莫尔甘";
+                    case FloorBossVisual.BigZombie: return "雷葬蜂皇·瓦兹兰";
+                    case FloorBossVisual.BigDemon: return "金斧断魂·巴尔";
+                    case FloorBossVisual.SewerTroll: return "凝冰之息·维瑟拉";
+                    case FloorBossVisual.RuinsGolem: return "刀狱机神·奥古斯";
+                    case FloorBossVisual.ObsidianKing: return "终焉黑翼·涅赫洛斯";
                     default: return "地牢 Boss";
                 }
             }
@@ -186,15 +247,15 @@ namespace Roguelike.Combat
                     !string.IsNullOrEmpty(_visualDefinition.subtitle))
                     return _visualDefinition.subtitle;
 
-                if (_isFinalBoss) return "黑曜王座的主人 · 最终试炼";
+                if (_isFinalBoss) return "三翼裁决与深渊裂地";
                 switch (_archetype)
                 {
-                    case FloorBossVisual.Ogre: return "蛮力与震地";
-                    case FloorBossVisual.BigZombie: return "亡者军团与腐蚀";
-                    case FloorBossVisual.BigDemon: return "螺旋弹幕与追踪火球";
-                    case FloorBossVisual.SewerTroll: return "毒沼与连续冲锋";
-                    case FloorBossVisual.RuinsGolem: return "石甲与落石";
-                    case FloorBossVisual.ObsidianKing: return "黑曜王座的主人";
+                    case FloorBossVisual.Ogre: return "魔焰鞭刃与爆炎";
+                    case FloorBossVisual.BigZombie: return "冰雷法阵与雷光";
+                    case FloorBossVisual.BigDemon: return "黄金裂空斩与金焰旋风";
+                    case FloorBossVisual.SewerTroll: return "冰晶风暴与寒霜爆发";
+                    case FloorBossVisual.RuinsGolem: return "回旋双刃与遗迹风暴";
+                    case FloorBossVisual.ObsidianKing: return "三翼裁决与深渊裂地";
                     default: return string.Empty;
                 }
             }
@@ -259,6 +320,7 @@ namespace Roguelike.Combat
                     definition.runSide,
                     definition.idleUp,
                     definition.runUp);
+                _animator.SetFrameRates(definition.idleFps, definition.runFps);
                 return;
             }
 
@@ -313,17 +375,7 @@ namespace Roguelike.Combat
                 0f,
                 Mathf.Max(0f, maxProjectileSpeedBonus));
 
-        private float FloorChargeSpeedScale =>
-            1f + Mathf.Clamp(
-                chargeSpeedGrowthPerFloor * Mathf.Max(0, _floorIndex - 1),
-                0f,
-                Mathf.Max(0f, maxChargeSpeedBonus));
-
-        private float ChargeSpeedNow =>
-            chargeSpeed * (_phase3 ? 1.45f : (_phase2 ? 1.25f : 1f)) * FloorChargeSpeedScale;
-
         private int PhaseBulletBonus => _phase3 ? 4 : (_phase2 ? 2 : 0);
-        private int PhaseChargeBonus => _phase3 ? 2 : (_phase2 ? 1 : 0);
         private int PhaseExtraSummons => _phase3 ? 2 : (_phase2 ? 1 : 0);
         private float PhaseWindupScale => _phase3 ? 0.65f : (_phase2 ? 0.8f : 1f);
 
@@ -368,9 +420,21 @@ namespace Roguelike.Combat
             _phase2 = false;
             _phase3 = false;
             _attackCounter = 0;
-            _chargesLeft = 0;
+            _actionHitPending = false;
+            _actionHitTimer = 0f;
+            ClearLightningStrikes();
             _spiralWavesLeft = 0;
             _summons.Clear();
+        }
+
+        private void ClearLightningStrikes()
+        {
+            _firstStrikePending = false;
+            _secondStrikePending = false;
+            _thirdStrikePending = false;
+            _firstStrikeTimer = 0f;
+            _secondStrikeTimer = 0f;
+            _thirdStrikeTimer = 0f;
         }
 
         protected override void OnCombatStarted()
@@ -380,7 +444,9 @@ namespace Roguelike.Combat
             _state = BossState.Intro;
             _timer = 0.8f;
             _attackCounter = 0;
-            _chargesLeft = 0;
+            _actionHitPending = false;
+            _actionHitTimer = 0f;
+            ClearLightningStrikes();
             _spiralWavesLeft = 0;
             _rb.linearVelocity = Vector2.zero;
 
@@ -432,14 +498,33 @@ namespace Roguelike.Combat
                     UpdateSpiral();
                     break;
 
-                case BossState.ChargeWindup:
+                case BossState.MeleeWindup:
                     _rb.linearVelocity = Vector2.zero;
-                    if (_timer <= 0f) BeginCharge();
+                    if (_actionHitPending)
+                    {
+                        _actionHitTimer -= Time.fixedDeltaTime;
+                        if (_actionHitTimer <= 0f)
+                        {
+                            _actionHitPending = false;
+                            PerformMeleeBurst();
+                        }
+                    }
+                    if (_secondStrikePending)
+                    {
+                        _secondStrikeTimer -= Time.fixedDeltaTime;
+                        if (_secondStrikeTimer <= 0f)
+                        {
+                            _secondStrikePending = false;
+                            PerformSecondBurst();
+                        }
+                    }
+                    if (_timer <= 0f) EnterChase();
                     break;
 
-                case BossState.Charging:
-                    _rb.linearVelocity = _chargeDirection * ChargeSpeedNow;
-                    if (_timer <= 0f) EndChargeStep();
+                case BossState.TrinityStrike:
+                    _rb.linearVelocity = Vector2.zero;
+                    UpdateTrinityStrikes();
+                    if (_timer <= 0f) EnterChase();
                     break;
 
                 case BossState.SlamWindup:
@@ -467,6 +552,12 @@ namespace Roguelike.Combat
                         FireVolley();
                         EnterChase();
                     }
+                    break;
+
+                case BossState.LightningCast:
+                    _rb.linearVelocity = Vector2.zero;
+                    UpdateLightningStrikes();
+                    if (_timer <= 0f) EnterChase();
                     break;
 
                 case BossState.HomingWindup:
@@ -500,8 +591,17 @@ namespace Roguelike.Combat
             Rect interior = Room.InteriorRect;
             Vector2 position = _rb.position;
 
-            float halfWidth = bounds.extents.x;
-            float fullHeight = bounds.size.y;
+            // 攻击动画可能带很大的斩击/火焰特效；有单独配置时按身体尺寸夹紧，
+            // 避免 Boss 因为特效包围盒变大而被推到房间底部。
+            float bodyWidth = _visualDefinition != null && _visualDefinition.clampWidth > 0f
+                ? _visualDefinition.clampWidth
+                : bounds.size.x;
+            float bodyHeight = _visualDefinition != null && _visualDefinition.clampHeight > 0f
+                ? _visualDefinition.clampHeight
+                : bounds.size.y;
+
+            float halfWidth = bodyWidth * 0.5f;
+            float fullHeight = bodyHeight;
             float minX = interior.xMin + halfWidth;
             float maxX = interior.xMax - halfWidth;
             float minY = interior.yMin;
@@ -565,32 +665,37 @@ namespace Roguelike.Combat
             }
         }
 
-        /// <summary>黑曜君王：随阶段增加招式，第三阶段同时使用召唤与闪现。</summary>
+        /// <summary>终焉黑翼·涅赫洛斯：只播放自带的 32 帧三翼裁决。</summary>
         private void ChooseFinalAttack()
         {
-            int phase = CurrentPhase;
-            int cycle = phase >= 3 ? 4 : (phase == 2 ? 3 : 2);
-            int step = (_attackCounter - 1) % cycle;
+            StartTrinityStrike();
+        }
 
-            if (phase == 1)
-            {
-                if (step == 0) StartSpiralWindup();
-                else StartVolleyWindup();
-                return;
-            }
+        /// <summary>三翼裁决：三翼斩击、冰晶柱、深渊裂地三段结算。</summary>
+        private void StartTrinityStrike()
+        {
+            Sprite[] frames = _visualDefinition != null ? _visualDefinition.attackFrames : null;
+            float fps = _visualDefinition != null && _visualDefinition.attackFps > 0f
+                ? _visualDefinition.attackFps
+                : 15f;
+            float duration = frames != null && frames.Length > 0
+                ? frames.Length / fps
+                : 1.6f;
 
-            if (phase == 2)
-            {
-                if (step == 0) StartSpiralWindup();
-                else if (step == 1) StartHomingWindup();
-                else StartBlinkWindup();
-                return;
-            }
+            _state = BossState.TrinityStrike;
+            _timer = duration;
+            _firstStrikePending = true;
+            _secondStrikePending = true;
+            _thirdStrikePending = true;
+            _firstStrikeTimer = duration * trinityFirstHitRatio;
+            _secondStrikeTimer = duration * trinitySecondHitRatio;
+            _thirdStrikeTimer = duration * trinityThirdHitRatio;
+            _actionHitPending = false;
+            _rb.linearVelocity = Vector2.zero;
+            FlashColor(new Color(0.72f, 0.4f, 1f, 1f));
 
-            if (step == 0) StartSpiralWindup();
-            else if (step == 1) StartHomingWindup();
-            else if (step == 2) StartBlinkWindup();
-            else StartSummonWindup();
+            if (_animator != null && frames != null && frames.Length > 0)
+                _animator.PlayAction(frames, fps);
         }
 
         private void StartSpiralWindup()
@@ -636,57 +741,143 @@ namespace Roguelike.Combat
             FlashColor(FinalBossTint);
         }
 
-        // ---------- Ogre：三连冲锋 + 震地重击 ----------
+        // ---------- 地牢莫尔甘：鞭刃横扫；下水道维瑟拉：冰晶爆发 ----------
 
         private void ChooseOgreAttack()
         {
-            if (_attackCounter % 2 == 1)
+            if (_archetype == FloorBossVisual.SewerTroll)
             {
-                int extraCharges = _archetype == FloorBossVisual.SewerTroll ? 1 : 0;
-                _chargesLeft = Mathf.Max(1, ogreChargeCount + extraCharges + PhaseChargeBonus);
-                _state = BossState.ChargeWindup;
-                _timer = chargeWindup;
-                FlashColor(_archetype == FloorBossVisual.SewerTroll
-                    ? new Color(0.5f, 1f, 0.8f, 1f)
-                    : new Color(1f, 0.6f, 0.2f, 1f));
-            }
-            else
-            {
-                _state = BossState.SlamWindup;
-                _timer = slamWindup * PhaseWindupScale;
-                FlashColor(_archetype == FloorBossVisual.SewerTroll
-                    ? new Color(0.5f, 1f, 0.8f, 1f)
-                    : new Color(1f, 0.25f, 0.2f, 1f));
-            }
-        }
-
-        private void BeginCharge()
-        {
-            Vector2 direction = _target != null
-                ? ((Vector2)_target.position - _rb.position).normalized
-                : _chargeDirection;
-
-            if (direction.sqrMagnitude < 0.0001f) direction = Vector2.right;
-
-            _chargeDirection = direction;
-            _state = BossState.Charging;
-            _timer = chargeDuration;
-            _rb.linearVelocity = _chargeDirection * ChargeSpeedNow;
-        }
-
-        private void EndChargeStep()
-        {
-            _chargesLeft--;
-
-            if (_chargesLeft > 0)
-            {
-                _state = BossState.ChargeWindup;
-                _timer = Mathf.Max(0.12f, ogreChargePause);
-                _rb.linearVelocity = Vector2.zero;
+                StartFrostBurst();
                 return;
             }
 
-            EnterChase();
+            // 莫尔甘只使用自带的鞭刃横扫。
+            StartWhipAttack();
+        }
+
+        /// <summary>播放莫尔甘自带的 29 帧鞭刃横扫；两次星爆帧各结算一次近身伤害。</summary>
+        private void StartWhipAttack()
+        {
+            Sprite[] frames = _visualDefinition != null ? _visualDefinition.attackFrames : null;
+            float fps = _visualDefinition != null && _visualDefinition.attackFps > 0f
+                ? _visualDefinition.attackFps
+                : 18f;
+            float duration = frames != null && frames.Length > 0
+                ? frames.Length / fps
+                : 0.8f;
+
+            _state = BossState.MeleeWindup;
+            _timer = duration;
+            _whipHitGroup = _nextHitGroup++;
+            if (_nextHitGroup <= 0) _nextHitGroup = 1;
+            _actionHitPending = true;
+            _actionHitTimer = duration * whipFirstHitRatio;
+            _secondStrikePending = true;
+            _secondStrikeTimer = duration * whipHitRatio;
+            _firstStrikePending = false;
+            _rb.linearVelocity = Vector2.zero;
+            FlashColor(new Color(1f, 0.6f, 0.2f, 1f));
+
+            if (_animator != null && frames != null && frames.Length > 0)
+                _animator.PlayAction(frames, fps);
+        }
+
+        /// <summary>播放维瑟拉自带的 21 帧冰晶爆发，两段寒霜分别结算。</summary>
+        private void StartFrostBurst()
+        {
+            Sprite[] frames = _visualDefinition != null ? _visualDefinition.attackFrames : null;
+            float fps = _visualDefinition != null && _visualDefinition.attackFps > 0f
+                ? _visualDefinition.attackFps
+                : 15f;
+            float duration = frames != null && frames.Length > 0
+                ? frames.Length / fps
+                : 1.1f;
+
+            _state = BossState.MeleeWindup;
+            _timer = duration;
+            _actionHitPending = true;
+            _actionHitTimer = duration * frostFirstHitRatio;
+            _secondStrikePending = true;
+            _secondStrikeTimer = duration * frostSecondHitRatio;
+            _firstStrikePending = false;
+            _rb.linearVelocity = Vector2.zero;
+            FlashColor(new Color(0.55f, 0.9f, 1f, 1f));
+
+            if (_animator != null && frames != null && frames.Length > 0)
+                _animator.PlayAction(frames, fps);
+        }
+
+        private void PerformWhipAttack()
+        {
+            if (_target == null) return;
+
+            float radius = whipRadius + (_phase3 ? 0.8f : (_phase2 ? 0.4f : 0f));
+            PlayerHealth health = _target.GetComponentInParent<PlayerHealth>();
+            if (health != null && Vector2.Distance(_rb.position, _target.position) <= radius)
+                health.TryDamageFromHitGroup(_attackDamage, _whipHitGroup);
+
+            AudioService.Play("explosion", 0.65f);
+            FlashColor(new Color(1f, 0.5f, 0.18f, 1f));
+        }
+
+        private void PerformMeleeBurst()
+        {
+            if (_archetype == FloorBossVisual.BigDemon)
+                PerformGoldenStrike(goldenStrikeRadius);
+            else if (_archetype == FloorBossVisual.SewerTroll)
+                PerformFrostStrike(frostStrikeRadius);
+            else if (_archetype == FloorBossVisual.RuinsGolem)
+                PerformRuinStrike(ruinFirstRadius);
+            else
+                PerformWhipAttack();
+        }
+
+        private void PerformGoldenStrike(float radius)
+        {
+            if (_target == null) return;
+
+            PlayerHealth health = _target.GetComponentInParent<PlayerHealth>();
+            if (health != null && Vector2.Distance(_rb.position, _target.position) <= radius)
+                health.TryDamage(_attackDamage);
+
+            AudioService.Play("explosion", 0.7f);
+            FlashColor(new Color(1f, 0.85f, 0.35f, 1f));
+        }
+
+        private void PerformSecondBurst()
+        {
+            if (_archetype == FloorBossVisual.BigDemon)
+                PerformGoldenStrike(goldenCycloneRadius);
+            else if (_archetype == FloorBossVisual.SewerTroll)
+                PerformFrostStrike(frostBurstRadius);
+            else if (_archetype == FloorBossVisual.RuinsGolem)
+                PerformRuinStrike(ruinSecondRadius);
+            else
+                PerformWhipAttack();
+        }
+
+        private void PerformFrostStrike(float radius)
+        {
+            if (_target == null) return;
+
+            PlayerHealth health = _target.GetComponentInParent<PlayerHealth>();
+            if (health != null && Vector2.Distance(_rb.position, _target.position) <= radius)
+                health.TryDamage(_attackDamage);
+
+            AudioService.Play("explosion", 0.7f);
+            FlashColor(new Color(0.55f, 0.9f, 1f, 1f));
+        }
+
+        private void PerformRuinStrike(float radius)
+        {
+            if (_target == null) return;
+
+            PlayerHealth health = _target.GetComponentInParent<PlayerHealth>();
+            if (health != null && Vector2.Distance(_rb.position, _target.position) <= radius)
+                health.TryDamage(_attackDamage);
+
+            AudioService.Play("explosion", 0.7f);
+            FlashColor(new Color(0.55f, 0.9f, 0.8f, 1f));
         }
 
         private void PerformSlam()
@@ -694,11 +885,9 @@ namespace Roguelike.Combat
             float radius = slamRadius + (_phase3 ? 1f : (_phase2 ? 0.6f : 0f));
             AudioService.Play("explosion", 0.8f);
             ExplosionFlash.Spawn(_rb.position, slamSprite, radius, 0.35f);
-            Color slamFlash = _archetype == FloorBossVisual.SewerTroll
-                ? new Color(0.5f, 1f, 0.8f, 1f)
-                : _archetype == FloorBossVisual.RuinsGolem
-                    ? new Color(0.72f, 0.8f, 1f, 1f)
-                    : new Color(1f, 0.3f, 0.2f, 1f);
+            Color slamFlash = _archetype == FloorBossVisual.RuinsGolem
+                ? new Color(0.72f, 0.8f, 1f, 1f)
+                : new Color(1f, 0.3f, 0.2f, 1f);
             FlashColor(slamFlash);
 
             if (_target == null) return;
@@ -708,21 +897,11 @@ namespace Roguelike.Combat
                 health.TryDamage(_attackDamage);
 
             // 每个 Boss 的震地都有不同后续：
-            // 食人魔向外扩散岩石冲击波，下水道巨魔喷毒液，遗迹守卫甩出石弹环。
+            // 下水道巨魔喷毒液，遗迹守卫甩出石弹环；莫尔甘只保留 cast 动画的火焰爆发。
             if (_isFinalBoss)
             {
                 FireRing(10 + FloorBulletBonus, 0f, FinalBossTint);
                 AudioService.Play("bookFlip2", 0.55f);
-            }
-            else if (_archetype == FloorBossVisual.SewerTroll)
-            {
-                FireRing(6 + FloorBulletBonus, 0f);
-                AudioService.Play("bookFlip2", 0.5f);
-            }
-            else if (_archetype == FloorBossVisual.Ogre)
-            {
-                FireRing(8 + FloorBulletBonus, 0f, OgreShockwaveTint);
-                AudioService.Play("bookFlip2", 0.45f);
             }
             else if (_archetype == FloorBossVisual.RuinsGolem)
             {
@@ -731,44 +910,118 @@ namespace Roguelike.Combat
             }
         }
 
-        // ---------- Ruins Golem：震地重击 + 石弹 ----------
+        // ---------- 刀狱机神·奥古斯：回旋双刃 ----------
 
         private void ChooseGolemAttack()
         {
-            if (_attackCounter % 2 == 1)
-            {
-                _state = BossState.SlamWindup;
-                _timer = slamWindup * PhaseWindupScale;
-                FlashColor(new Color(0.72f, 0.8f, 1f, 1f));
-            }
-            else
-            {
-                _state = BossState.VolleyWindup;
-                _timer = 0.45f;
-                FlashColor(new Color(0.82f, 0.86f, 0.72f, 1f));
-            }
+            StartRuinCleave();
         }
 
-        // ---------- Big Zombie：召唤骷髅 + 腐蚀弹幕 ----------
+        /// <summary>播放奥古斯自带的 40 帧回旋双刃，两段风暴分别结算。</summary>
+        private void StartRuinCleave()
+        {
+            Sprite[] frames = _visualDefinition != null ? _visualDefinition.attackFrames : null;
+            float fps = _visualDefinition != null && _visualDefinition.attackFps > 0f
+                ? _visualDefinition.attackFps
+                : 15f;
+            float duration = frames != null && frames.Length > 0
+                ? frames.Length / fps
+                : 1.8f;
+
+            _state = BossState.MeleeWindup;
+            _timer = duration;
+            _actionHitPending = true;
+            _actionHitTimer = duration * ruinFirstHitRatio;
+            _secondStrikePending = true;
+            _secondStrikeTimer = duration * ruinSecondHitRatio;
+            _firstStrikePending = false;
+            _thirdStrikePending = false;
+            _rb.linearVelocity = Vector2.zero;
+            FlashColor(new Color(0.55f, 0.9f, 0.8f, 1f));
+
+            if (_animator != null && frames != null && frames.Length > 0)
+                _animator.PlayAction(frames, fps);
+        }
+
+        // ---------- 雷葬蜂皇·瓦兹兰：双段雷击 ----------
 
         private void ChooseZombieAttack()
         {
-            if (_attackCounter % 2 == 1 && CanSummon())
+            // 只使用自带的 35 帧双段雷击；不再召唤亡者。
+            if (_visualDefinition != null &&
+                _visualDefinition.attackFrames != null &&
+                _visualDefinition.attackFrames.Length > 0)
             {
-                _state = BossState.SummonWindup;
-                _timer = summonWindup;
-                FlashColor(_archetype == FloorBossVisual.RuinsGolem
-                    ? new Color(0.9f, 0.82f, 0.55f, 1f)
-                    : new Color(0.55f, 1f, 0.55f, 1f));
+                StartLightningCast();
+                return;
             }
-            else
+
+            // 兜底：未配置动作帧时仍使用近身雷暴，不发射弹幕。
+            _state = BossState.LightningCast;
+            _timer = 0.45f;
+            _firstStrikePending = true;
+            _firstStrikeTimer = 0.2f;
+            _secondStrikePending = false;
+            FlashColor(new Color(0.55f, 0.85f, 1f, 1f));
+        }
+
+        /// <summary>播放瓦兹兰自带的 35 帧雷击：两段近身雷暴，不发射弹幕。</summary>
+        private void StartLightningCast()
+        {
+            Sprite[] frames = _visualDefinition != null ? _visualDefinition.attackFrames : null;
+            float fps = _visualDefinition != null && _visualDefinition.attackFps > 0f
+                ? _visualDefinition.attackFps
+                : 15f;
+            float duration = frames != null && frames.Length > 0
+                ? frames.Length / fps
+                : 1.4f;
+
+            _state = BossState.LightningCast;
+            _timer = duration;
+            _firstStrikePending = true;
+            _secondStrikePending = true;
+            _firstStrikeTimer = duration * firstStrikeRatio;
+            _secondStrikeTimer = duration * secondStrikeRatio;
+            _rb.linearVelocity = Vector2.zero;
+            FlashColor(new Color(0.55f, 0.85f, 1f, 1f));
+
+            if (_animator != null && frames != null && frames.Length > 0)
+                _animator.PlayAction(frames, fps);
+        }
+
+        private void UpdateLightningStrikes()
+        {
+            if (_firstStrikePending)
             {
-                _state = BossState.VolleyWindup;
-                _timer = 0.45f;
-                FlashColor(_archetype == FloorBossVisual.RuinsGolem
-                    ? new Color(0.95f, 0.86f, 0.55f, 1f)
-                    : new Color(0.65f, 1f, 0.6f, 1f));
+                _firstStrikeTimer -= Time.fixedDeltaTime;
+                if (_firstStrikeTimer <= 0f)
+                {
+                    _firstStrikePending = false;
+                    PerformLightningBurst(lightningFirstRadius);
+                }
             }
+
+            if (!_secondStrikePending) return;
+
+            _secondStrikeTimer -= Time.fixedDeltaTime;
+            if (_secondStrikeTimer > 0f) return;
+
+            _secondStrikePending = false;
+            PerformLightningBurst(lightningSecondRadius);
+        }
+
+        /// <summary>以 Boss 为中心的近身雷暴，替代原来的扇形/环形弹幕。</summary>
+        private void PerformLightningBurst(float radius)
+        {
+            if (_target != null)
+            {
+                PlayerHealth health = _target.GetComponentInParent<PlayerHealth>();
+                if (health != null && Vector2.Distance(_rb.position, _target.position) <= radius)
+                    health.TryDamage(_attackDamage);
+            }
+
+            AudioService.Play("explosion", 0.75f);
+            FlashColor(new Color(0.55f, 0.85f, 1f, 1f));
         }
 
         private bool CanSummon()
@@ -863,40 +1116,105 @@ namespace Roguelike.Combat
 
                 Color volleyTint = _archetype == FloorBossVisual.RuinsGolem
                     ? new Color(0.72f, 0.78f, 0.9f, 1f)
-                    : zombieProjectileTint;
+                    : _archetype == FloorBossVisual.BigZombie
+                        ? new Color(0.55f, 0.85f, 1f, 1f)
+                        : zombieProjectileTint;
                 bullet.ConfigureVisual(volleyTint, 1.15f);
             }
 
             AudioService.Play("bookFlip2", 0.4f);
         }
 
-        // ---------- Big Demon：螺旋弹幕 + 追踪火球 ----------
+        // ---------- 金斧断魂·巴尔：黄金裂空斩；涅赫洛斯：旧弹幕（待新形象接入后替换） ----------
 
         private void ChooseDemonAttack()
         {
-            // 大恶魔的招牌瞬移：每三次行动闪现到玩家附近并留下弹幕。
-            if (_archetype == FloorBossVisual.BigDemon && _attackCounter % 3 == 0)
+            if (_archetype == FloorBossVisual.BigDemon)
             {
-                StartBlinkWindup();
+                StartGoldenSlash();
                 return;
             }
 
-            if (_attackCounter % 2 == 1)
+            if (_archetype == FloorBossVisual.ObsidianKing)
             {
-                _state = BossState.RadialWindup;
-                _timer = _phase3 ? radialWindup * 0.55f : (_phase2 ? radialWindup * 0.7f : radialWindup);
-                FlashColor(_archetype == FloorBossVisual.ObsidianKing
-                    ? new Color(0.72f, 0.4f, 1f, 1f)
-                    : new Color(1f, 0.55f, 0.2f, 1f));
+                StartTrinityStrike();
+                return;
             }
-            else
+
+            // 兜底：未配置新形象的弹幕型 Boss。
+            _state = BossState.RadialWindup;
+            _timer = _phase3 ? radialWindup * 0.55f : (_phase2 ? radialWindup * 0.7f : radialWindup);
+            FlashColor(new Color(0.72f, 0.4f, 1f, 1f));
+        }
+
+        /// <summary>播放巴尔自带的 28 帧黄金裂空斩，两段金焰分别结算。</summary>
+        private void StartGoldenSlash()
+        {
+            Sprite[] frames = _visualDefinition != null ? _visualDefinition.attackFrames : null;
+            float fps = _visualDefinition != null && _visualDefinition.attackFps > 0f
+                ? _visualDefinition.attackFps
+                : 15f;
+            float duration = frames != null && frames.Length > 0
+                ? frames.Length / fps
+                : 1.2f;
+
+            _state = BossState.MeleeWindup;
+            _timer = duration;
+            _actionHitPending = true;
+            _actionHitTimer = duration * goldenFirstHitRatio;
+            _secondStrikePending = true;
+            _secondStrikeTimer = duration * goldenSecondHitRatio;
+            _firstStrikePending = false;
+            _rb.linearVelocity = Vector2.zero;
+            FlashColor(new Color(1f, 0.85f, 0.35f, 1f));
+
+            if (_animator != null && frames != null && frames.Length > 0)
+                _animator.PlayAction(frames, fps);
+        }
+
+        private void UpdateTrinityStrikes()
+        {
+            float bonus = _phase3 ? 0.8f : (_phase2 ? 0.4f : 0f);
+
+            if (_firstStrikePending)
             {
-                _state = BossState.HomingWindup;
-                _timer = _phase2 ? 0.42f : 0.5f;
-                FlashColor(_archetype == FloorBossVisual.ObsidianKing
-                    ? new Color(0.8f, 0.4f, 1f, 1f)
-                    : new Color(1f, 0.3f, 0.2f, 1f));
+                _firstStrikeTimer -= Time.fixedDeltaTime;
+                if (_firstStrikeTimer <= 0f)
+                {
+                    _firstStrikePending = false;
+                    PerformTrinityStrike(trinityWingRadius + bonus);
+                }
             }
+
+            if (_secondStrikePending)
+            {
+                _secondStrikeTimer -= Time.fixedDeltaTime;
+                if (_secondStrikeTimer <= 0f)
+                {
+                    _secondStrikePending = false;
+                    PerformTrinityStrike(trinityColumnRadius + bonus);
+                }
+            }
+
+            if (!_thirdStrikePending) return;
+
+            _thirdStrikeTimer -= Time.fixedDeltaTime;
+            if (_thirdStrikeTimer > 0f) return;
+
+            _thirdStrikePending = false;
+            PerformTrinityStrike(trinityEruptionRadius + bonus);
+        }
+
+        private void PerformTrinityStrike(float radius)
+        {
+            if (_target == null) return;
+
+            PlayerHealth health = _target.GetComponentInParent<PlayerHealth>();
+            if (health != null && Vector2.Distance(_rb.position, _target.position) <= radius)
+                health.TryDamage(_attackDamage);
+
+            AudioService.Play("explosion", 0.75f);
+            FlashColor(new Color(0.72f, 0.4f, 1f, 1f));
         }
 
         private void BeginSpiral()
@@ -950,11 +1268,9 @@ namespace Roguelike.Combat
                     _attackDamage,
                     projectileLifetime);
 
-                Color ringTint = tintOverride ?? (_archetype == FloorBossVisual.SewerTroll
-                    ? new Color(0.55f, 1f, 0.78f, 1f)
-                    : _archetype == FloorBossVisual.ObsidianKing
-                        ? new Color(0.72f, 0.38f, 1f, 1f)
-                        : demonProjectileTint);
+                Color ringTint = tintOverride ?? (_archetype == FloorBossVisual.ObsidianKing
+                    ? new Color(0.72f, 0.38f, 1f, 1f)
+                    : demonProjectileTint);
                 bullet.ConfigureVisual(ringTint, 1f);
             }
         }
@@ -1039,16 +1355,11 @@ namespace Roguelike.Combat
 
             _state = BossState.Chase;
             _timer = 0.7f;
+            ClearLightningStrikes();
             if (_rb != null) _rb.linearVelocity = Vector2.zero;
 
             FlashColor(_isFinalBoss ? FinalBossTint : new Color(1f, 0.35f, 0.35f, 1f));
             AudioService.Play("creak2", 0.8f);
-
-            if (_isFinalBoss)
-            {
-                FireRing(10 + FloorBulletBonus, 0f, FinalBossTint);
-                ExplosionFlash.Spawn(_rb.position, slamSprite, 2.6f, 0.35f);
-            }
 
             Debug.Log("[Boss] 进入二阶段：" + _archetype);
         }
@@ -1060,13 +1371,12 @@ namespace Roguelike.Combat
 
             _state = BossState.Chase;
             _timer = 0.6f;
+            ClearLightningStrikes();
             if (_rb != null) _rb.linearVelocity = Vector2.zero;
 
             FlashColor(FinalBossTint);
             AudioService.Play("creak2", 0.95f);
-            FireRing(14 + FloorBulletBonus, 18f, FinalBossTint);
-            ExplosionFlash.Spawn(_rb.position, slamSprite, 3.2f, 0.4f);
-            Debug.Log("[Boss] 进入最终阶段：黑曜君王");
+            Debug.Log("[Boss] 进入最终阶段：终焉黑翼·涅赫洛斯");
         }
 
         protected override void Die()
