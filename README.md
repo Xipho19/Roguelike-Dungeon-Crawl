@@ -1,10 +1,10 @@
 # Roguelike Dungeon Crawl
 
+**▶ [点击试玩网页版（WebGL）](https://xipho19.github.io/Roguelike-Dungeon-Crawl/)**
+
 一款使用 Unity 制作的 2D 俯视角动作 Roguelike 原型。玩家在地牢中移动、射击、清理房间，获取随机道具组成构筑，击败每层 Boss 后继续深入地牢。
 
 项目目前为**可玩原型**，包含完整的 6 层流程、程序化地牢、六套楼层主题、多种敌人与 Boss、37 件自动触发的被动道具、八件可切换武器，以及商店、宝箱、秘密房和挑战房。
-
-项目仓库：<https://github.com/Xipho19/Roguelike-Dungeon-Crawl>
 
 ## 游戏特色
 
