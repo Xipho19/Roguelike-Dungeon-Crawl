@@ -203,7 +203,7 @@ namespace Roguelike.UI
 
             DrawStartBackdrop(width, height);
             DrawStartTitle(width, height, centerX);
-            DrawStartCurrency(width, height, centerX);
+            DrawStartCurrency(width, height);
             DrawStartMenu(width, height, centerX);
             DrawVersionInfo(width, height);
         }
@@ -485,16 +485,16 @@ namespace Roguelike.UI
         private static Texture2D _coinIconTexture;
         private static bool _coinIconSearched;
 
-        /// <summary>屏幕中央的局外金币，位于标题与主按钮之间。</summary>
-        private static void DrawStartCurrency(float width, float height, float centerX)
+        /// <summary>局外金币固定在画面右上角，避让边框包角。</summary>
+        private static void DrawStartCurrency(float width, float height)
         {
             const string text = "局外金币";
-            float y = height * 0.39f;
+            float y = Mathf.Max(38f, height * 0.062f);
             GUIStyle small = UiTheme.Small;
             Vector2 textSize = small.CalcSize(new GUIContent($"{text} {MetaProgression.Coins}"));
             float iconSize = 20f;
             float totalWidth = iconSize + 8f + textSize.x;
-            float startX = centerX - totalWidth * 0.5f;
+            float startX = width - totalWidth - 132f;
             var iconRect = new Rect(startX, y + 1f, iconSize, iconSize);
 
             if (!_coinIconSearched)
