@@ -28,6 +28,7 @@ namespace Roguelike.Items
 
         private readonly List<StatModifier> _modifiers = new List<StatModifier>();
         private readonly List<StatModifier> _metaModifiers = new List<StatModifier>();
+        private readonly List<StatModifier> _characterModifiers = new List<StatModifier>();
 
         /// <summary>属性变化时触发（拾取道具后）。</summary>
         public event Action StatsChanged;
@@ -76,6 +77,21 @@ namespace Roguelike.Items
             StatsChanged?.Invoke();
         }
 
+        /// <summary>
+        /// 角色初始属性差异。作为最底层的修正，先于局外与道具结算。
+        /// </summary>
+        public void SetCharacterModifiers(IReadOnlyList<StatModifier> modifiers)
+        {
+            _characterModifiers.Clear();
+            if (modifiers != null)
+            {
+                for (int i = 0; i < modifiers.Count; i++)
+                    _characterModifiers.Add(modifiers[i]);
+            }
+
+            StatsChanged?.Invoke();
+        }
+
         private float Get(StatType type)
         {
             return Resolve(type, BaseValue(type));
@@ -90,6 +106,7 @@ namespace Roguelike.Items
             float value = baseValue;
             float multiplier = 1f;
 
+            ApplyModifiers(_characterModifiers, type, ref value, ref multiplier);
             ApplyModifiers(_metaModifiers, type, ref value, ref multiplier);
             ApplyModifiers(_modifiers, type, ref value, ref multiplier);
             return value * multiplier;

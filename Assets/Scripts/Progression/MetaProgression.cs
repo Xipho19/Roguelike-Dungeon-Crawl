@@ -15,7 +15,7 @@ namespace Roguelike.Progression
     [Serializable]
     public sealed class MetaSaveData
     {
-        public int version = 2;
+        public int version = 3;
         public int coins;
         public int totalCoinsEarned;
         public int runsPlayed;
@@ -23,6 +23,7 @@ namespace Roguelike.Progression
         public int bestFloor = 1;
         public int lastRunCoins;
         public int lastRunTotalCoins;
+        public string selectedCharacterId = "knight";
         public MetaUpgradeEntry[] upgrades = new MetaUpgradeEntry[0];
     }
 
@@ -46,7 +47,7 @@ namespace Roguelike.Progression
     /// </summary>
     public static class MetaProgression
     {
-        private const int CurrentVersion = 2;
+        private const int CurrentVersion = 3;
         private const string SaveFileName = "meta_progression.json";
 
         private static MetaSaveData _data;
@@ -61,6 +62,18 @@ namespace Roguelike.Progression
         public static int BestFloor { get { EnsureLoaded(); return _data.bestFloor; } }
         public static int LastRunCoins { get { EnsureLoaded(); return _data.lastRunCoins; } }
         public static int LastRunTotalCoins { get { EnsureLoaded(); return _data.lastRunTotalCoins; } }
+
+        /// <summary>上次选择的开局角色 id，跨局记住。</summary>
+        public static string SelectedCharacterId
+        {
+            get
+            {
+                EnsureLoaded();
+                return string.IsNullOrEmpty(_data.selectedCharacterId)
+                    ? "knight"
+                    : _data.selectedCharacterId;
+            }
+        }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Bootstrap()
@@ -100,6 +113,16 @@ namespace Roguelike.Progression
             Save();
             Debug.Log($"[Meta] 带出 {banked} 金币，局外金库现有 {_data.coins}。");
             return new RunBankResult(banked, _data.coins);
+        }
+
+        /// <summary>记录开局角色选择，下次启动新游戏时沿用。</summary>
+        public static void SetSelectedCharacterId(string id)
+        {
+            EnsureLoaded();
+            if (string.IsNullOrEmpty(id)) return;
+
+            _data.selectedCharacterId = id;
+            Save();
         }
 
         public static int GetUpgradeLevel(string id)
@@ -270,6 +293,10 @@ namespace Roguelike.Progression
             data.bestFloor = Mathf.Max(1, data.bestFloor);
             data.lastRunCoins = Mathf.Max(0, data.lastRunCoins);
             data.lastRunTotalCoins = Mathf.Max(0, data.lastRunTotalCoins);
+
+            // 旧版本存档没有角色字段，回退到骑士，不丢原有进度。
+            if (string.IsNullOrEmpty(data.selectedCharacterId))
+                data.selectedCharacterId = "knight";
 
             if (data.upgrades == null)
                 data.upgrades = new MetaUpgradeEntry[0];

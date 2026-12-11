@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a639d7a77d5e9348b064a789f268191, type: 3}
+  m_Name: Character_Elf
+  m_EditorClassIdentifier: Assembly-CSharp::Roguelike.Characters.CharacterDefinition
+  id: elf
+  displayName: "\u7CBE\u7075"
+  description: "\u8F7B\u76C8\u654F\u6377\u7684\u6E38\u4FA0\uFF0C\u79FB\u52A8\u4E0E\u5F39\u901F\u66F4\u5FEB\uFF0C\u4F46\u66F4\u8106\u5F31\u3002"
+  sortOrder: 2
+  accentColor: {r: 0.45, g: 0.9, b: 0.55, a: 1}
+  idleFrames:
+  - {fileID: 21300000, guid: 50d0919b8952c82419c9fb2b0653d1d9, type: 3}
+  - {fileID: 21300000, guid: 15a5ccc1dd97d7e4182e9c86eeb1bbfc, type: 3}
+  - {fileID: 21300000, guid: a5f1ff7d98df88742a88d26d522877eb, type: 3}
+  - {fileID: 21300000, guid: eee2c16dbbf79224b9e7b38f144758f9, type: 3}
+  runFrames:
+  - {fileID: 21300000, guid: 3f0427e83c2c97a48bc9c31d6334653e, type: 3}
+  - {fileID: 21300000, guid: 310d2ba9ed1a737489a0df11d65f3331, type: 3}
+  - {fileID: 21300000, guid: 1fb14ec27f1586e4c9c1ecff7f21e83f, type: 3}
+  - {fileID: 21300000, guid: 3a0ee1b1562b69a409bc2613b8ea56bc, type: 3}
+  hitFrames:
+  - {fileID: 21300000, guid: d3a2ec81bbc04ff4090884fc5648e011, type: 3}
+  modifiers:
+  - stat: 0
+    op: 0
+    value: -1
+  - stat: 3
+    op: 1
+    value: 1.15
+  - stat: 4
+    op: 1
+    value: 1.08

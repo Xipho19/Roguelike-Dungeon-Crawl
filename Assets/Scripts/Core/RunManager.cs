@@ -1,10 +1,12 @@
 using System.Collections.Generic;
 using Roguelike.Audio;
+using Roguelike.Characters;
 using Roguelike.Dungeon;
 using Roguelike.Items;
 using Roguelike.Player;
 using Roguelike.Progression;
 using Roguelike.UI;
+using Roguelike.Visual;
 using Roguelike.Weapons;
 using UnityEngine;
 #if ENABLE_INPUT_SYSTEM
@@ -69,6 +71,9 @@ namespace Roguelike.Core
         private int _lastBankedTotal;
         private bool _suspendedRun;
         private bool _carryVictoryRewards;
+        private string _runCharacterId;
+        private CharacterDefinition _activeCharacter;
+        private PlayerCharacterVisual _characterVisual;
 
         public RunState State => _state;
         public int CurrentFloor => currentFloor;
@@ -102,6 +107,9 @@ namespace Roguelike.Core
             if (playerStats == null) playerStats = FindFirstObjectByType<PlayerStats>();
             if (weaponInventory == null) weaponInventory = FindFirstObjectByType<WeaponInventory>();
             if (portalPrefab == null) portalPrefab = Resources.Load<NextFloorPortal>("Combat/NextFloorPortal");
+            if (_characterVisual == null) _characterVisual = FindFirstObjectByType<PlayerCharacterVisual>();
+            if (_characterVisual == null && playerHealth != null)
+                _characterVisual = playerHealth.gameObject.AddComponent<PlayerCharacterVisual>();
 
             if (playerHealth != null) playerHealth.Died += HandlePlayerDied;
             if (flow != null) flow.BossDefeated += HandleBossDefeated;
@@ -356,6 +364,31 @@ namespace Roguelike.Core
         /// <summary>保留旧入口：从主菜单开始一局全新的游戏。</summary>
         public bool StartRun() => StartNewRun();
 
+        /// <summary>当前局使用的角色 id。</summary>
+        public string CurrentCharacterId =>
+            string.IsNullOrEmpty(_runCharacterId) ? CharacterCatalog.DefaultId : _runCharacterId;
+
+        public CharacterDefinition CurrentCharacter => _activeCharacter;
+
+        /// <summary>
+        /// 切换角色外观与初始属性。id 无法解析时回退默认角色。
+        /// 必须在 PlayerHealth.ResetForNewRun 之前调用，生命上限才会生效。
+        /// </summary>
+        public void ApplyCharacter(string id)
+        {
+            CharacterDefinition character = CharacterCatalog.Resolve(id);
+            _activeCharacter = character;
+            _runCharacterId = character != null ? character.id : CharacterCatalog.DefaultId;
+
+            if (playerStats != null && character != null)
+                playerStats.SetCharacterModifiers(character.modifiers);
+
+            if (_characterVisual == null && playerHealth != null)
+                _characterVisual = playerHealth.gameObject.AddComponent<PlayerCharacterVisual>();
+            if (_characterVisual != null && character != null)
+                _characterVisual.Apply(character);
+        }
+
         /// <summary>从主菜单开始新的一局：清空存档、道具、金币与武器，并重建地牢。</summary>
         public bool StartNewRun()
         {
@@ -363,6 +396,7 @@ namespace Roguelike.Core
 
             RunSaveService.Delete();
             _suspendedRun = false;
+            _runCharacterId = MetaProgression.SelectedCharacterId;
 
             bool carryVictory = _carryVictoryRewards;
             _carryVictoryRewards = false;
@@ -439,6 +473,7 @@ namespace Roguelike.Core
             {
                 floor = currentFloor,
                 seed = builder.Seed,
+                characterId = CurrentCharacterId,
                 coins = wallet != null ? wallet.Coins : 0,
                 health = playerHealth != null ? playerHealth.Health : 1,
                 shield = playerHealth != null ? playerHealth.Shield : 0,
@@ -541,6 +576,10 @@ namespace Roguelike.Core
             if (flow != null)
                 flow.SetWeaponOfferingRestore(save.startWeaponTaken, save.startWeaponId);
 
+            _runCharacterId = string.IsNullOrEmpty(save.characterId)
+                ? MetaProgression.SelectedCharacterId
+                : save.characterId;
+            ApplyCharacter(_runCharacterId);
             ApplyMetaUpgrades();
             if (playerHealth != null) playerHealth.ResetForNewRun();
 
@@ -815,6 +854,7 @@ namespace Roguelike.Core
 
             if (flow != null) flow.PrepareFloor();
 
+            ApplyCharacter(_runCharacterId);
             ApplyMetaUpgrades();
             if (playerHealth != null) playerHealth.ResetForNewRun();
 

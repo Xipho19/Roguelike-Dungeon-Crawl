@@ -26,6 +26,7 @@ namespace Roguelike.Core
         public int version = RunSaveService.CurrentVersion;
         public int floor = 1;
         public int seed;
+        public string characterId = "knight";
         public int coins;
         public int health;
         public int shield;
@@ -44,7 +45,7 @@ namespace Roguelike.Core
     /// <summary>读写 run_save.json 的简单持久化层。</summary>
     public static class RunSaveService
     {
-        public const int CurrentVersion = 1;
+        public const int CurrentVersion = 2;
         public const string FileName = "run_save.json";
 
         public static string SavePath => Path.Combine(Application.persistentDataPath, FileName);
@@ -92,11 +93,20 @@ namespace Roguelike.Core
 
                 string json = File.ReadAllText(SavePath);
                 RunSaveData loaded = JsonUtility.FromJson<RunSaveData>(json);
-                if (loaded == null || loaded.version != CurrentVersion)
+                if (loaded == null || loaded.version > CurrentVersion)
                 {
-                    Debug.LogWarning("[Save] 单局存档版本不兼容，已删除旧存档。");
+                    Debug.LogWarning("[Save] 单局存档版本过新，已删除旧存档。");
                     Delete();
                     return false;
+                }
+
+                // v1 → v2：补上角色字段，旧存档按骑士继续，不丢进度。
+                if (loaded.version < CurrentVersion)
+                {
+                    if (string.IsNullOrEmpty(loaded.characterId))
+                        loaded.characterId = "knight";
+                    loaded.version = CurrentVersion;
+                    Debug.Log("[Save] 单局存档已从 v1 迁移到 v2。");
                 }
 
                 data = loaded;

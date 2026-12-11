@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a639d7a77d5e9348b064a789f268191, type: 3}
+  m_Name: Character_Knight
+  m_EditorClassIdentifier: Assembly-CSharp::Roguelike.Characters.CharacterDefinition
+  id: knight
+  displayName: "\u9A91\u58EB"
+  description: "\u5747\u8861\u7684\u8FD1\u6218\u5192\u9669\u8005\uFF0C\u653B\u5B88\u90FD\u6CA1\u6709\u77ED\u677F\u3002"
+  sortOrder: 1
+  accentColor: {r: 0.93, g: 0.76, b: 0.42, a: 1}
+  idleFrames:
+  - {fileID: 21300000, guid: 816c782e34046b146bfbf1d03f869e2f, type: 3}
+  - {fileID: 21300000, guid: 33b2b1e2b7d8ae54da7f80d821f2dfde, type: 3}
+  - {fileID: 21300000, guid: ca035fee6b00e9c4786be8dfaf6c08d2, type: 3}
+  - {fileID: 21300000, guid: 965c547c81255da4694c0b9d9fabd407, type: 3}
+  runFrames:
+  - {fileID: 21300000, guid: 9c9391803ed9f894c99e769be8c475fd, type: 3}
+  - {fileID: 21300000, guid: eaabe8c93835eea499460fddd3d32eec, type: 3}
+  - {fileID: 21300000, guid: 006f93bd20bd9b44cb1e771fc0efd5e1, type: 3}
+  - {fileID: 21300000, guid: 43eaf0416cd015941b7e4a9bc65c2723, type: 3}
+  hitFrames:
+  - {fileID: 21300000, guid: 51e0f42141df02a4598e2fd61748d816, type: 3}
+  modifiers: []

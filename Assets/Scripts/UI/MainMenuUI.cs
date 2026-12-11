@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using Roguelike.Audio;
+using Roguelike.Characters;
 using Roguelike.Core;
+using Roguelike.Items;
 using Roguelike.Player;
 using Roguelike.Progression;
 using Roguelike.UI;
@@ -27,12 +29,17 @@ namespace Roguelike.UI
         private bool _visible = true;
         private bool _showHelp;
         private bool _showSkillTree;
+        private bool _showCharacterSelect;
+        private int _characterIndex;
         private bool _started;
         private string _selectedUpgradeId = "life1";
         private GUIStyle _titleStyle;
         private GUIStyle _treeTitleStyle;
         private GUIStyle _nodeGlyphStyle;
         private GUIStyle _coreGlyphStyle;
+        private GUIStyle _cardNameStyle;
+        private GUIStyle _cardDescStyle;
+        private GUIStyle _cardStatStyle;
         private SpriteRenderer[] _playerRenderers;
 
         private Texture2D _backgroundTexture;
@@ -92,6 +99,12 @@ namespace Roguelike.UI
                 return;
             }
 
+            if (_showCharacterSelect)
+            {
+                HandleCharacterSelectKeyboard();
+                return;
+            }
+
             HandleKeyboard();
         }
 
@@ -113,11 +126,17 @@ namespace Roguelike.UI
             if (!_visible) return;
 
             EnsureStyles();
-            DrawBackdrop(!_showSkillTree && !_showHelp);
+            DrawBackdrop(!_showSkillTree && !_showHelp && !_showCharacterSelect);
 
             if (_showSkillTree)
             {
                 DrawSkillTreeScreen();
+                return;
+            }
+
+            if (_showCharacterSelect)
+            {
+                DrawCharacterSelectScreen();
                 return;
             }
 
@@ -366,7 +385,7 @@ namespace Roguelike.UI
                         MenuButtonSkin.Normal,
                         15))
                 {
-                    StartNewGame();
+                    OpenCharacterSelect();
                 }
 
                 column++;
@@ -420,6 +439,16 @@ namespace Roguelike.UI
                 canResume ? "鼠标点击，或按 Enter 继续上次进度" : "鼠标点击，或按 Enter 开始",
                 UiTheme.Center,
                 new Color(0.9f, 0.82f, 0.65f, 1f));
+
+            CharacterDefinition current = CharacterCatalog.Resolve(MetaProgression.SelectedCharacterId);
+            if (current != null)
+            {
+                UiTheme.DrawLabelShadow(
+                    new Rect(centerX - hintWidth * 0.5f, hintRect.yMax + 6f, hintWidth, 18f),
+                    $"当前角色：{current.displayName}",
+                    UiTheme.Center,
+                    new Color(current.accentColor.r, current.accentColor.g, current.accentColor.b, 0.95f));
+            }
         }
 
         private enum MenuButtonSkin
@@ -567,6 +596,207 @@ namespace Roguelike.UI
             }
         }
 
+        /// <summary>开局角色选择：三张卡片横向排列，Enter / 点击确认。</summary>
+        private void DrawCharacterSelectScreen()
+        {
+            IReadOnlyList<CharacterDefinition> characters = CharacterCatalog.All;
+            if (characters.Count == 0) return;
+
+            float panelWidth = Mathf.Min(980f, Screen.width - 24f);
+            float panelHeight = Mathf.Min(500f, Screen.height - 20f);
+            var panel = new Rect(
+                (Screen.width - panelWidth) * 0.5f,
+                (Screen.height - panelHeight) * 0.5f,
+                panelWidth,
+                panelHeight);
+
+            UiTheme.Fill(
+                new Rect(panel.x - 18f, panel.y - 18f, panel.width + 36f, panel.height + 36f),
+                new Color(0.98f, 0.82f, 0.42f, 0.035f));
+            UiTheme.DrawPanel(panel, UiTheme.Gold, false);
+
+            UiTheme.DrawLabelShadow(
+                new Rect(panel.x + 34f, panel.y + 12f, panel.width - 68f, 34f),
+                "选择角色",
+                _treeTitleStyle,
+                UiTheme.GoldBright);
+            UiTheme.DrawLabelShadow(
+                new Rect(panel.x + 36f, panel.y + 45f, panel.width - 72f, 16f),
+                "向下之前，先决定由谁出发 · A/D 或 ←/→ 切换，Enter 确认",
+                UiTheme.Tiny,
+                UiTheme.Muted);
+            UiTheme.DrawDivider(new Rect(panel.x + 36f, panel.y + 66f, panel.width - 72f, 1f));
+
+            const float gap = 18f;
+            const float sidePadding = 34f;
+            float cardsTop = panel.y + 84f;
+            float cardsBottom = panel.yMax - 66f;
+            float cardsHeight = Mathf.Max(160f, cardsBottom - cardsTop);
+            float cardWidth =
+                (panel.width - sidePadding * 2f - gap * (characters.Count - 1)) /
+                characters.Count;
+
+            for (int i = 0; i < characters.Count; i++)
+            {
+                var card = new Rect(
+                    panel.x + sidePadding + (cardWidth + gap) * i,
+                    cardsTop,
+                    cardWidth,
+                    cardsHeight);
+                DrawCharacterCard(card, characters[i], i == _characterIndex, i);
+            }
+
+            if (UiTheme.DrawButton(
+                    new Rect(panel.x + 34f, panel.yMax - 52f, 142f, 34f),
+                    "返回   ESC",
+                    false,
+                    false,
+                    15))
+            {
+                _showCharacterSelect = false;
+                AudioService.Play("bookFlip1", 0.5f);
+            }
+
+            CharacterDefinition choice = CurrentChoice;
+            string confirmText = choice != null
+                ? $"以{choice.displayName}出发   ENTER"
+                : "开始冒险   ENTER";
+            if (UiTheme.DrawButton(
+                    new Rect(panel.xMax - 254f, panel.yMax - 54f, 220f, 38f),
+                    confirmText,
+                    true,
+                    false,
+                    16))
+            {
+                ConfirmCharacterSelection();
+            }
+        }
+
+        private void DrawCharacterCard(
+            Rect rect,
+            CharacterDefinition character,
+            bool selected,
+            int index)
+        {
+            if (character == null) return;
+
+            Color accent = character.accentColor;
+            float lift = selected ? 5f : 0f;
+            var card = new Rect(rect.x, rect.y - lift, rect.width, rect.height + lift);
+
+            if (selected)
+            {
+                UiTheme.Fill(
+                    new Rect(card.x - 6f, card.y - 6f, card.width + 12f, card.height + 12f),
+                    new Color(accent.r, accent.g, accent.b, 0.10f));
+            }
+
+            UiTheme.DrawPanel(
+                card,
+                selected ? accent : new Color(accent.r, accent.g, accent.b, 0.35f),
+                false);
+
+            float padding = 14f;
+            var preview = new Rect(
+                card.x + padding,
+                card.y + padding,
+                card.width - padding * 2f,
+                card.height * 0.42f);
+            UiTheme.Fill(preview, new Color(0.04f, 0.035f, 0.055f, 0.85f));
+
+            Sprite sprite = character.PreviewSprite;
+            if (sprite != null && sprite.texture != null)
+            {
+                float maxWidth = preview.width * 0.7f;
+                float maxHeight = preview.height - 16f;
+                float unit = Mathf.Min(
+                    maxWidth / Mathf.Max(1f, sprite.rect.width),
+                    maxHeight / Mathf.Max(1f, sprite.rect.height));
+                float drawWidth = sprite.rect.width * unit;
+                float drawHeight = sprite.rect.height * unit;
+                var spriteRect = new Rect(
+                    preview.center.x - drawWidth * 0.5f,
+                    preview.center.y - drawHeight * 0.5f,
+                    drawWidth,
+                    drawHeight);
+                GUI.DrawTexture(spriteRect, sprite.texture, ScaleMode.ScaleToFit, true);
+            }
+
+            float nameY = preview.yMax + 10f;
+            UiTheme.DrawLabelShadow(
+                new Rect(card.x + padding, nameY, card.width - padding * 2f, 26f),
+                character.displayName,
+                _cardNameStyle,
+                selected ? accent : UiTheme.GoldBright);
+
+            UiTheme.DrawLabelShadow(
+                new Rect(card.x + padding, nameY + 28f, card.width - padding * 2f, 42f),
+                character.description,
+                _cardDescStyle,
+                selected ? UiTheme.Text : new Color(0.76f, 0.74f, 0.70f, 1f));
+
+            string stats = DescribeModifiers(character);
+            UiTheme.DrawLabelShadow(
+                new Rect(card.x + padding, card.yMax - 34f, card.width - padding * 2f, 20f),
+                stats,
+                _cardStatStyle,
+                selected ? new Color(accent.r, accent.g, accent.b, 1f) : UiTheme.Muted);
+
+            if (GUI.Button(card, GUIContent.none, GUIStyle.none))
+            {
+                if (_characterIndex != index)
+                {
+                    _characterIndex = index;
+                    AudioService.Play("bookFlip1", 0.4f);
+                }
+            }
+        }
+
+        private static string DescribeModifiers(CharacterDefinition character)
+        {
+            if (character.modifiers == null || character.modifiers.Count == 0)
+                return "均衡 · 无属性偏移";
+
+            var parts = new List<string>();
+            for (int i = 0; i < character.modifiers.Count; i++)
+            {
+                StatModifier modifier = character.modifiers[i];
+                string name = StatName(modifier.stat);
+                if (string.IsNullOrEmpty(name)) continue;
+
+                if (modifier.op == StatOp.Add)
+                {
+                    string sign = modifier.value >= 0f ? "+" : "";
+                    parts.Add($"{name} {sign}{modifier.value:0.##}");
+                }
+                else
+                {
+                    float percent = (modifier.value - 1f) * 100f;
+                    string sign = percent >= 0f ? "+" : "";
+                    parts.Add($"{name} {sign}{percent:0.#}%");
+                }
+            }
+
+            return parts.Count > 0 ? string.Join("   ", parts) : "均衡 · 无属性偏移";
+        }
+
+        private static string StatName(StatType stat)
+        {
+            switch (stat)
+            {
+                case StatType.MaxHealth: return "生命";
+                case StatType.Damage: return "伤害";
+                case StatType.FireInterval: return "射速";
+                case StatType.MoveSpeed: return "移速";
+                case StatType.TearSpeed: return "弹速";
+                case StatType.TearLifetime: return "射程";
+                case StatType.Pierce: return "穿透";
+                case StatType.ShotCount: return "发数";
+                case StatType.CoinBonus: return "金币";
+                default: return null;
+            }
+        }
+
         private void OpenSkillTree()
         {
             _showSkillTree = true;
@@ -582,6 +812,69 @@ namespace Roguelike.UI
         {
             _showSkillTree = false;
             AudioService.Play("bookFlip1", 0.5f);
+        }
+
+        /// <summary>打开开局角色选择；目录为空时直接按默认角色开局。</summary>
+        private void OpenCharacterSelect()
+        {
+            if (CharacterCatalog.All.Count == 0)
+            {
+                StartNewGame();
+                return;
+            }
+
+            _showCharacterSelect = true;
+            _showHelp = false;
+            _showSkillTree = false;
+            _characterIndex = Mathf.Max(0, IndexOfCharacter(MetaProgression.SelectedCharacterId));
+            AudioService.Play("bookFlip1", 0.55f);
+        }
+
+        private int IndexOfCharacter(string id)
+        {
+            for (int i = 0; i < CharacterCatalog.All.Count; i++)
+            {
+                CharacterDefinition character = CharacterCatalog.All[i];
+                if (character != null && character.id == id) return i;
+            }
+
+            return 0;
+        }
+
+        private CharacterDefinition CurrentChoice =>
+            _characterIndex >= 0 && _characterIndex < CharacterCatalog.All.Count
+                ? CharacterCatalog.All[_characterIndex]
+                : null;
+
+        private void HandleCharacterSelectKeyboard()
+        {
+            if (EscapePressed())
+            {
+                _showCharacterSelect = false;
+                AudioService.Play("bookFlip1", 0.5f);
+                return;
+            }
+
+            int count = CharacterCatalog.All.Count;
+            if (count > 0)
+            {
+                if (LeftPressed()) _characterIndex = (_characterIndex - 1 + count) % count;
+                if (RightPressed()) _characterIndex = (_characterIndex + 1) % count;
+            }
+
+            if (ConfirmPressed())
+                ConfirmCharacterSelection();
+        }
+
+        private void ConfirmCharacterSelection()
+        {
+            CharacterDefinition choice = CurrentChoice;
+            if (choice == null) return;
+
+            MetaProgression.SetSelectedCharacterId(choice.id);
+            _showCharacterSelect = false;
+            AudioService.Play("bookOpen", 0.85f);
+            StartNewGame();
         }
 
         private void DrawSkillTreeScreen()
@@ -1120,7 +1413,7 @@ namespace Roguelike.UI
             if (runManager != null && runManager.HasResumableRun)
                 ContinueGame();
             else
-                StartNewGame();
+                OpenCharacterSelect();
         }
 
         private void StartNewGame()
@@ -1230,6 +1523,21 @@ namespace Roguelike.UI
             {
                 fontSize = 22,
             };
+            _cardNameStyle = new GUIStyle(UiTheme.Center)
+            {
+                fontSize = 20,
+                fontStyle = FontStyle.Bold,
+            };
+            _cardDescStyle = new GUIStyle(UiTheme.Center)
+            {
+                fontSize = 12,
+                wordWrap = true,
+            };
+            _cardStatStyle = new GUIStyle(UiTheme.Center)
+            {
+                fontSize = 13,
+                fontStyle = FontStyle.Bold,
+            };
         }
 
         private void QuitGame()
@@ -1266,6 +1574,34 @@ namespace Roguelike.UI
             return keyboard != null && keyboard.escapeKey.wasPressedThisFrame;
 #elif ENABLE_LEGACY_INPUT_MANAGER
             return Input.GetKeyDown(KeyCode.Escape);
+#else
+            return false;
+#endif
+        }
+
+        private static bool LeftPressed()
+        {
+#if ENABLE_INPUT_SYSTEM
+            Keyboard keyboard = Keyboard.current;
+            return keyboard != null &&
+                   (keyboard.leftArrowKey.wasPressedThisFrame ||
+                    keyboard.aKey.wasPressedThisFrame);
+#elif ENABLE_LEGACY_INPUT_MANAGER
+            return Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.A);
+#else
+            return false;
+#endif
+        }
+
+        private static bool RightPressed()
+        {
+#if ENABLE_INPUT_SYSTEM
+            Keyboard keyboard = Keyboard.current;
+            return keyboard != null &&
+                   (keyboard.rightArrowKey.wasPressedThisFrame ||
+                    keyboard.dKey.wasPressedThisFrame);
+#elif ENABLE_LEGACY_INPUT_MANAGER
+            return Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D);
 #else
             return false;
 #endif
